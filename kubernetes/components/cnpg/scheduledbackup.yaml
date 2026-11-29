@@ -3,11 +3,11 @@
 apiVersion: postgresql.cnpg.io/v1
 kind: ScheduledBackup
 metadata:
-  name: "${APP}-postgres"
+  name: ${APP}-postgres
 spec:
   backupOwnerReference: self
   cluster:
-    name: "${APP}-postgres"
+    name: ${APP}-postgres
   schedule: "@daily"
   immediate: true
   method: plugin

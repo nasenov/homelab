@@ -13,7 +13,7 @@ patches:
         path: /spec/bootstrap
         value:
           initdb:
-            database: "${APP}"
-            owner: "${APP}"
+            database: ${APP}
+            owner: ${APP}
       - op: remove
         path: /spec/externalClusters

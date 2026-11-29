@@ -3,11 +3,11 @@
 apiVersion: barmancloud.cnpg.io/v1
 kind: ObjectStore
 metadata:
-  name: "${APP}-postgres"
+  name: ${APP}-postgres
 spec:
   retentionPolicy: 7d
   configuration:
-    destinationPath: "s3://postgres/barman-cloud/database/${APP}"
+    destinationPath: s3://postgres/barman-cloud/database/${APP}
     endpointURL: https://s3.truenas.nasenov.dev
     s3Credentials:
       accessKeyId:
