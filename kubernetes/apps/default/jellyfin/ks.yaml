@@ -8,6 +8,7 @@ spec:
   interval: 1h
   targetNamespace: default
   components:
+    - ../../../../components/gpu
     - ../../../../components/volsync
   dependsOn:
     - name: intel-gpu-resource-driver

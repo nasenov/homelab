@@ -18,7 +18,7 @@ spec:
         pod:
           resourceClaims:
             - name: gpu
-              resourceClaimTemplateName: jellyfin
+              resourceClaimTemplateName: jellyfin-gpu
           securityContext:
             runAsNonRoot: true
             runAsUser: 1000
