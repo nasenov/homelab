@@ -11,7 +11,7 @@ spec:
     spec:
       url: oci://ghcr.io/fluent/helm-charts/fluent-bit
       ref:
-        tag: 0.58.3
+        tag: 0.59.0
   values:
     fullnameOverride: talos-logs-relay
 
