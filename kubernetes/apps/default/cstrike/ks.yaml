@@ -17,7 +17,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: cstrike
-    namespace: flux-system
   postBuild:
     substitute:
       APP: cstrike

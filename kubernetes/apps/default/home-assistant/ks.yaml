@@ -19,7 +19,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: home-assistant
-    namespace: flux-system
   postBuild:
     substitute:
       APP: home-assistant

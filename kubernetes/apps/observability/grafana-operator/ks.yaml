@@ -12,7 +12,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: grafana-operator
-    namespace: flux-system
   wait: true
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
@@ -37,7 +36,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: grafana-operator
-    namespace: flux-system
   postBuild:
     substitute:
       APP: grafana

@@ -15,4 +15,3 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: flux-operator-mcp
-    namespace: flux-system

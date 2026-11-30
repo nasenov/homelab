@@ -15,4 +15,3 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: grafana-mcp
-    namespace: flux-system

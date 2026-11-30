@@ -15,4 +15,3 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: recyclarr
-    namespace: flux-system

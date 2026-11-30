@@ -15,5 +15,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: barman-cloud
-    namespace: flux-system
   wait: true

@@ -19,7 +19,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: miscale2pg
-    namespace: flux-system
   postBuild:
     substitute:
       APP: miscale2pg

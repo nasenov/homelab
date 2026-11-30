@@ -17,7 +17,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: seerr
-    namespace: flux-system
   postBuild:
     substitute:
       APP: seerr

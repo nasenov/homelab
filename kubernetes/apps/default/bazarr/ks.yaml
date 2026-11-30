@@ -17,7 +17,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: bazarr
-    namespace: flux-system
   postBuild:
     substitute:
       APP: bazarr

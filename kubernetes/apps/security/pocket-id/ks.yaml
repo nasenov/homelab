@@ -17,7 +17,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: pocket-id
-    namespace: flux-system
   postBuild:
     substitute:
       APP: pocket-id

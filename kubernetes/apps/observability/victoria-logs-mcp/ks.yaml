@@ -15,4 +15,3 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: victoria-logs-mcp
-    namespace: flux-system

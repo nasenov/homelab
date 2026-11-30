@@ -17,7 +17,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: radarr
-    namespace: flux-system
   postBuild:
     substitute:
       APP: radarr

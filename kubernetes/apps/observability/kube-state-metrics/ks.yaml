@@ -12,4 +12,3 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: kube-state-metrics
-    namespace: flux-system

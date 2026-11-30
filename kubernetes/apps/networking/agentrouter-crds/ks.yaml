@@ -12,5 +12,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: agentrouter-crds
-    namespace: flux-system
   wait: true
