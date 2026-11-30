@@ -41,4 +41,4 @@ spec:
 
     persistence:
       state:
-        storageClass: ceph-block
+        existingClaim: recyclarr
