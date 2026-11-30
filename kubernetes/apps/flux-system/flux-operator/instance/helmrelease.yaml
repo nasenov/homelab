@@ -22,6 +22,7 @@ spec:
         - source-watcher
       cluster:
         networkPolicy: false
+        size: small
       sync:
         kind: GitRepository
         url: https://github.com/nasenov/homelab
@@ -70,60 +71,8 @@ spec:
               group: kustomize.toolkit.fluxcd.io
               kind: Kustomization
               name: flux-system
-          - # Ref: https://fluxcd.io/flux/installation/configuration/vertical-scaling/#increase-the-number-of-workers-and-limits
-            patch: |-
-              - op: add
-                path: /spec/template/spec/containers/0/args/-
-                value: --concurrent=10
-              - op: add
-                path: /spec/template/spec/containers/0/args/-
-                value: --requeue-dependency=5s
-            target:
-              kind: Deployment
-              name: "(kustomize-controller|helm-controller|source-controller)"
-          - patch: |-
-              apiVersion: apps/v1
-              kind: Deployment
-              metadata:
-                name: all
-              spec:
-                template:
-                  spec:
-                    containers:
-                      - name: manager
-                        resources:
-                          requests:
-                            memory: 128Mi
-                          limits:
-                            cpu: null
-                            memory: 256Mi
-            target:
-              kind: Deployment
-              name: "(kustomize-controller|source-controller|notification-controller|source-watcher)"
-          - patch: |-
-              apiVersion: apps/v1
-              kind: Deployment
-              metadata:
-                name: all
-              spec:
-                template:
-                  spec:
-                    containers:
-                      - name: manager
-                        resources:
-                          requests:
-                            memory: 128Mi
-                          limits:
-                            cpu: null
-                            memory: 512Mi
-            target:
-              kind: Deployment
-              name: helm-controller
           - # Ref: https://fluxcd.io/flux/installation/configuration/vertical-scaling/#enable-in-memory-kustomize-builds
             patch: |-
-              - op: add
-                path: /spec/template/spec/containers/0/args/-
-                value: --concurrent=20
               - op: replace
                 path: /spec/template/spec/volumes/0
                 value:
@@ -133,20 +82,6 @@ spec:
             target:
               kind: Deployment
               name: kustomize-controller
-          - # Ref: https://fluxcd.io/flux/installation/configuration/vertical-scaling/#enable-helm-repositories-caching
-            patch: |-
-              - op: add
-                path: /spec/template/spec/containers/0/args/-
-                value: --helm-cache-max-size=10
-              - op: add
-                path: /spec/template/spec/containers/0/args/-
-                value: --helm-cache-ttl=60m
-              - op: add
-                path: /spec/template/spec/containers/0/args/-
-                value: --helm-cache-purge-interval=5m
-            target:
-              kind: Deployment
-              name: source-controller
           - # Cache Secrets and ConfigMaps
             patch: |-
               - op: add
