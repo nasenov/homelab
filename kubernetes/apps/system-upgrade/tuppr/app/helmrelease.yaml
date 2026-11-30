@@ -32,3 +32,8 @@ spec:
           enabled: true
           matchLabels:
             dashboards: grafana
+
+    silences:
+      enabled: true
+      alertmanager:
+        address: http://kube-prometheus-stack-alertmanager.observability.svc.cluster.local:9093
