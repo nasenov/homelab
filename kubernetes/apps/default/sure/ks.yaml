@@ -8,7 +8,7 @@ spec:
   interval: 1h
   targetNamespace: default
   components:
-    - ../../../../components/cnpg
+    - ../../../../components/cnpg/initdb
     - ../../../../components/dragonfly
   dependsOn:
     - name: barman-cloud
