@@ -43,8 +43,7 @@ spec:
                   secretKeyRef:
                     name: "{{ .Release.Name }}-dragonfly"
                     key: uri
-              OIDC_ISSUER: https://id.nasenov.dev
-              OIDC_REDIRECT_URI: https://{{ .Release.Name }}.nasenov.dev/auth/openid_connect/callback
+              AUTH_PROVIDERS_SOURCE: db
               AUTH_LOCAL_LOGIN_ENABLED: "false"
               ONBOARDING_STATE: closed
             envFrom:
