@@ -44,7 +44,7 @@ spec:
                     name: "{{ .Release.Name }}-dragonfly"
                     key: uri
               AUTH_PROVIDERS_SOURCE: db
-              AUTH_LOCAL_LOGIN_ENABLED: "true"
+              AUTH_LOCAL_LOGIN_ENABLED: "false"
               ONBOARDING_STATE: closed
             envFrom:
               - secretRef:
