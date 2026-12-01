@@ -1,0 +1,116 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: sure
+spec:
+  interval: 1h
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.3.0
+  values:
+    defaultPodOptions:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+
+    controllers:
+      server:
+        annotations: &annotations
+          reloader.stakater.com/auto: "true"
+        containers:
+          app:
+            image: &image
+              repository: ghcr.io/we-promise/sure
+              tag: 0.7.7@sha256:028986bfc868cd3d3ba58a82b85aa741700ecf7d3a1da29e2592f3278c533913
+            env: &env
+              APP_DOMAIN: sure.nasenov.dev
+              AUTH_JIT_MODE: create_and_link
+              AUTH_LOCAL_ADMIN_OVERRIDE_ENABLED: "false"
+              AUTH_LOCAL_LOGIN_ENABLED: "false"
+              AUTH_PASSKEY_LOGIN_ENABLED: "false"
+              DATABASE_URL:
+                valueFrom:
+                  secretKeyRef:
+                    name: sure-postgres-app
+                    key: uri
+              OIDC_BUTTON_LABEL: Sign in with Pocket ID
+              OIDC_ISSUER: https://id.nasenov.dev
+              OIDC_REDIRECT_URI: https://sure.nasenov.dev/auth/openid_connect/callback
+              ONBOARDING_STATE: closed
+              RAILS_ENV: production
+              REDIS_URL:
+                valueFrom:
+                  secretKeyRef:
+                    name: sure-dragonfly
+                    key: uri
+              SELF_HOSTED: "true"
+            envFrom: &envFrom
+              - secretRef:
+                  name: sure
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /up
+                    port: &port 3000
+                  timeoutSeconds: 2
+              readiness: *probes
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /up
+                    port: *port
+                  failureThreshold: 30
+                  periodSeconds: 5
+                  timeoutSeconds: 2
+            resources: &resources
+              requests:
+                cpu: 100m
+                memory: 256Mi
+              limits:
+                memory: 1Gi
+            securityContext: &securityContext
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                  - ALL
+      worker:
+        annotations: *annotations
+        containers:
+          app:
+            image: *image
+            command:
+              - bundle
+              - exec
+              - sidekiq
+              - -C
+              - config/sidekiq.yml
+            env: *env
+            envFrom: *envFrom
+            resources: *resources
+            securityContext: *securityContext
+
+    service:
+      app:
+        controller: server
+        ports:
+          http:
+            port: *port
+
+    route:
+      app:
+        hostnames:
+          - sure.nasenov.dev
+        parentRefs:
+          - name: envoy-internal
+            namespace: networking
