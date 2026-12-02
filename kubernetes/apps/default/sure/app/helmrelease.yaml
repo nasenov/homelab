@@ -85,7 +85,7 @@ spec:
               - sidekiq
             env:
               <<: *env
-              RAILS_MAX_THREADS: 2
+              RAILS_MAX_THREADS: 4
               RAILS_AI_MAX_THREADS: 1
             envFrom:
               - secretRef:
