@@ -83,7 +83,10 @@ spec:
               - bundle
               - exec
               - sidekiq
-            env: *env
+            env:
+              <<: *env
+              RAILS_MAX_THREADS: 2
+              RAILS_AI_MAX_THREADS: 1
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}"
