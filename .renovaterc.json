@@ -18,7 +18,9 @@
     ":semanticCommits",
     ":timezone(Europe/Sofia)"
   ],
-  "dependencyDashboardTitle": "Renovate Dashboard",
+  "dependencyDashboard": {
+    "title": "Renovate Dashboard"
+  },
   "rebaseWhen": "conflicted",
   "flux": {
     "managerFilePatterns": ["/\\.yaml$/"]
