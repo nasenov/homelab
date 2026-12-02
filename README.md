@@ -4,7 +4,7 @@
 [![Talos](https://kromgo.nasenov.dev/badges/talos_version)](https://talos.dev)&nbsp;&nbsp;
 [![Kubernetes](https://kromgo.nasenov.dev/badges/kubernetes_version)](https://kubernetes.io)&nbsp;&nbsp;
 [![Flux](https://kromgo.nasenov.dev/badges/flux_version)](https://fluxcd.io)&nbsp;&nbsp;
-[![Renovate](https://img.shields.io/github/actions/workflow/status/nasenov/homelab/renovate.yaml?branch=main&label&logo=renovate&color=blue)](https://github.com/nasenov/homelab/actions/workflows/renovate.yaml)
+[![Renovate](https://img.shields.io/badge/Renovate-Mend-blue?logo=renovate)](https://github.com/apps/renovate)
 
 </div>
 
@@ -98,14 +98,15 @@ graph LR
 
 While most of my infrastructure and workloads are self-hosted I do rely upon the cloud for certain key parts of my setup.
 
-| Service                                   | Use                                                           | Cost          |
-| ----------------------------------------- | ------------------------------------------------------------- | ------------- |
-| [Bitwarden](https://bitwarden.com/)       | Secrets with [External Secrets](https://external-secrets.io/) | Free          |
-| [Cloudflare](https://cloudflare.com/)     | Domain, S3 and Tunnel                                         | ~$12/yr       |
-| [Discord](https://discord.com/)           | Alerts and Notifications                                      | Free          |
-| [Github](https://github.com/)             | Github Actions                                                | Free          |
-| [Let's Encrypt](https://letsencrypt.org/) | TLS certificates                                              | Free          |
-|                                           |                                                               | Total: ~$1/mo |
+| Service                                           | Use                                                           | Cost          |
+| ------------------------------------------------- | ------------------------------------------------------------- | ------------- |
+| [Bitwarden](https://bitwarden.com/)               | Secrets with [External Secrets](https://external-secrets.io/) | Free          |
+| [Cloudflare](https://cloudflare.com/)             | Domain, S3 and Tunnel                                         | ~$12/yr       |
+| [Discord](https://discord.com/)                   | Alerts and Notifications                                      | Free          |
+| [Github](https://github.com/)                     | Github Actions                                                | Free          |
+| [Let's Encrypt](https://letsencrypt.org/)         | TLS certificates                                              | Free          |
+| [Mend Renovate](https://github.com/apps/renovate) | Renovate jobs runner                                          | Free          |
+|                                                   |                                                               | Total: ~$1/mo |
 
 ---
 
