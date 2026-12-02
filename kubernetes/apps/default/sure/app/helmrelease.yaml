@@ -18,6 +18,8 @@ spec:
         runAsNonRoot: true
         runAsUser: 1000
         runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
 
     controllers:
       web:
@@ -73,11 +75,7 @@ spec:
               capabilities:
                 drop:
                   - ALL
-      worker:
-        annotations:
-          reloader.stakater.com/auto: "true"
-        containers:
-          app:
+          worker:
             image:
               repository: ghcr.io/we-promise/sure
               tag: 0.7.7@sha256:028986bfc868cd3d3ba58a82b85aa741700ecf7d3a1da29e2592f3278c533913
@@ -115,3 +113,9 @@ spec:
         parentRefs:
           - name: envoy-internal
             namespace: networking
+
+    persistence:
+      data:
+        existingClaim: "{{ .Release.Name }}"
+        globalMounts:
+          - path: /rails/storage

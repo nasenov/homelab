@@ -10,6 +10,7 @@ spec:
   components:
     - ../../../../components/cnpg
     - ../../../../components/dragonfly
+    - ../../../../components/volsync
   dependsOn:
     - name: barman-cloud
       namespace: database
@@ -17,6 +18,8 @@ spec:
       namespace: database
     - name: dragonfly-operator
       namespace: database
+    - name: rook-ceph-cluster
+      namespace: rook-ceph
   path: ./kubernetes/apps/default/sure/app
   prune: true
   sourceRef:
@@ -26,3 +29,4 @@ spec:
     substitute:
       APP: sure
       CNPG_MAJOR: "19"
+      VOLSYNC_SCHEDULE: 48 * * * *
