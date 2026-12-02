@@ -66,7 +66,7 @@ This Git repository contains the following directories under [Kubernetes](./kube
 
 ### Cluster layout
 
-Here's how Flux orchestrates application deployments with dependencies. Most applications are deployed as `HelmRelease` resources that depend on other `HelmRelease`'s, while some `Kustomization`'s depend on other `Kustomization`'s. Occasionally, an application may have dependencies on both types. The diagram below illustrates this: `actual` won't deploy or upgrade until `rook-ceph-cluster` is successfully installed and healthy.
+Here's how Flux orchestrates application deployments with dependencies. Most applications are deployed as `HelmRelease` resources that depend on other `HelmRelease`'s, while some `Kustomization`'s depend on other `Kustomization`'s. Occasionally, an application may have dependencies on both types. The diagram below shows how `audiobookshelf` waits for `rook-ceph-cluster` to be installed and healthy before deploying or upgrading.
 
 <details>
   <summary>Click to see a high-level architecture diagram</summary>
@@ -80,8 +80,8 @@ graph LR
     B["📦 Kustomization<br/>rook-ceph-cluster"]:::kustom
     C["🎯 HelmRelease<br/>rook-ceph"]:::helm
     D["🎯 HelmRelease<br/>rook-ceph-cluster"]:::helm
-    E["📦 Kustomization<br/>actual"]:::kustom
-    F["🎯 HelmRelease<br/>actual"]:::helm
+    E["📦 Kustomization<br/>audiobookshelf"]:::kustom
+    F["🎯 HelmRelease<br/>audiobookshelf"]:::helm
 
     A -->|Creates| C
     B -->|Creates| D

@@ -7,7 +7,6 @@ components:
   - ../../components/alerts
 resources:
   - ./namespace.yaml
-  - ./actual/ks.yaml
   - ./audiobookshelf/ks.yaml
   - ./autobrr/ks.yaml
   - ./bazarr/ks.yaml

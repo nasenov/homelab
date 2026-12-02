@@ -23,11 +23,6 @@ endpoints:
       - "[STATUS] == 200"
 
   # Internal Group
-  - name: actual
-    group: internal
-    url: https://actual.nasenov.dev
-    conditions:
-      - "[STATUS] == 200"
   - name: alertmanger
     group: internal
     url: https://alertmanager.nasenov.dev
@@ -146,6 +141,11 @@ endpoints:
   - name: sonarr
     group: internal
     url: https://sonarr.nasenov.dev
+    conditions:
+      - "[STATUS] == 200"
+  - name: sure
+    group: internal
+    url: https://sure.nasenov.dev/up
     conditions:
       - "[STATUS] == 200"
   - name: thelounge
