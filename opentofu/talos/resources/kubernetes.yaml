@@ -70,7 +70,7 @@ kind: KubeTalosAPIAccessConfig
 allowedRoles:
   - os:admin
 allowedKubernetesNamespaces:
-  - system-upgrade
+  - tuppr-system
 ---
 apiVersion: v1alpha1
 kind: KubeFlannelCNIConfig
