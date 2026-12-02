@@ -83,10 +83,7 @@ spec:
               - bundle
               - exec
               - sidekiq
-            env:
-              <<: *env
-              RAILS_MAX_THREADS: 4
-              RAILS_AI_MAX_THREADS: 1
+            env: *env
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}"
@@ -95,7 +92,7 @@ spec:
                 cpu: 10m
                 memory: 512Mi
               limits:
-                memory: 2Gi
+                memory: 1Gi
             securityContext:
               allowPrivilegeEscalation: false
               capabilities:
@@ -104,7 +101,6 @@ spec:
 
     service:
       app:
-        controller: web
         ports:
           http:
             port: *port
