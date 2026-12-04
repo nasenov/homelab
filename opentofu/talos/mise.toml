@@ -4,17 +4,17 @@ confirm = { message = "Bootstrap Kubernetes cluster?", default = "no" }
 run = [
   { task = ":apply" },
   { task = ":talosconfig" },
-  { task = ":kubeconfig", args = ["node"] },
+  { task = ":kubeconfig", args = ["--direct"] },
   { task = ":apps" },
   { task = ":kubeconfig" },
 ]
 
 [tasks.apply]
-description = "Apply OpenTofu"
+hide = true
 run = 'tofu apply --auto-approve'
 
 [tasks.apps]
-description = "Bootstrap cluster apps"
+hide = true
 run = '''
 kubectl create namespace external-secrets --dry-run=client -o yaml | kubectl apply -f -
 kubectl create secret generic bitwarden-access-token --namespace external-secrets \
@@ -41,11 +41,11 @@ tofu output --raw talosconfig > "$MISE_MONOREPO_ROOT/talosconfig"
 
 [tasks.kubeconfig]
 description = "Fetch kubeconfig"
-usage = 'arg "[lb]" default="cilium" help="Load balancer implementation"'
+usage = 'flag "--direct" help="Point the kubeconfig at a single controller instead of the Cilium VIP"'
 run = '''
 controller="$(talosctl config info -o json | jq -r '.endpoints[0]')"
 talosctl kubeconfig --nodes "$controller" --force "$MISE_MONOREPO_ROOT"
-if [[ "$usage_lb" != "cilium" ]]; then
+if [[ "${usage_direct:-}" == "true" ]]; then
     kubectl config set-cluster homelab --server "https://${controller}:6443"
 fi
 '''
