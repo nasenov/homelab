@@ -1,4 +1,25 @@
+min_version = "2026.11.3"
+monorepo_root = true
+
 [env]
 KUBECONFIG = "{{config_root}}/kubeconfig"
 TALOSCONFIG = "{{config_root}}/talosconfig"
-JUST_UNSTABLE = "1"
+
+[task_config]
+cascade = true
+shell = "bash -euo pipefail -c"
+
+[settings]
+task.quiet = true
+
+[monorepo]
+config_roots = ["kubernetes", "opentofu", "opentofu/talos"]
+
+[tasks.bootstrap-workstation]
+description = "Bootstrap workstation"
+run = [
+  "mise run //opentofu:init",
+  "mise run //opentofu:sync-tfvars",
+  "mise run //opentofu/talos:talosconfig",
+  "mise run //opentofu/talos:kubeconfig",
+]

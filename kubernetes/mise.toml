@@ -1,0 +1,60 @@
+[tasks.prune-pods]
+description = "Prune pods in Failed, Pending, or Succeeded state"
+run = '''
+for phase in Failed Pending Succeeded; do
+    kubectl delete pods --all-namespaces --field-selector status.phase="$phase" --ignore-not-found=true
+done
+'''
+
+[tasks.restore]
+description = "Restore a PVC from volsync"
+usage = '''
+arg "<ns>" help="Namespace of the app"
+arg "<app>" help="Name of the app"
+arg "[previous]" default="0" help="Previous snapshot to restore from"
+'''
+run = '''
+flux --namespace "$usage_ns" suspend kustomization "$usage_app"
+flux --namespace "$usage_ns" suspend helmrelease "$usage_app"
+kubectl --namespace "$usage_ns" get deploy,sts --selector app.kubernetes.io/name="$usage_app" --output name \
+    | xargs -r -I{} kubectl --namespace "$usage_ns" scale {} --replicas=0
+kubectl --namespace "$usage_ns" wait pod --for=delete --selector="app.kubernetes.io/name=$usage_app" --timeout=5m
+kubectl --namespace "$usage_ns" get replicationdestination "$usage_app"-dst --output json \
+    | jq "del(.status)
+        | .metadata = {name: \"$usage_app-manual\", namespace: .metadata.namespace}
+        | .spec.restic.copyMethod = \"Direct\"
+        | .spec.restic.destinationPVC = \"$usage_app\"
+        | .spec.restic.previous = $usage_previous" \
+    | kubectl apply --server-side --filename -
+kubectl --namespace "$usage_ns" wait job/volsync-dst-"$usage_app"-manual --for=create --timeout=120s
+kubectl --namespace "$usage_ns" wait job/volsync-dst-"$usage_app"-manual --for=condition=complete --timeout=120m
+kubectl --namespace "$usage_ns" delete replicationdestination "$usage_app"-manual
+flux --namespace "$usage_ns" resume kustomization "$usage_app"
+flux --namespace "$usage_ns" resume helmrelease "$usage_app"
+flux --namespace "$usage_ns" reconcile helmrelease "$usage_app" --force
+kubectl --namespace "$usage_ns" wait pod --for=condition=ready --selector="app.kubernetes.io/name=$usage_app" --timeout=5m
+'''
+
+[tasks.snapshot]
+description = "Snapshot volsync PVCs"
+run = '''
+kubectl get replicationsources --all-namespaces --no-headers | while read -r ns name _; do
+    kubectl --namespace "$ns" patch replicationsources "$name" --type merge -p "{\"spec\":{\"trigger\":{\"manual\":\"$(date +%s)\"}}}"
+done
+'''
+
+[tasks.sync]
+description = "Sync a resource"
+usage = '''
+arg "<resource>" help="Kind of resource to sync" {
+  choices "hr" "ks" "gitrepo" "ocirepo" "es"
+}
+'''
+run = '''
+kubectl get "$usage_resource" --all-namespaces --no-headers | while read -r ns name _; do
+    kubectl --namespace "$ns" annotate --field-manager flux-client-side-apply --overwrite "$usage_resource" "$name" \
+        "force-sync=$(date +%s)" \
+        "reconcile.fluxcd.io/requestedAt=$(date +%s)" \
+        "reconcile.fluxcd.io/forceAt=$(date +%s)"
+done
+'''
