@@ -23,7 +23,7 @@ endpoints:
       - "[STATUS] == 200"
 
   # Internal Group
-  - name: alertmanger
+  - name: alertmanager
     group: internal
     url: https://alertmanager.nasenov.dev
     conditions:
@@ -103,11 +103,6 @@ endpoints:
     url: https://miscale2pg.nasenov.dev/actuator/health/readiness
     conditions:
       - "[STATUS] == 200"
-  - name: prometheus
-    group: internal
-    url: https://prometheus.nasenov.dev
-    conditions:
-      - "[STATUS] == 200"
   - name: prowlarr
     group: internal
     url: https://prowlarr.nasenov.dev
@@ -156,6 +151,11 @@ endpoints:
   - name: victoria-logs
     group: internal
     url: https://victoria-logs.nasenov.dev
+    conditions:
+      - "[STATUS] == 200"
+  - name: victoria-metrics
+    group: internal
+    url: https://victoria-metrics.nasenov.dev
     conditions:
       - "[STATUS] == 200"
   - name: vikunja
