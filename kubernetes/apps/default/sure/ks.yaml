@@ -30,3 +30,4 @@ spec:
       APP: sure
       CNPG_MAJOR: "19"
       VOLSYNC_SCHEDULE: 48 * * * *
+      VOLSYNC_PVC: data-sure-0

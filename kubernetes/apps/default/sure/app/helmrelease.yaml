@@ -25,6 +25,23 @@ spec:
       web:
         annotations:
           reloader.stakater.com/auto: "true"
+        type: statefulset
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: data
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: volsync.backube
+                kind: ReplicationDestination
+                name: "{{ .Release.Name }}-dst"
+              accessMode: ReadWriteOnce
+              size: 1Gi
+              advancedMounts:
+                app:
+                  - path: /rails/storage
+                worker:
+                  - path: /rails/storage
         containers:
           app:
             image:
@@ -112,9 +129,3 @@ spec:
         parentRefs:
           - name: envoy-internal
             namespace: networking
-
-    persistence:
-      data:
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /rails/storage
