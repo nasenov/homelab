@@ -20,4 +20,5 @@ spec:
   postBuild:
     substitute:
       APP: sonarr
+      VOLSYNC_PVC: config-sonarr-0
       VOLSYNC_SCHEDULE: 36 * * * *
