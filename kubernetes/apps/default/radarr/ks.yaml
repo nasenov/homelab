@@ -20,4 +20,5 @@ spec:
   postBuild:
     substitute:
       APP: radarr
+      VOLSYNC_PVC: config-radarr-0
       VOLSYNC_SCHEDULE: 24 * * * *
