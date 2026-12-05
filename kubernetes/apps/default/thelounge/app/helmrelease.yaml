@@ -15,6 +15,18 @@ spec:
   values:
     controllers:
       thelounge:
+        type: statefulset
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: volsync.backube
+                kind: ReplicationDestination
+                name: "{{ .Release.Name }}-dst"
+              accessMode: ReadWriteOnce
+              size: 1Gi
         pod:
           securityContext:
             runAsNonRoot: true
@@ -59,7 +71,3 @@ spec:
         parentRefs:
           - name: envoy-internal
             namespace: networking
-
-    persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
