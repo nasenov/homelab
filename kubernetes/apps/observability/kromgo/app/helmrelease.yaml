@@ -13,8 +13,6 @@ spec:
       ref:
         tag: 0.16.4
   values:
-    replicaCount: 2
-
     config:
       prometheus: http://vmsingle-victoria-metrics-k8s-stack.observability.svc.cluster.local:8428
       badges:
@@ -82,13 +80,7 @@ spec:
           query: alertmanager_alerts{state="active"} - 1 # Ignore Watchdog
           colorExpr: 'colorScale(result, [1.0], ["green", "red"])'
 
-    httpRoute:
-      enabled: true
-      hostnames:
-        - "{{ .Release.Name }}.nasenov.dev"
-      parentRefs:
-        - name: envoy-external
-          namespace: networking
+    replicaCount: 2
 
     resources:
       requests:
@@ -103,3 +95,15 @@ spec:
             labelSelector:
               matchLabels:
                 app.kubernetes.io/name: kromgo
+
+    monitoring:
+      serviceMonitor:
+        enabled: true
+
+    httpRoute:
+      enabled: true
+      hostnames:
+        - "{{ .Release.Name }}.nasenov.dev"
+      parentRefs:
+        - name: envoy-external
+          namespace: networking
