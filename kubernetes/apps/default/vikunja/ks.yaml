@@ -20,4 +20,5 @@ spec:
   postBuild:
     substitute:
       APP: vikunja
+      VOLSYNC_PVC: data-vikunja-0
       VOLSYNC_SCHEDULE: 48 * * * *

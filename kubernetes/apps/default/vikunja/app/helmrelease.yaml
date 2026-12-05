@@ -17,6 +17,18 @@ spec:
       vikunja:
         annotations:
           reloader.stakater.com/auto: "true"
+        type: statefulset
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: data
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: volsync.backube
+                kind: ReplicationDestination
+                name: "{{ .Release.Name }}-dst"
+              accessMode: ReadWriteOnce
+              size: 1Gi
         pod:
           securityContext:
             runAsNonRoot: true
@@ -89,7 +101,5 @@ spec:
             namespace: networking
 
     persistence:
-      data:
-        existingClaim: "{{ .Release.Name }}"
       tmp:
         type: emptyDir
