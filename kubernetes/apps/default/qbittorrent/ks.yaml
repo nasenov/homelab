@@ -21,4 +21,5 @@ spec:
   postBuild:
     substitute:
       APP: qbittorrent
+      VOLSYNC_PVC: config-qbittorrent-0
       VOLSYNC_SCHEDULE: 24 * * * *
