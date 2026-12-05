@@ -2,14 +2,6 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "packageRules": [
     {
-      "description": "Auto-merge high-cadence OCI packages weekly",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["ghcr.io/prometheus-community/charts/kube-prometheus-stack"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "automerge": true,
-      "schedule": ["before 6am on Monday"]
-    },
-    {
       "description": "Auto-merge GitHub Actions",
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["minor", "patch", "digest"],

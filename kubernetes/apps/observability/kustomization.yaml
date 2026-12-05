@@ -11,7 +11,7 @@ resources:
   - ./grafana-mcp/ks.yaml
   - ./grafana-operator/ks.yaml
   - ./kromgo/ks.yaml
-  - ./kube-prometheus-stack/ks.yaml
+  - ./prometheus-operator-crds/ks.yaml
   - ./smartctl-exporter/ks.yaml
   - ./talos-logs-relay/ks.yaml
   - ./unpoller/ks.yaml

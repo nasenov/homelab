@@ -61,6 +61,13 @@ spec:
         prometheus-remote-write:
           enabled: false
 
+    defaultRules:
+      rules:
+        RecordingRulesNoData:
+          spec:
+            # The kube-scheduler quantile rules often have no samples
+            expr: sum(vmalert_recording_rules_last_evaluation_samples{group!="kube-scheduler.rules"}) without(id) < 1
+
     extraRules:
       dockerhub-rules:
         groups:
@@ -131,25 +138,111 @@ spec:
             memory: 256Mi
 
     vmsingle:
-      enabled: false
-
-    vmcluster:
-      enabled: false
-
-    vmdistributed:
-      enabled: false
+      spec:
+        useStrictSecurity: true
+        retentionPeriod: 30d
+        retentionMaxDiskSpaceUsageBytes: 56GiB
+        image:
+          repository: victoriametrics/victoria-metrics
+          tag: v1.157.0-enterprise
+        extraArgs:
+          eula: "true"
+        resources:
+          requests:
+            cpu: 100m
+          limits:
+            memory: 2Gi
+        storage:
+          storageClassName: ceph-block
+          resources:
+            requests:
+              storage: 64Gi
+      route:
+        enabled: true
+        hostnames:
+          - victoria-metrics.nasenov.dev
+        parentRefs:
+          - name: envoy-internal
+            namespace: networking
 
     vmagent:
-      enabled: false
-
-    vmalert:
-      enabled: false
-
-    vmauth:
-      enabled: false
+      spec:
+        useStrictSecurity: true
+        # On another node, vmagent keeps scraping into its queue while the vmsingle node restarts
+        affinity:
+          podAntiAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+              - weight: 100
+                podAffinityTerm:
+                  labelSelector:
+                    matchLabels:
+                      app.kubernetes.io/name: vmsingle
+                topologyKey: kubernetes.io/hostname
+        resources:
+          requests:
+            cpu: 10m
+          limits:
+            memory: 256Mi
 
     alertmanager:
-      enabled: false
+      config:
+        route:
+          receiver: discord
+          group_by:
+            - alertname
+            - cluster
+            - job
+          group_interval: 5m
+          group_wait: 1m
+          repeat_interval: 12h
+          routes:
+            - receiver: "null"
+              matchers:
+                - 'alertname=~"InfoInhibitor|Watchdog"'
+            - receiver: discord
+              matchers:
+                - 'severity="critical"'
+        inhibit_rules:
+          - source_matchers:
+              - 'severity="critical"'
+            target_matchers:
+              - 'severity="warning"'
+            equal:
+              - alertname
+              - namespace
+        receivers:
+          - name: "null"
+          - name: discord
+            discord_configs:
+              - webhook_url_file: /etc/vm/secrets/alertmanager/ALERTMANAGER_DISCORD_WEBHOOK_URL
+      spec:
+        externalURL: https://alertmanager.nasenov.dev
+        image:
+          repository: prometheus/alertmanager
+        secrets:
+          - alertmanager
+        resources:
+          requests:
+            cpu: 10m
+            memory: 64Mi
+          limits:
+            memory: 64Mi
+        storage:
+          volumeClaimTemplate:
+            spec:
+              storageClassName: ceph-block
+              resources:
+                requests:
+                  storage: 1Gi
+      monzoTemplate:
+        enabled: false
+      route:
+        enabled: true
+        hostnames:
+          - alertmanager.nasenov.dev
+        parentRefs:
+          - name: envoy-internal
+            namespace: networking
 
     grafana:
       enabled: false

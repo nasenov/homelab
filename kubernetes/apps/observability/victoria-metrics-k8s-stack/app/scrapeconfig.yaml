@@ -1,0 +1,30 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/scrapeconfig_v1alpha1.json
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: truenas-node-exporter
+spec:
+  staticConfigs:
+    - targets:
+        - node-exporter.truenas.nasenov.dev
+      labels:
+        instance: truenas
+  relabelings:
+    - targetLabel: job
+      replacement: truenas-node-exporter
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/scrapeconfig_v1alpha1.json
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: truenas-smartctl-exporter
+spec:
+  staticConfigs:
+    - targets:
+        - smartctl-exporter.truenas.nasenov.dev
+      labels:
+        instance: truenas
+  relabelings:
+    - targetLabel: job
+      replacement: truenas-smartctl-exporter
