@@ -151,46 +151,6 @@ spec:
     alertmanager:
       enabled: false
 
-    vlcluster:
-      enabled: false
-
-    vldistributed:
-      enabled: false
-
-    vtsingle:
-      enabled: false
-
-    vtcluster:
-      enabled: false
-
-    defaultDatasources:
-      victoriametrics:
-        datasources: []
-      victorialogs:
-        datasources: []
-      victoriatraces:
-        datasources: []
-      alertmanager:
-        datasources: []
-
-    kubeApiServer:
-      enabled: false
-
-    kubeControllerManager:
-      enabled: false
-
-    kubeScheduler:
-      enabled: false
-
-    kubeEtcd:
-      enabled: false
-
-    kubelet:
-      enabled: false
-
-    coreDns:
-      enabled: false
-
     grafana:
       enabled: false
 
@@ -207,3 +167,53 @@ spec:
           cpu: 10m
         limits:
           memory: 256Mi
+
+    kubeApiServer:
+      vmScrape:
+        spec:
+          endpoints:
+            - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+              port: https
+              scheme: https
+              tlsConfig:
+                caFile: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+                serverName: kubernetes
+              metricRelabelConfigs:
+                - action: drop
+                  regex: (etcd_request|apiserver_request_slo|apiserver_request_sli|apiserver_request)_duration_seconds_bucket;(0\.15|0\.2|0\.3|0\.35|0\.4|0\.45|0\.6|0\.7|0\.8|0\.9|1\.25|1\.5|1\.75|2|3|3\.5|4|4\.5|6|7|8|9|15|20|40|45|50)(\.0)?
+                  sourceLabels: [__name__, le]
+                - action: drop
+                  regex: (apiserver_request_body_size_bytes|apiserver_response_sizes|apiserver_storage_list_duration_seconds|apiserver_watch_cache_initialization_duration_seconds|apiserver_watch_cache_read_wait_seconds|apiserver_watch_events_dispatch_duration_seconds|apiserver_watch_events_sizes|apiserver_watch_list_duration_seconds|etcd_request_duration_seconds)_(bucket|count|sum)
+                  sourceLabels: [__name__]
+
+    kubeControllerManager:
+      vmScrape:
+        spec:
+          endpoints:
+            - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+              port: http-metrics
+              scheme: https
+              tlsConfig:
+                insecureSkipVerify: true
+
+    kubeEtcd:
+      service:
+        port: 2381
+        targetPort: 2381
+        selector:
+          component: kube-apiserver
+      vmScrape:
+        spec:
+          endpoints:
+            - port: http-metrics
+              scheme: http
+
+    kubeScheduler:
+      vmScrape:
+        spec:
+          endpoints:
+            - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+              port: http-metrics
+              scheme: https
+              tlsConfig:
+                insecureSkipVerify: true
