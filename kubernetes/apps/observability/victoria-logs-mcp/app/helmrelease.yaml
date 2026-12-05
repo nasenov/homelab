@@ -39,3 +39,6 @@ spec:
 
     vl:
       entrypoint: http://vlsingle-vmstack-victoria-metrics-k8s-stack.observability.svc.cluster.local:9428
+
+    scrape:
+      enabled: true
