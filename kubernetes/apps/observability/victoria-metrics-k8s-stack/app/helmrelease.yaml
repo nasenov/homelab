@@ -166,6 +166,16 @@ spec:
     vmagent:
       spec:
         useStrictSecurity: true
+        statefulMode: true
+        statefulStorage:
+          volumeClaimTemplate:
+            spec:
+              storageClassName: ceph-block
+              resources:
+                requests:
+                  storage: 1Gi
+        remoteWriteSettings:
+          maxDiskUsagePerURL: 800MiB
         # On another node, vmagent keeps scraping into its queue while the vmsingle node restarts
         affinity:
           podAntiAffinity:
