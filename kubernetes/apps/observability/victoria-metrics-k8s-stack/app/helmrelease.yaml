@@ -84,6 +84,48 @@ spec:
         host: https://grafana.nasenov.dev
         datasource: prometheus
 
+    vlsingle:
+      enabled: true
+      spec:
+        retentionPeriod: 30d
+        retentionMaxDiskSpaceUsageBytes: 6GiB
+        resources:
+          requests:
+            cpu: 10m
+          limits:
+            memory: 2Gi
+        storage:
+          storageClassName: ceph-block
+          resources:
+            requests:
+              storage: 8Gi
+      route:
+        enabled: true
+        hostnames:
+          - victoria-logs.nasenov.dev
+        parentRefs:
+          - name: envoy-internal
+            namespace: networking
+
+    vlagent:
+      enabled: true
+      spec:
+        k8sCollector:
+          decolorizeFields:
+            - _msg
+          streamFields:
+            - kubernetes.pod_name
+            - kubernetes.pod_namespace
+            - kubernetes.container_name
+            - kubernetes.pod_labels.app.kubernetes.io/name
+        remoteWriteSettings:
+          maxDiskUsagePerURL: 10GB
+        resources:
+          requests:
+            cpu: 10m
+          limits:
+            memory: 256Mi
+
     vmsingle:
       enabled: false
 
@@ -105,16 +147,10 @@ spec:
     alertmanager:
       enabled: false
 
-    vlsingle:
-      enabled: false
-
     vlcluster:
       enabled: false
 
     vldistributed:
-      enabled: false
-
-    vlagent:
       enabled: false
 
     vtsingle:

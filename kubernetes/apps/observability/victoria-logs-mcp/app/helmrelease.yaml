@@ -38,4 +38,4 @@ spec:
           - ALL
 
     vl:
-      entrypoint: http://victoria-logs.observability.svc.cluster.local:9428
+      entrypoint: http://vlsingle-vmstack-victoria-metrics-k8s-stack.observability.svc.cluster.local:9428

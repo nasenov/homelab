@@ -7,9 +7,6 @@ metadata:
 spec:
   interval: 1h
   targetNamespace: observability
-  dependsOn:
-    - name: victoria-logs
-      namespace: observability
   path: ./kubernetes/apps/observability/victoria-logs-mcp/app
   prune: true
   sourceRef:
