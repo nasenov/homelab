@@ -92,7 +92,7 @@ spec:
     external:
       grafana:
         host: https://grafana.nasenov.dev
-        datasource: VictoriaMetrics
+        datasource: prometheus
 
     vlsingle:
       enabled: true
