@@ -5,7 +5,7 @@ kind: ReplicationSource
 metadata:
   name: ${APP}
 spec:
-  sourcePVC: ${APP}
+  sourcePVC: ${VOLSYNC_PVC:=${APP}}
   paused: false
   trigger:
     schedule: ${VOLSYNC_SCHEDULE:=0 * * * *}

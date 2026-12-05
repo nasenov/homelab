@@ -1,8 +1,13 @@
+# DEPRECATED: this static PVC will be removed once every app using this
+# component runs as a StatefulSet. At that point the seeding dataSourceRef
+# moves onto each StatefulSet's volumeClaimTemplates entry (the chart renders
+# it), and this file plus its entry in kustomization.yaml are deleted. The
+# VOLSYNC_PVC substitution overrides become redundant then as well.
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: ${APP}
+  name: ${VOLSYNC_PVC:=${APP}}
 spec:
   storageClassName: ${VOLSYNC_STORAGECLASS:=ceph-block}
   dataSourceRef:
