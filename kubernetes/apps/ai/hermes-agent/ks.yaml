@@ -20,4 +20,3 @@ spec:
   postBuild:
     substitute:
       APP: hermes-agent
-      VOLSYNC_PVC: data-hermes-agent-0

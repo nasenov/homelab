@@ -20,5 +20,4 @@ spec:
   postBuild:
     substitute:
       APP: autobrr
-      VOLSYNC_PVC: config-autobrr-0
       VOLSYNC_SCHEDULE: 0 * * * *

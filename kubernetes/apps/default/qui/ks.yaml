@@ -20,5 +20,4 @@ spec:
   postBuild:
     substitute:
       APP: qui
-      VOLSYNC_PVC: config-qui-0
       VOLSYNC_SCHEDULE: 24 * * * *

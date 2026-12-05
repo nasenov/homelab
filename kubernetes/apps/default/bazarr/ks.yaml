@@ -20,5 +20,4 @@ spec:
   postBuild:
     substitute:
       APP: bazarr
-      VOLSYNC_PVC: config-bazarr-0
       VOLSYNC_SCHEDULE: 0 * * * *

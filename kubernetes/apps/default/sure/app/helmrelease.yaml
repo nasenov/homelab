@@ -29,7 +29,7 @@ spec:
         statefulset:
           podManagementPolicy: Parallel
           volumeClaimTemplates:
-            - name: data
+            - name: config
               storageClass: ceph-block
               dataSourceRef:
                 apiGroup: volsync.backube

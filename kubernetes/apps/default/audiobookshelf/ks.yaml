@@ -20,5 +20,4 @@ spec:
   postBuild:
     substitute:
       APP: audiobookshelf
-      VOLSYNC_PVC: config-audiobookshelf-0
       VOLSYNC_SCHEDULE: 0 * * * *

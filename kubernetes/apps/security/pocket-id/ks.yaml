@@ -20,4 +20,3 @@ spec:
   postBuild:
     substitute:
       APP: pocket-id
-      VOLSYNC_PVC: data-pocket-id-0

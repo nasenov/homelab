@@ -21,7 +21,7 @@ spec:
         statefulset:
           podManagementPolicy: Parallel
           volumeClaimTemplates:
-            - name: data
+            - name: config
               storageClass: ceph-block
               dataSourceRef:
                 apiGroup: volsync.backube
@@ -94,9 +94,5 @@ spec:
             namespace: networking
 
     persistence:
-      data:
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /app/data
       tmp:
         type: emptyDir

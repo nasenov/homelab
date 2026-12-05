@@ -20,5 +20,4 @@ spec:
   postBuild:
     substitute:
       APP: thelounge
-      VOLSYNC_PVC: config-thelounge-0
       VOLSYNC_SCHEDULE: 48 * * * *

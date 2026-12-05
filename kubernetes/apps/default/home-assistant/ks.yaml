@@ -22,5 +22,4 @@ spec:
   postBuild:
     substitute:
       APP: home-assistant
-      VOLSYNC_PVC: config-home-assistant-0
       VOLSYNC_SCHEDULE: 12 * * * *

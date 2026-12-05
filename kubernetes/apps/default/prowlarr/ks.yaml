@@ -20,5 +20,4 @@ spec:
   postBuild:
     substitute:
       APP: prowlarr
-      VOLSYNC_PVC: config-prowlarr-0
       VOLSYNC_SCHEDULE: 24 * * * *
