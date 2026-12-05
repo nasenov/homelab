@@ -19,7 +19,7 @@ spec:
           app:
             image:
               repository: ghcr.io/gameservermanagers/gameserver
-              tag: cs@sha256:b4a528d1057ada4d9fe9020a69fd84d070e07675d825f4e4df8c36f3cf4688c4
+              tag: cs@sha256:2f5d3588bdb41d5bb1c76ad154679ad928c08a5a5d228ab72f3cb541cee90d2f
             env:
               LGSM_GITHUBBRANCH: develop
             resources:
