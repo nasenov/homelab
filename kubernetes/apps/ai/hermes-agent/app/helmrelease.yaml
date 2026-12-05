@@ -17,6 +17,21 @@ spec:
       hermes-agent:
         annotations:
           reloader.stakater.com/auto: "true"
+        type: statefulset
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: data
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: volsync.backube
+                kind: ReplicationDestination
+                name: "{{ .Release.Name }}-dst"
+              accessMode: ReadWriteOnce
+              size: 1Gi
+              advancedMounts:
+                app:
+                  - path: /opt/data
         pod:
           securityContext:
             fsGroup: 1000
@@ -92,9 +107,3 @@ spec:
           - backendRefs:
               - identifier: app
                 port: *dashboardPort
-
-    persistence:
-      data:
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /opt/data
