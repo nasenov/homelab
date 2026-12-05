@@ -169,9 +169,6 @@ spec:
       alertmanager:
         datasources: []
 
-    prometheus-node-exporter:
-      enabled: false
-
     kube-state-metrics:
       enabled: false
 
@@ -195,3 +192,10 @@ spec:
 
     grafana:
       enabled: false
+
+    prometheus-node-exporter:
+      resources:
+        requests:
+          cpu: 10m
+        limits:
+          memory: 32Mi
