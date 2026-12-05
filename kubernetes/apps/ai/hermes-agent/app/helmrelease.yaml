@@ -60,16 +60,6 @@ spec:
               - secretRef:
                   name: "{{ .Release.Name }}"
             probes:
-              startup:
-                enabled: true
-                custom: true
-                spec:
-                  httpGet:
-                    path: /health
-                    port: *apiPort
-                  periodSeconds: 5
-                  timeoutSeconds: 1
-                  failureThreshold: 60
               liveness: &probes
                 enabled: true
                 custom: true
@@ -82,6 +72,17 @@ spec:
                   timeoutSeconds: 1
                   failureThreshold: 3
               readiness: *probes
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health
+                    port: *apiPort
+                  initialDelaySeconds: 0
+                  periodSeconds: 10
+                  timeoutSeconds: 1
+                  failureThreshold: 30
             resources:
               requests:
                 cpu: 10m
