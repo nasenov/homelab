@@ -35,6 +35,27 @@ spec:
     defaultDashboards:
       grafanaOperator:
         enabled: true
+      dashboards:
+        k8s-resources-multicluster:
+          enabled: false
+        k8s-resources-windows-cluster:
+          enabled: false
+        k8s-resources-windows-namespace:
+          enabled: false
+        k8s-resources-windows-pod:
+          enabled: false
+        k8s-windows-cluster-rsrc-use:
+          enabled: false
+        k8s-windows-node-rsrc-use:
+          enabled: false
+        nodes-aix:
+          enabled: false
+        nodes-darwin:
+          enabled: false
+        prometheus:
+          enabled: false
+        prometheus-remote-write:
+          enabled: false
 
     extraRules:
       dockerhub-rules:
@@ -57,6 +78,11 @@ spec:
                 expr: (kube_pod_container_status_restarts_total - kube_pod_container_status_restarts_total offset 10m >= 1) and ignoring (reason) min_over_time(kube_pod_container_status_last_terminated_reason{reason="OOMKilled"}[10m]) == 1
                 labels:
                   severity: critical
+
+    external:
+      grafana:
+        host: https://grafana.nasenov.dev
+        datasource: prometheus
 
     vmsingle:
       enabled: false
@@ -107,9 +133,6 @@ spec:
       alertmanager:
         datasources: []
 
-    grafana:
-      enabled: false
-
     prometheus-node-exporter:
       enabled: false
 
@@ -132,4 +155,7 @@ spec:
       enabled: false
 
     coreDns:
+      enabled: false
+
+    grafana:
       enabled: false
