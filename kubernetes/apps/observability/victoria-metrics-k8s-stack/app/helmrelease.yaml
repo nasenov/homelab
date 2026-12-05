@@ -12,6 +12,10 @@ spec:
       url: oci://ghcr.io/victoriametrics/helm-charts/victoria-metrics-k8s-stack
       ref:
         tag: 0.99.1
+  valuesFrom:
+    - kind: ConfigMap
+      name: flux-metrics
+      valuesKey: flux-metrics.yaml
   values:
     global:
       image:
@@ -169,9 +173,6 @@ spec:
       alertmanager:
         datasources: []
 
-    kube-state-metrics:
-      enabled: false
-
     kubeApiServer:
       enabled: false
 
@@ -199,3 +200,10 @@ spec:
           cpu: 10m
         limits:
           memory: 32Mi
+
+    kube-state-metrics:
+      resources:
+        requests:
+          cpu: 10m
+        limits:
+          memory: 256Mi
