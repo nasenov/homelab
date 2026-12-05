@@ -15,6 +15,18 @@ spec:
   values:
     controllers:
       audiobookshelf:
+        type: statefulset
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: volsync.backube
+                kind: ReplicationDestination
+                name: "{{ .Release.Name }}-dst"
+              accessMode: ReadWriteOnce
+              size: 1Gi
         pod:
           securityContext:
             runAsNonRoot: true
@@ -73,8 +85,6 @@ spec:
             namespace: networking
 
     persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
       media:
         type: nfs
         server: truenas.nasenov.dev
