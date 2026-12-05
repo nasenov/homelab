@@ -30,9 +30,8 @@ spec:
       resources:
         requests:
           cpu: 10m
-          memory: 64Mi
         limits:
-          memory: 64Mi
+          memory: 128Mi
       serviceMonitor:
         enabled: true
 
@@ -150,7 +149,7 @@ spec:
           requests:
             cpu: 100m
           limits:
-            memory: 4Gi
+            memory: 2Gi
         storage:
           storageClassName: ceph-block
           resources:
