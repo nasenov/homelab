@@ -35,6 +35,9 @@ spec:
       name: victoria-logs
     - group: gateway.envoyproxy.io
       kind: Backend
+      name: victoria-metrics
+    - group: gateway.envoyproxy.io
+      kind: Backend
       name: vikunja
       path: /api/v2/mcp
       securityPolicy:
@@ -84,6 +87,17 @@ spec:
   endpoints:
     - fqdn:
         hostname: victoria-logs-mcp.observability.svc.cluster.local
+        port: 8080
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.envoyproxy.io/backend_v1alpha1.json
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: victoria-metrics
+spec:
+  endpoints:
+    - fqdn:
+        hostname: victoria-metrics-mcp.observability.svc.cluster.local
         port: 8080
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.envoyproxy.io/backend_v1alpha1.json
