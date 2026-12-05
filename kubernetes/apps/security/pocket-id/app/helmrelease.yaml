@@ -17,6 +17,21 @@ spec:
       pocket-id:
         annotations:
           reloader.stakater.com/auto: "true"
+        type: statefulset
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: data
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: volsync.backube
+                kind: ReplicationDestination
+                name: "{{ .Release.Name }}-dst"
+              accessMode: ReadWriteOnce
+              size: 1Gi
+              advancedMounts:
+                app:
+                  - path: /app/data
         pod:
           securityContext:
             runAsNonRoot: true
