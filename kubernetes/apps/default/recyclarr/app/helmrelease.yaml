@@ -9,10 +9,13 @@ spec:
   chart:
     kind: OCIRepository
     spec:
-      url: oci://ghcr.io/recyclarr/charts/recyclarr
+      url: oci://ghcr.io/recyclarr/charts-dev/recyclarr
       ref:
-        tag: 9.0.0
+        tag: 0.0.0-master
   values:
+    controller:
+      kind: StatefulSet
+
     apiKey:
       existingSecret: recyclarr
       existingSecretKey: RECYCLARR_API_KEY
@@ -41,4 +44,10 @@ spec:
 
     persistence:
       state:
-        existingClaim: recyclarr
+        storageClass: ceph-block
+        accessMode: ReadWriteOnce
+        size: 1Gi
+        dataSourceRef:
+          apiGroup: volsync.backube
+          kind: ReplicationDestination
+          name: "{{ .Release.Name }}-dst"
