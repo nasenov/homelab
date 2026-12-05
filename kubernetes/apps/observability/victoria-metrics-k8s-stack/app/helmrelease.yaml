@@ -141,7 +141,6 @@ spec:
       spec:
         useStrictSecurity: true
         retentionPeriod: 30d
-        retentionMaxDiskSpaceUsageBytes: 56GiB
         image:
           repository: victoriametrics/victoria-metrics
           tag: v1.157.0-enterprise
