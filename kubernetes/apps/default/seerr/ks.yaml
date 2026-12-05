@@ -20,4 +20,5 @@ spec:
   postBuild:
     substitute:
       APP: seerr
+      VOLSYNC_PVC: config-seerr-0
       VOLSYNC_SCHEDULE: 36 * * * *

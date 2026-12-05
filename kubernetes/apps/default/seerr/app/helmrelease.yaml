@@ -15,6 +15,21 @@ spec:
   values:
     controllers:
       seerr:
+        type: statefulset
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: volsync.backube
+                kind: ReplicationDestination
+                name: "{{ .Release.Name }}-dst"
+              accessMode: ReadWriteOnce
+              size: 1Gi
+              advancedMounts:
+                app:
+                  - path: /app/config
         pod:
           securityContext:
             runAsNonRoot: true
@@ -71,9 +86,5 @@ spec:
             namespace: networking
 
     persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /app/config
       tmp:
         type: emptyDir
