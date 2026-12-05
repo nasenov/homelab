@@ -15,6 +15,18 @@ spec:
   values:
     controllers:
       home-assistant:
+        type: statefulset
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: volsync.backube
+                kind: ReplicationDestination
+                name: "{{ .Release.Name }}-dst"
+              accessMode: ReadWriteOnce
+              size: 1Gi
         pod:
           annotations:
             k8s.v1.cni.cncf.io/networks: |-
@@ -76,7 +88,5 @@ spec:
             namespace: networking
 
     persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
       tmp:
         type: emptyDir
