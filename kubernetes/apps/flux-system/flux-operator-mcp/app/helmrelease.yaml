@@ -21,7 +21,7 @@ spec:
     resources:
       requests:
         cpu: 10m
-        memory: 128Mi
+        memory: 256Mi
       limits:
         cpu: null
-        memory: 128Mi
+        memory: 256Mi

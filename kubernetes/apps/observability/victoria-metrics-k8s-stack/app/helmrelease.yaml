@@ -176,6 +176,8 @@ spec:
                     matchLabels:
                       app.kubernetes.io/name: vmsingle
                   topologyKey: kubernetes.io/hostname
+        extraArgs:
+          promscrape.maxScrapeSize: 32MiB
         resources:
           requests:
             cpu: 10m
