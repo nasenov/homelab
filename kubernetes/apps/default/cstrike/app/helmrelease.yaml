@@ -15,6 +15,21 @@ spec:
   values:
     controllers:
       cstrike:
+        type: statefulset
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: data
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: volsync.backube
+                kind: ReplicationDestination
+                name: "{{ .Release.Name }}-dst"
+              accessMode: ReadWriteOnce
+              size: 2Gi
+              advancedMounts:
+                app:
+                  - path: /data
         containers:
           app:
             image:
@@ -60,12 +75,6 @@ spec:
             targetPort: 8080
 
     persistence:
-      data:
-        existingClaim: "{{ .Release.Name }}"
-        advancedMounts:
-          cstrike:
-            app:
-              - path: /data
       fastdl:
         forceRename: cstrike-fastdl
         type: persistentVolumeClaim

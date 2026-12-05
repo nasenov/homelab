@@ -20,5 +20,6 @@ spec:
   postBuild:
     substitute:
       APP: cstrike
+      VOLSYNC_PVC: data-cstrike-0
       VOLSYNC_CAPACITY: 2Gi
       VOLSYNC_SCHEDULE: 12 * * * *
