@@ -8,7 +8,7 @@ spec:
   retentionPolicy: 7d
   configuration:
     destinationPath: s3://postgres/barman-cloud/database/${APP}
-    endpointURL: https://s3.truenas.nasenov.dev
+    endpointURL: https://truenas.nasenov.dev:9000
     s3Credentials:
       accessKeyId:
         name: postgres-objectstore
