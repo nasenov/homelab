@@ -18,30 +18,11 @@ spec:
         runAsNonRoot: true
         runAsUser: 1000
         runAsGroup: 1000
-        fsGroup: 1000
-        fsGroupChangePolicy: OnRootMismatch
 
     controllers:
       web:
         annotations:
           reloader.stakater.com/auto: "true"
-        type: statefulset
-        statefulset:
-          podManagementPolicy: Parallel
-          volumeClaimTemplates:
-            - name: config
-              storageClass: ceph-block
-              dataSourceRef:
-                apiGroup: volsync.backube
-                kind: ReplicationDestination
-                name: "{{ .Release.Name }}-dst"
-              accessMode: ReadWriteOnce
-              size: 1Gi
-              advancedMounts:
-                app:
-                  - path: /rails/storage
-                worker:
-                  - path: /rails/storage
         containers:
           app:
             image:
@@ -65,6 +46,11 @@ spec:
               AUTH_PROVIDERS_SOURCE: db
               AUTH_LOCAL_LOGIN_ENABLED: "false"
               ONBOARDING_STATE: closed
+              ACTIVE_STORAGE_SERVICE: generic_s3
+              GENERIC_S3_ENDPOINT: https://truenas.nasenov.dev:9000
+              GENERIC_S3_BUCKET: sure
+              GENERIC_S3_REGION: us-east-1
+              GENERIC_S3_FORCE_PATH_STYLE: "true"
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}"
@@ -92,6 +78,9 @@ spec:
               capabilities:
                 drop:
                   - ALL
+
+      worker:
+        containers:
           worker:
             image:
               repository: ghcr.io/we-promise/sure
@@ -118,6 +107,7 @@ spec:
 
     service:
       app:
+        controller: web
         ports:
           http:
             port: *port

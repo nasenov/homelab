@@ -10,7 +10,6 @@ spec:
   components:
     - ../../../../components/cnpg
     - ../../../../components/dragonfly
-    - ../../../../components/volsync
   dependsOn:
     - name: barman-cloud
       namespace: database
@@ -29,4 +28,3 @@ spec:
     substitute:
       APP: sure
       CNPG_MAJOR: "19"
-      VOLSYNC_SCHEDULE: 48 * * * *
