@@ -23,6 +23,7 @@ spec:
       web:
         annotations:
           reloader.stakater.com/auto: "true"
+        strategy: RollingUpdate
         containers:
           app:
             image:
@@ -80,6 +81,7 @@ spec:
                   - ALL
 
       worker:
+        strategy: RollingUpdate
         containers:
           worker:
             image:
