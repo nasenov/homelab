@@ -1,6 +1,6 @@
 data "talos_image_factory_extensions_versions" "this" {
   # renovate: datasource=custom.talos-factory depName=siderolabs/talos
-  talos_version = "v1.14.7"
+  talos_version = "v1.15.0-beta.1"
 
   filters = {
     names = [
@@ -61,6 +61,31 @@ resource "talos_machine_configuration_apply" "this" {
       kind       = "HostnameConfig"
       hostname   = each.key
       auto       = "off"
+    }),
+    yamlencode({
+      version = "v1alpha1"
+      machine = {
+        logging = {
+          destinations = [
+            {
+              endpoint = "tcp://127.0.0.1:6050/"
+              format   = "json_lines"
+              extraTags = {
+                node = each.key
+              }
+            }
+          ]
+        }
+      }
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "KmsgLogConfig"
+      name       = "talos-logs-relay"
+      url        = "tcp://127.0.0.1:6050/"
+      extraTags = {
+        node = each.key
+      }
     }),
     yamlencode({
       apiVersion = "v1alpha1"
