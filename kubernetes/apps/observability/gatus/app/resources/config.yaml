@@ -165,11 +165,6 @@ endpoints:
       - "[STATUS] == 200"
 
   # Infrastructure Group
-  - name: garage
-    group: infrastructure
-    url: https://garage.truenas.nasenov.dev/health
-    conditions:
-      - "[STATUS] == 200"
   - name: meshcentral
     group: infrastructure
     url: https://meshcentral.truenas.nasenov.dev
