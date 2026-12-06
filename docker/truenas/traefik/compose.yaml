@@ -25,6 +25,7 @@ services:
       - --certificatesResolvers.letsencrypt.acme.caServer=https://acme-v02.api.letsencrypt.org/directory
       - --certificatesResolvers.letsencrypt.acme.dnsChallenge.provider=cloudflare
       - --certificatesResolvers.letsencrypt.acme.storage=/acme/acme.json
+      - --certificatesResolvers.letsencrypt.acme.keyType=EC384
     environment:
       CLOUDFLARE_DNS_API_TOKEN_FILE: /run/secrets/traefik_cloudflare_api_token
     secrets:
