@@ -1,11 +1,3 @@
-[tasks.prune-pods]
-description = "Prune pods in Failed, Pending, or Succeeded state"
-run = '''
-for phase in Failed Pending Succeeded; do
-    kubectl delete pods --all-namespaces --field-selector status.phase="$phase" --ignore-not-found=true
-done
-'''
-
 [tasks.restore]
 description = "Restore a PVC from volsync"
 usage = '''
