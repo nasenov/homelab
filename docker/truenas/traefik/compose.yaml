@@ -2,7 +2,7 @@
 services:
   traefik:
     container_name: traefik
-    image: traefik:v3.8.0
+    image: traefik:v3.8.1
     labels:
       - traefik.enable=true
       - traefik.http.routers.dashboard.rule=Host(`traefik.truenas.nasenov.dev`)
