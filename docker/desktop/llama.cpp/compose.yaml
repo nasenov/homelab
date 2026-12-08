@@ -1,0 +1,38 @@
+---
+services:
+  llama.cpp:
+    container_name: llama.cpp
+    image: ghcr.io/ggml-org/llama.cpp:server-vulkan@sha256:03f40a5a8ad74c8e6e477db85b7a8688ec8a1d53e3a188fb7751dc0366554e13
+    restart: unless-stopped
+    command: >-
+      --hf-repo unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL
+      --alias qwen4-35b-a3b
+      --no-mmproj
+      --spec-type draft-mtp
+      --spec-draft-n-max 2
+      --load-mode mmap
+      --lazy-mode on
+      --ctx-size 131072
+      --temp 1.0
+      --top-k 20
+      --top-p 0.95
+      --min-p 0.0
+      --flash-attn on
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      -b 2048
+      -ub 2048
+      --parallel 1
+      --fit on
+    environment:
+      LLAMA_CACHE: /models
+    ports:
+      - "9931:8080"
+    devices:
+      - source: /dev/dri/by-path/pci-0000:03:00.0-render
+        target: /dev/dri/renderD128
+    volumes:
+      - models:/models
+
+volumes:
+  models:
