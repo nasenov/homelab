@@ -33,6 +33,7 @@ services:
     networks:
       apps_macvlan:
         ipv4_address: 192.168.20.16
+        mac_address: 02:00:0a:14:14:10
       apps_bridge:
     extra_hosts:
       - host.docker.internal:host-gateway
