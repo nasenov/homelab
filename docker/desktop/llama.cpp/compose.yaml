@@ -5,13 +5,12 @@ services:
     image: ghcr.io/ggml-org/llama.cpp:server-vulkan@sha256:46577a1d625e50aeedfc3793538624e8af71518969a1b3f593a71d18a74e15bf
     restart: unless-stopped
     command: >-
-      --hf-repo unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL
+      --hf-repo unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS
       --alias qwen4-35b-a3b
       --no-mmproj
       --spec-type draft-mtp
       --spec-draft-n-max 2
-      --load-mode mmap
-      --lazy-mode on
+      --load-mode none
       --ctx-size 131072
       --temp 1.0
       --top-k 20
@@ -20,10 +19,12 @@ services:
       --flash-attn on
       --cache-type-k q8_0
       --cache-type-v q8_0
-      -b 2048
-      -ub 2048
+      --batch-size 2048
+      --ubatch-size 1024
       --parallel 1
-      --fit on
+      --n-gpu-layers 99
+      --n-cpu-moe 32
+      --moe-cache-mib 1500
     environment:
       LLAMA_CACHE: /models
     ports:
