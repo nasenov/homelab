@@ -1,0 +1,45 @@
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: MCPRoute
+metadata:
+  name: mcp
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: envoy-internal
+      namespace: networking
+  hostnames:
+    - mcp.nasenov.dev
+  path: /
+  securityPolicy:
+    apiKeyAuth:
+      credentialRefs:
+        - name: agentrouter-mcp-clients
+      extractFrom:
+        - headers:
+            - Authorization
+      sanitize: true
+      forwardClientIDHeader: x-client-id
+  backendRefs:
+    - kind: Service
+      name: flux-operator-mcp
+      port: 9090
+    - kind: Service
+      name: unifi-mcp
+      port: 3000
+    - kind: Service
+      name: victoria-logs-mcp
+      port: 8080
+    - kind: Service
+      name: victoria-metrics-mcp
+      port: 8080
+    # https://github.com/theagentrouter/agent-router/issues/2385
+    - group: gateway.envoyproxy.io
+      kind: Backend
+      name: vikunja
+      path: /api/v2/mcp
+      securityPolicy:
+        apiKey:
+          secretRef:
+            name: agentrouter-vikunja-mcp

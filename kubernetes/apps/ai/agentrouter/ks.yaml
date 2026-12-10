@@ -8,10 +8,10 @@ spec:
   interval: 1h
   targetNamespace: ai
   dependsOn:
-    - name: cert-manager
-      namespace: cert-manager
     - name: agentrouter-crds
       namespace: ai
+    - name: cert-manager
+      namespace: cert-manager
     - name: envoy-gateway
       namespace: networking
   path: ./kubernetes/apps/ai/agentrouter/app
