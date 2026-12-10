@@ -7,5 +7,6 @@ components:
   - ../../components/alerts
 resources:
   - ./namespace.yaml
+  - ./flux-operator-mcp/ks.yaml
   - ./hermes-agent/ks.yaml
   - ./unifi-mcp/ks.yaml

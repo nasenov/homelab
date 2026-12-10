@@ -6,11 +6,11 @@ metadata:
   name: flux-operator-mcp
 spec:
   interval: 1h
-  targetNamespace: flux-system
+  targetNamespace: ai
   dependsOn:
     - name: flux-operator
       namespace: flux-system
-  path: ./kubernetes/apps/flux-system/flux-operator-mcp/app
+  path: ./kubernetes/apps/ai/flux-operator-mcp/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
