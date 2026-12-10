@@ -10,3 +10,5 @@ resources:
   - ./flux-operator-mcp/ks.yaml
   - ./hermes-agent/ks.yaml
   - ./unifi-mcp/ks.yaml
+  - ./victoria-logs-mcp/ks.yaml
+  - ./victoria-metrics-mcp/ks.yaml
