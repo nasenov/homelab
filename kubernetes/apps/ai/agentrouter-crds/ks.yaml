@@ -6,8 +6,8 @@ metadata:
   name: agentrouter-crds
 spec:
   interval: 1h
-  targetNamespace: networking
-  path: ./kubernetes/apps/networking/agentrouter-crds/app
+  targetNamespace: ai
+  path: ./kubernetes/apps/ai/agentrouter-crds/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
