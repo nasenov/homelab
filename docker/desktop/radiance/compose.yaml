@@ -1,0 +1,47 @@
+---
+services:
+  radiance:
+    container_name: radiance
+    image: docker.io/stilldeadcode/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 60s
+    command: --config /etc/radiance/radiance.yaml
+    ports:
+      - "8000:8000"
+    security_opt:
+      - seccomp=./seccomp.json
+    configs:
+      - source: radiance
+        target: /etc/radiance/radiance.yaml
+    volumes:
+      - models:/models
+    devices:
+      - /dev/kfd
+      - /dev/dri
+
+configs:
+  radiance:
+    content: |
+      ---
+      server:
+        host: 0.0.0.0
+        port: 8000
+
+      models:
+        qwen4-35b-a3b:
+          model: /models/qwen4-35b-a3b-iq4r-l-v4-df2.rad
+          tp: 1
+          max-model-len: 131072
+          max-num-seqs: 4
+          max-num-batched-tokens: 2048
+          kv-cache-dtype: i8
+          placement: expert_tiered
+          host-pool-mib: 16384
+          vision-tower-placement: ram
+          num-speculative-tokens: 3
+          checkpoint-slots: 32
+          ngram-placement: disk
+
+volumes:
+  models:
