@@ -11,7 +11,7 @@ spec:
     - name: cert-manager
       namespace: cert-manager
     - name: agentrouter-crds
-      namespace: networking
+      namespace: ai
     - name: envoy-gateway
       namespace: networking
   path: ./kubernetes/apps/networking/agentrouter/app
