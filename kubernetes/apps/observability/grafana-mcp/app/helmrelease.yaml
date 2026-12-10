@@ -11,7 +11,7 @@ spec:
     spec:
       url: oci://ghcr.io/grafana-community/helm-charts/grafana-mcp
       ref:
-        tag: 0.43.0
+        tag: 0.44.0
   values:
     grafana:
       url: http://grafana-service.observability.svc.cluster.local:3000
