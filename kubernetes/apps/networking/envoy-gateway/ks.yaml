@@ -27,6 +27,8 @@ spec:
       namespace: networking
     - name: certificates-import
       namespace: networking
+    - name: agentrouter-crds
+      namespace: ai
   path: ./kubernetes/apps/networking/envoy-gateway/config
   prune: true
   sourceRef:

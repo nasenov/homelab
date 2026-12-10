@@ -50,5 +50,5 @@ spec:
                 - Route
           service:
             fqdn:
-              hostname: ai-gateway-controller.networking.svc.cluster.local
+              hostname: ai-gateway-controller.ai.svc.cluster.local
               port: 1063

@@ -8,6 +8,7 @@ spec:
     - group: gateway.networking.k8s.io
       kind: Gateway
       name: envoy-internal
+      namespace: networking
   hostnames:
     - mcp.nasenov.dev
   path: /

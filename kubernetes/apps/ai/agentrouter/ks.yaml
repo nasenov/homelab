@@ -6,7 +6,7 @@ metadata:
   name: agentrouter
 spec:
   interval: 1h
-  targetNamespace: networking
+  targetNamespace: ai
   dependsOn:
     - name: cert-manager
       namespace: cert-manager
@@ -14,7 +14,7 @@ spec:
       namespace: ai
     - name: envoy-gateway
       namespace: networking
-  path: ./kubernetes/apps/networking/agentrouter/app
+  path: ./kubernetes/apps/ai/agentrouter/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
@@ -28,11 +28,11 @@ metadata:
   name: agentrouter-config
 spec:
   interval: 1h
-  targetNamespace: networking
+  targetNamespace: ai
   dependsOn:
     - name: agentrouter
-      namespace: networking
-  path: ./kubernetes/apps/networking/agentrouter/config
+      namespace: ai
+  path: ./kubernetes/apps/ai/agentrouter/config
   prune: true
   sourceRef:
     kind: ExternalArtifact
