@@ -53,7 +53,7 @@ metadata:
 spec:
   endpoints:
     - fqdn:
-        hostname: flux-operator-mcp.flux-system.svc.cluster.local
+        hostname: flux-operator-mcp.ai.svc.cluster.local
         port: 9090
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.envoyproxy.io/backend_v1alpha1.json
