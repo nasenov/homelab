@@ -6,8 +6,8 @@ metadata:
   name: victoria-logs-mcp
 spec:
   interval: 1h
-  targetNamespace: observability
-  path: ./kubernetes/apps/observability/victoria-logs-mcp/app
+  targetNamespace: ai
+  path: ./kubernetes/apps/ai/victoria-logs-mcp/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
