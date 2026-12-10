@@ -26,9 +26,6 @@ spec:
       name: flux-operator
     - group: gateway.envoyproxy.io
       kind: Backend
-      name: grafana
-    - group: gateway.envoyproxy.io
-      kind: Backend
       name: unifi
     - group: gateway.envoyproxy.io
       kind: Backend
@@ -55,17 +52,6 @@ spec:
     - fqdn:
         hostname: flux-operator-mcp.ai.svc.cluster.local
         port: 9090
----
-# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.envoyproxy.io/backend_v1alpha1.json
-apiVersion: gateway.envoyproxy.io/v1alpha1
-kind: Backend
-metadata:
-  name: grafana
-spec:
-  endpoints:
-    - fqdn:
-        hostname: grafana-mcp.observability.svc.cluster.local
-        port: 8000
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.envoyproxy.io/backend_v1alpha1.json
 apiVersion: gateway.envoyproxy.io/v1alpha1
