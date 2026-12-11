@@ -40,11 +40,8 @@ locals {
     }
     hermes_agent = {
       name = "Hermes Agent"
-      callback_urls = [
-        "https://hermes-agent.nasenov.dev/auth/callback",
-        "https://hermes-agent-dashboard.nasenov.dev/auth/callback"
-      ]
-      launch_url    = "https://hermes-agent-dashboard.nasenov.dev"
+      callback_urls = ["https://hermes-agent.nasenov.dev/auth/callback"]
+      launch_url    = "https://hermes-agent.nasenov.dev"
       logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/hermes-agent.svg"
       dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/hermes-agent-light.svg"
       is_public     = true
