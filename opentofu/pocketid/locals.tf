@@ -1,5 +1,22 @@
 locals {
   clients = {
+    audiobookshelf = {
+      name          = "Audiobookshelf"
+      callback_urls = [
+        "https://audiobookshelf.nasenov.dev/auth/openid/callback",
+        "https://audiobookshelf.nasenov.dev/auth/openid/mobile-redirect",
+      ]
+      launch_url    = "https://audiobookshelf.nasenov.dev"
+      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/audiobookshelf.svg"
+      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/audiobookshelf-light.svg"
+    }
+    autobrr = {
+      name          = "Autobrr"
+      callback_urls = ["https://autobrr.nasenov.dev/api/auth/oidc/callback"]
+      launch_url    = "https://autobrr.nasenov.dev"
+      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/autobrr.svg"
+      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/autobrr-light.svg"
+    }
     alertmanager = {
       name          = "Alertmanager"
       callback_urls = ["https://alertmanager.nasenov.dev/oauth2/callback"]
