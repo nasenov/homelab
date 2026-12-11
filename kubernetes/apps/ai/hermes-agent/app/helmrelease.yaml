@@ -51,10 +51,6 @@ spec:
               API_SERVER_ENABLED: "true"
               API_SERVER_HOST: 0.0.0.0
               API_SERVER_PORT: &apiPort 8642
-              HERMES_DASHBOARD: "1"
-              HERMES_DASHBOARD_HOST: 0.0.0.0
-              HERMES_DASHBOARD_PORT: &dashboardPort 9119
-              HERMES_DASHBOARD_PUBLIC_URL: https://hermes-agent-dashboard.nasenov.dev
               HERMES_DASHBOARD_OIDC_ISSUER: https://id.nasenov.dev
             envFrom:
               - secretRef:
@@ -94,8 +90,6 @@ spec:
         ports:
           webapp:
             port: &webappPort 9120
-          dashboard:
-            port: *dashboardPort
 
     route:
       webapp:
@@ -108,13 +102,3 @@ spec:
           - backendRefs:
               - identifier: app
                 port: *webappPort
-      dashboard:
-        hostnames:
-          - hermes-agent-dashboard.nasenov.dev
-        parentRefs:
-          - name: envoy-internal
-            namespace: networking
-        rules:
-          - backendRefs:
-              - identifier: app
-                port: *dashboardPort
