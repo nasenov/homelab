@@ -32,6 +32,13 @@ spec:
               advancedMounts:
                 app:
                   - path: /app/data
+            - name: cache
+              storageClass: ceph-block
+              accessMode: ReadWriteOnce
+              size: 1Gi
+              advancedMounts:
+                app:
+                  - path: /app/cache
         pod:
           securityContext:
             runAsNonRoot: true
