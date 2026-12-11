@@ -8,7 +8,7 @@ locals {
       dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/prometheus-light.svg"
     }
     audiobookshelf = {
-      name          = "Audiobookshelf"
+      name = "Audiobookshelf"
       callback_urls = [
         "https://audiobookshelf.nasenov.dev/auth/openid/callback",
         "https://audiobookshelf.nasenov.dev/auth/openid/mobile-redirect",
@@ -37,6 +37,14 @@ locals {
       launch_url    = "https://grafana.nasenov.dev"
       logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/grafana.svg"
       dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/grafana-light.svg"
+    }
+    hermes_agent = {
+      name          = "Hermes Agent"
+      callback_urls = ["https://hermes-agent-dashboard.nasenov.dev/auth/callback"]
+      launch_url    = "https://hermes-agent-dashboard.nasenov.dev"
+      is_public     = true
+      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/hermes-agent.svg"
+      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/hermes-agent-light.svg"
     }
     hubble = {
       name          = "Hubble"
