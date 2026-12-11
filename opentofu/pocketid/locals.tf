@@ -11,7 +11,7 @@ locals {
       name = "Audiobookshelf"
       callback_urls = [
         "https://audiobookshelf.nasenov.dev/auth/openid/callback",
-        "https://audiobookshelf.nasenov.dev/auth/openid/mobile-redirect",
+        "https://audiobookshelf.nasenov.dev/auth/openid/mobile-redirect"
       ]
       launch_url    = "https://audiobookshelf.nasenov.dev"
       logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/audiobookshelf.svg"
@@ -49,12 +49,26 @@ locals {
       dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/hermes-agent-light.svg"
       is_public     = true
     }
+    home_assistant = {
+      name          = "Home Assistant"
+      callback_urls = ["https://home-assistant.nasenov.dev/auth/oidc/callback"]
+      launch_url    = "https://home-assistant.nasenov.dev"
+      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/home-assistant.svg"
+      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/home-assistant-light.svg"
+    }
     hubble = {
       name          = "Hubble"
       callback_urls = ["https://hubble.nasenov.dev/oauth2/callback"]
       launch_url    = "https://hubble.nasenov.dev"
       logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/cilium.svg"
       dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/cilium-light.svg"
+    }
+    miniflux = {
+      name          = "Miniflux"
+      callback_urls = ["https://miniflux.nasenov.dev/oauth2/oidc/callback"]
+      launch_url    = "https://miniflux.nasenov.dev"
+      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/miniflux.svg"
+      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/miniflux-light.svg"
     }
     victoria_logs = {
       name          = "VictoriaLogs"
