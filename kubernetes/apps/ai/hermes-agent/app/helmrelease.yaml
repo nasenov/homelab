@@ -88,17 +88,13 @@ spec:
     service:
       app:
         ports:
-          webapp:
-            port: &webappPort 9120
+          http:
+            port: 9120
 
     route:
-      webapp:
+      app:
         hostnames:
-          - hermes-agent.nasenov.dev
+          - "{{ .Release.Name }}.nasenov.dev"
         parentRefs:
           - name: envoy-internal
             namespace: networking
-        rules:
-          - backendRefs:
-              - identifier: app
-                port: *webappPort
