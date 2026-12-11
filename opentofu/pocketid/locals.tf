@@ -1,5 +1,12 @@
 locals {
   clients = {
+    alertmanager = {
+      name          = "Alertmanager"
+      callback_urls = ["https://alertmanager.nasenov.dev/oauth2/callback"]
+      launch_url    = "https://alertmanager.nasenov.dev"
+      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/prometheus.svg"
+      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/prometheus-light.svg"
+    }
     audiobookshelf = {
       name          = "Audiobookshelf"
       callback_urls = [
@@ -17,12 +24,12 @@ locals {
       logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/autobrr.svg"
       dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/autobrr-light.svg"
     }
-    alertmanager = {
-      name          = "Alertmanager"
-      callback_urls = ["https://alertmanager.nasenov.dev/oauth2/callback"]
-      launch_url    = "https://alertmanager.nasenov.dev"
-      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/prometheus.svg"
-      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/prometheus-light.svg"
+    flux_operator = {
+      name          = "Flux Operator"
+      callback_urls = ["https://flux-operator.nasenov.dev/oauth2/callback"]
+      launch_url    = "https://flux-operator.nasenov.dev"
+      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/flux-operator.svg"
+      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/flux-operator-light.svg"
     }
     hubble = {
       name          = "Hubble"
