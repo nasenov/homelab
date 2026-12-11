@@ -114,7 +114,7 @@ locals {
     }
     vikunja = {
       name          = "Vikunja"
-      callback_urls = ["https://vikunja.nasenov.dev/auth/openid/pocketid/callback"]
+      callback_urls = ["https://vikunja.nasenov.dev/auth/openid/pocketid"]
       launch_url    = "https://vikunja.nasenov.dev"
       logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/vikunja.svg"
       dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/vikunja-light.svg"
