@@ -155,7 +155,7 @@ endpoints:
       - "[STATUS] == 200"
   - name: victoria-metrics
     group: internal
-    url: https://victoria-metrics.nasenov.dev
+    url: https://victoria-metrics.nasenov.dev/health
     conditions:
       - "[STATUS] == 200"
   - name: vikunja

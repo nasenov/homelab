@@ -14,5 +14,12 @@ locals {
       logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/victorialogs.svg"
       dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/victorialogs-light.svg"
     }
+    victoria_metrics = {
+      name          = "VictoriaMetrics"
+      callback_urls = ["https://victoria-metrics.nasenov.dev/oauth2/callback"]
+      launch_url    = "https://victoria-metrics.nasenov.dev"
+      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/victoriametrics.svg"
+      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/victoriametrics-light.svg"
+    }
   }
 }

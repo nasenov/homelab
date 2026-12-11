@@ -180,6 +180,23 @@ spec:
         parentRefs:
           - name: envoy-internal
             namespace: networking
+        extraRules:
+          - name: health
+            matches:
+              - path:
+                  type: Exact
+                  value: /health
+            backendRefs:
+              - name: vmsingle-victoria-metrics-k8s-stack
+                port: 8428
+          - name: protected
+            matches:
+              - path:
+                  type: PathPrefix
+                  value: /
+            backendRefs:
+              - name: vmsingle-victoria-metrics-k8s-stack
+                port: 8428
 
     vmagent:
       spec:
