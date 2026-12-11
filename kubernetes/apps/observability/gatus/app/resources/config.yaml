@@ -150,7 +150,7 @@ endpoints:
       - "[STATUS] == 200"
   - name: victoria-logs
     group: internal
-    url: https://victoria-logs.nasenov.dev
+    url: https://victoria-logs.nasenov.dev/health
     conditions:
       - "[STATUS] == 200"
   - name: victoria-metrics

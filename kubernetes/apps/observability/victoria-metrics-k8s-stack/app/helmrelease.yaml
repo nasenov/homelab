@@ -122,6 +122,23 @@ spec:
         parentRefs:
           - name: envoy-internal
             namespace: networking
+        extraRules:
+          - name: health
+            matches:
+              - path:
+                  type: Exact
+                  value: /health
+            backendRefs:
+              - name: vlsingle-victoria-metrics-k8s-stack
+                port: 9428
+          - name: protected
+            matches:
+              - path:
+                  type: PathPrefix
+                  value: /
+            backendRefs:
+              - name: vlsingle-victoria-metrics-k8s-stack
+                port: 9428
 
     vlagent:
       enabled: true
