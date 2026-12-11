@@ -77,6 +77,27 @@ locals {
       logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/qui.svg"
       dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/qui-light.svg"
     }
+    radarr = {
+      name          = "Radarr"
+      callback_urls = ["https://radarr.nasenov.dev/signin-oidc"]
+      launch_url    = "https://radarr.nasenov.dev"
+      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/radarr.svg"
+      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/radarr-light.svg"
+    }
+    sonarr = {
+      name          = "Sonarr"
+      callback_urls = ["https://sonarr.nasenov.dev/signin-oidc"]
+      launch_url    = "https://sonarr.nasenov.dev"
+      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/sonarr.svg"
+      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/sonarr-light.svg"
+    }
+    sure = {
+      name          = "Sure"
+      callback_urls = ["https://sure.nasenov.dev/auth/pocketid/callback"]
+      launch_url    = "https://sure.nasenov.dev"
+      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/sure-finance.svg"
+      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/sure-finance-light.svg"
+    }
     victoria_logs = {
       name          = "VictoriaLogs"
       callback_urls = ["https://victoria-logs.nasenov.dev/oauth2/callback"]
