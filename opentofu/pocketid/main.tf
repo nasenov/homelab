@@ -11,7 +11,7 @@ resource "pocketid_client" "this" {
   logo_url            = each.value.logo_url
   dark_logo_url       = each.value.dark_logo_url
   is_public           = try(each.value.is_public, false)
-  pkce_enabled        = true
+  pkce_enabled        = try(each.value.pkce, true)
   allowed_user_groups = [data.pocketid_group.admins.id]
 }
 
