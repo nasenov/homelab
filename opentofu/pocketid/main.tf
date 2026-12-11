@@ -5,15 +5,14 @@ data "pocketid_group" "admins" {
 resource "pocketid_client" "this" {
   for_each = local.clients
 
-  name          = each.value.name
-  callback_urls = each.value.callback_urls
-  launch_url    = each.value.launch_url
-  logo_url      = each.value.logo_url
-  dark_logo_url = each.value.dark_logo_url
-
+  name                = each.value.name
+  callback_urls       = each.value.callback_urls
+  launch_url          = each.value.launch_url
+  logo_url            = each.value.logo_url
+  dark_logo_url       = each.value.dark_logo_url
   is_public           = try(each.value.is_public, false)
-  pkce_enabled        = try(each.value.pkce_enabled, true)
-  allowed_user_groups = try(each.value.allowed_user_groups, [data.pocketid_group.admins.id])
+  pkce_enabled        = true
+  allowed_user_groups = [data.pocketid_group.admins.id]
 }
 
 resource "bitwarden-secrets_secret" "client_id" {
