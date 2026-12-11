@@ -70,6 +70,13 @@ locals {
       logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/miniflux.svg"
       dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/miniflux-light.svg"
     }
+    qui = {
+      name          = "Qui"
+      callback_urls = ["https://qui.nasenov.dev/api/auth/oidc/callback"]
+      launch_url    = "https://qui.nasenov.dev"
+      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/qui.svg"
+      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/qui-light.svg"
+    }
     victoria_logs = {
       name          = "VictoriaLogs"
       callback_urls = ["https://victoria-logs.nasenov.dev/oauth2/callback"]
