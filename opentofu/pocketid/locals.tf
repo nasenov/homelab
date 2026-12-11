@@ -31,6 +31,13 @@ locals {
       logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/flux-operator.svg"
       dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/flux-operator-light.svg"
     }
+    grafana = {
+      name          = "Grafana"
+      callback_urls = ["https://grafana.nasenov.dev/login/generic_oauth"]
+      launch_url    = "https://grafana.nasenov.dev"
+      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/grafana.svg"
+      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/grafana-light.svg"
+    }
     hubble = {
       name          = "Hubble"
       callback_urls = ["https://hubble.nasenov.dev/oauth2/callback"]
