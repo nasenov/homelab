@@ -7,6 +7,13 @@ locals {
       logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/prometheus.svg"
       dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/prometheus-light.svg"
     }
+    hubble = {
+      name          = "Hubble"
+      callback_urls = ["https://hubble.nasenov.dev/oauth2/callback"]
+      launch_url    = "https://hubble.nasenov.dev"
+      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/cilium.svg"
+      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/cilium-light.svg"
+    }
     victoria_logs = {
       name          = "VictoriaLogs"
       callback_urls = ["https://victoria-logs.nasenov.dev/oauth2/callback"]

@@ -11,6 +11,19 @@ spec:
     - name: envoy-internal
       namespace: networking
   rules:
-    - backendRefs:
+    - name: health
+      matches:
+        - path:
+            type: Exact
+            value: /health
+      backendRefs:
+        - name: hubble-ui
+          port: 80
+    - name: protected
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
         - name: hubble-ui
           port: 80

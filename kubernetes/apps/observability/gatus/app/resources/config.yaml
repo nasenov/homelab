@@ -70,7 +70,7 @@ endpoints:
       - "[STATUS] == 200"
   - name: hubble
     group: internal
-    url: https://hubble.nasenov.dev
+    url: https://hubble.nasenov.dev/health
     conditions:
       - "[STATUS] == 200"
   - name: jellyfin
