@@ -8,4 +8,7 @@ done
 
 [tasks.sync-tfvars]
 description = "Sync OpenTofu tfvars"
-run = 'bws secret get 3218d99d-71fa-4c83-9e61-74978941d19f | jq --raw-output ".value" > ./cloudflare/terraform.tfvars'
+run = '''
+bws secret get 3218d99d-71fa-4c83-9e61-74978941d19f | jq --raw-output ".value" > ./cloudflare/terraform.tfvars
+bws secret get 6bf172f4-c3f8-49df-8e12-b51d00d17399 | jq --raw-output ".value" > ./pocketid/terraform.tfvars
+'''
