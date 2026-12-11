@@ -5,12 +5,8 @@ services:
     image: traefik:v3.8.2
     labels:
       - traefik.enable=true
-      - traefik.http.routers.dashboard.rule=Host(`traefik.truenas.nasenov.dev`)
-      - traefik.http.routers.dashboard.service=api@internal
-      - traefik.http.services.dashboard.loadbalancer.server.port=8080
     restart: unless-stopped
     command:
-      - --api.dashboard=true
       - --providers.docker=true
       - --providers.docker.network=apps_bridge
       - --providers.docker.defaultRule=Host(`{{ .ContainerName }}.truenas.nasenov.dev`)

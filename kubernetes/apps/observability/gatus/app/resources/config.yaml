@@ -170,11 +170,6 @@ endpoints:
     url: https://meshcentral.truenas.nasenov.dev
     conditions:
       - "[STATUS] == 200"
-  - name: traefik
-    group: infrastructure
-    url: https://traefik.truenas.nasenov.dev
-    conditions:
-      - "[STATUS] == 200"
   - name: truenas
     group: infrastructure
     url: https://truenas.nasenov.dev
