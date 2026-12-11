@@ -254,6 +254,23 @@ spec:
         parentRefs:
           - name: envoy-internal
             namespace: networking
+        extraRules:
+          - name: health
+            matches:
+              - path:
+                  type: Exact
+                  value: /-/healthy
+            backendRefs:
+              - name: vmalertmanager-victoria-metrics-k8s-stack
+                port: 9093
+          - name: protected
+            matches:
+              - path:
+                  type: PathPrefix
+                  value: /
+            backendRefs:
+              - name: vmalertmanager-victoria-metrics-k8s-stack
+                port: 9093
 
     grafana:
       enabled: false

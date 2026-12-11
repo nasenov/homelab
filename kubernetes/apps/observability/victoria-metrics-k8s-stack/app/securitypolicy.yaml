@@ -1,0 +1,23 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.envoyproxy.io/securitypolicy_v1alpha1.json
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: alertmanager-oidc
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: vmalertmanager-victoria-metrics-k8s-stack
+      sectionName: protected
+  oidc:
+    provider:
+      issuer: https://id.nasenov.dev
+    clientIDRef:
+      name: alertmanager
+    clientSecret:
+      name: alertmanager
+    redirectURL: https://alertmanager.nasenov.dev/oauth2/callback
+    logoutPath: /logout
+    postLogoutRedirect:
+      disabled: true

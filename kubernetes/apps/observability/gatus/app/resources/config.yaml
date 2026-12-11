@@ -25,7 +25,7 @@ endpoints:
   # Internal Group
   - name: alertmanager
     group: internal
-    url: https://alertmanager.nasenov.dev
+    url: https://alertmanager.nasenov.dev/-/healthy
     conditions:
       - "[STATUS] == 200"
   - name: audiobookshelf

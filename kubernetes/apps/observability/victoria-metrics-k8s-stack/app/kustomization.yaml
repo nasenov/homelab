@@ -7,6 +7,7 @@ resources:
   - ./grafanadashboard.yaml
   - ./helmrelease.yaml
   - ./scrapeconfig.yaml
+  - ./securitypolicy.yaml
 configMapGenerator:
   - name: flux-metrics
     files:
