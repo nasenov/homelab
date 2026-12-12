@@ -34,6 +34,14 @@ locals {
       logo_url      = "${local.selfhst_icons}/flux-operator.svg"
       dark_logo_url = "${local.selfhst_icons}/flux-operator-light.svg"
     }
+    gatus = {
+      name          = "Gatus"
+      launch_url    = "https://gatus.${local.domain}"
+      callback_urls = ["https://gatus.${local.domain}/authorization-code/callback"]
+      logo_url      = "${local.selfhst_icons}/gatus.svg"
+      dark_logo_url = "${local.selfhst_icons}/gatus-light.svg"
+      pkce          = false
+    }
     grafana = {
       name          = "Grafana"
       launch_url    = "https://grafana.${local.domain}"

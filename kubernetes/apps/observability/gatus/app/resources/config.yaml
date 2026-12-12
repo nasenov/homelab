@@ -173,6 +173,15 @@ endpoints:
 
 metrics: true
 
+security:
+  oidc:
+    issuer-url: https://id.nasenov.dev
+    redirect-url: https://gatus.nasenov.dev/authorization-code/callback
+    client-id: ${GATUS_OIDC_CLIENT_ID}
+    client-secret: ${GATUS_OIDC_CLIENT_SECRET}
+    scopes:
+      - openid
+
 storage:
   type: sqlite
   path: ${GATUS_CONFIG_PATH}/gatus.db
