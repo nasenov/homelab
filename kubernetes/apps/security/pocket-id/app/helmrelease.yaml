@@ -17,28 +17,6 @@ spec:
       pocket-id:
         annotations:
           reloader.stakater.com/auto: "true"
-        type: statefulset
-        statefulset:
-          podManagementPolicy: Parallel
-          volumeClaimTemplates:
-            - name: config
-              storageClass: ceph-block
-              dataSourceRef:
-                apiGroup: volsync.backube
-                kind: ReplicationDestination
-                name: "{{ .Release.Name }}-dst"
-              accessMode: ReadWriteOnce
-              size: 1Gi
-              advancedMounts:
-                app:
-                  - path: /app/data
-            - name: cache
-              storageClass: ceph-block
-              accessMode: ReadWriteOnce
-              size: 1Gi
-              advancedMounts:
-                app:
-                  - path: /app/cache
         pod:
           securityContext:
             runAsNonRoot: true
@@ -54,6 +32,12 @@ spec:
             env:
               ANALYTICS_DISABLED: "true"
               APP_URL: https://id.nasenov.dev
+              DB_CONNECTION_STRING:
+                valueFrom:
+                  secretKeyRef:
+                    name: "{{ .Release.Name }}-postgres-app"
+                    key: uri
+              FILE_BACKEND: database
               LOG_JSON: "true"
               PORT: &port 1411
               TRUST_PROXY: "true"
@@ -101,5 +85,11 @@ spec:
             namespace: networking
 
     persistence:
+      cache:
+        type: emptyDir
+        advancedMounts:
+          pocket-id:
+            app:
+              - path: /app/cache
       tmp:
         type: emptyDir
