@@ -1,120 +1,123 @@
 locals {
+  domain        = "nasenov.dev"
+  selfhst_icons = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg"
+
   clients = {
     alertmanager = {
       name          = "Alertmanager"
-      callback_urls = ["https://alertmanager.nasenov.dev/oauth2/callback"]
-      launch_url    = "https://alertmanager.nasenov.dev"
-      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/prometheus.svg"
-      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/prometheus-light.svg"
+      launch_url    = "https://alertmanager.${local.domain}"
+      callback_urls = ["https://alertmanager.${local.domain}/oauth2/callback"]
+      logo_url      = "${local.selfhst_icons}/prometheus.svg"
+      dark_logo_url = "${local.selfhst_icons}/prometheus-light.svg"
     }
     audiobookshelf = {
-      name = "Audiobookshelf"
+      name       = "Audiobookshelf"
+      launch_url = "https://audiobookshelf.${local.domain}"
       callback_urls = [
-        "https://audiobookshelf.nasenov.dev/auth/openid/callback",
-        "https://audiobookshelf.nasenov.dev/auth/openid/mobile-redirect"
+        "https://audiobookshelf.${local.domain}/auth/openid/callback",
+        "https://audiobookshelf.${local.domain}/auth/openid/mobile-redirect"
       ]
-      launch_url    = "https://audiobookshelf.nasenov.dev"
-      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/audiobookshelf.svg"
-      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/audiobookshelf-light.svg"
+      logo_url      = "${local.selfhst_icons}/audiobookshelf.svg"
+      dark_logo_url = "${local.selfhst_icons}/audiobookshelf-light.svg"
     }
     autobrr = {
       name          = "Autobrr"
-      callback_urls = ["https://autobrr.nasenov.dev/api/auth/oidc/callback"]
-      launch_url    = "https://autobrr.nasenov.dev"
-      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/autobrr.svg"
-      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/autobrr-light.svg"
+      launch_url    = "https://autobrr.${local.domain}"
+      callback_urls = ["https://autobrr.${local.domain}/api/auth/oidc/callback"]
+      logo_url      = "${local.selfhst_icons}/autobrr.svg"
+      dark_logo_url = "${local.selfhst_icons}/autobrr-light.svg"
     }
     flux_operator = {
       name          = "Flux Operator"
-      callback_urls = ["https://flux-operator.nasenov.dev/oauth2/callback"]
-      launch_url    = "https://flux-operator.nasenov.dev"
-      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/flux-operator.svg"
-      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/flux-operator-light.svg"
+      launch_url    = "https://flux-operator.${local.domain}"
+      callback_urls = ["https://flux-operator.${local.domain}/oauth2/callback"]
+      logo_url      = "${local.selfhst_icons}/flux-operator.svg"
+      dark_logo_url = "${local.selfhst_icons}/flux-operator-light.svg"
     }
     grafana = {
       name          = "Grafana"
-      callback_urls = ["https://grafana.nasenov.dev/login/generic_oauth"]
-      launch_url    = "https://grafana.nasenov.dev"
-      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/grafana.svg"
-      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/grafana-light.svg"
+      launch_url    = "https://grafana.${local.domain}"
+      callback_urls = ["https://grafana.${local.domain}/login/generic_oauth"]
+      logo_url      = "${local.selfhst_icons}/grafana.svg"
+      dark_logo_url = "${local.selfhst_icons}/grafana-light.svg"
     }
     hermes_agent = {
-      name = "Hermes Agent"
-      callback_urls = ["https://hermes-agent.nasenov.dev/auth/callback"]
-      launch_url    = "https://hermes-agent.nasenov.dev"
-      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/hermes-agent.svg"
-      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/hermes-agent-light.svg"
+      name          = "Hermes Agent"
+      launch_url    = "https://hermes-agent.${local.domain}"
+      callback_urls = ["https://hermes-agent.${local.domain}/auth/callback"]
+      logo_url      = "${local.selfhst_icons}/hermes-agent.svg"
+      dark_logo_url = "${local.selfhst_icons}/hermes-agent-light.svg"
       is_public     = true
     }
     home_assistant = {
       name          = "Home Assistant"
-      callback_urls = ["https://home-assistant.nasenov.dev/auth/oidc/callback"]
-      launch_url    = "https://home-assistant.nasenov.dev"
-      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/home-assistant.svg"
-      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/home-assistant-light.svg"
+      launch_url    = "https://home-assistant.${local.domain}"
+      callback_urls = ["https://home-assistant.${local.domain}/auth/oidc/callback"]
+      logo_url      = "${local.selfhst_icons}/home-assistant.svg"
+      dark_logo_url = "${local.selfhst_icons}/home-assistant-light.svg"
     }
     hubble = {
       name          = "Hubble"
-      callback_urls = ["https://hubble.nasenov.dev/oauth2/callback"]
-      launch_url    = "https://hubble.nasenov.dev"
-      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/cilium.svg"
-      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/cilium-light.svg"
+      launch_url    = "https://hubble.${local.domain}"
+      callback_urls = ["https://hubble.${local.domain}/oauth2/callback"]
+      logo_url      = "${local.selfhst_icons}/cilium.svg"
+      dark_logo_url = "${local.selfhst_icons}/cilium-light.svg"
     }
     miniflux = {
       name          = "Miniflux"
-      callback_urls = ["https://miniflux.nasenov.dev/oauth2/oidc/callback"]
-      launch_url    = "https://miniflux.nasenov.dev"
-      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/miniflux.svg"
-      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/miniflux-light.svg"
+      launch_url    = "https://miniflux.${local.domain}"
+      callback_urls = ["https://miniflux.${local.domain}/oauth2/oidc/callback"]
+      logo_url      = "${local.selfhst_icons}/miniflux.svg"
+      dark_logo_url = "${local.selfhst_icons}/miniflux-light.svg"
     }
     qui = {
       name          = "Qui"
-      callback_urls = ["https://qui.nasenov.dev/api/auth/oidc/callback"]
-      launch_url    = "https://qui.nasenov.dev"
-      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/qui.svg"
-      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/qui-light.svg"
+      launch_url    = "https://qui.${local.domain}"
+      callback_urls = ["https://qui.${local.domain}/api/auth/oidc/callback"]
+      logo_url      = "${local.selfhst_icons}/qui.svg"
+      dark_logo_url = "${local.selfhst_icons}/qui-light.svg"
     }
     radarr = {
       name          = "Radarr"
-      callback_urls = ["https://radarr.nasenov.dev/signin-oidc"]
-      launch_url    = "https://radarr.nasenov.dev"
-      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/radarr.svg"
-      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/radarr-light.svg"
+      launch_url    = "https://radarr.${local.domain}"
+      callback_urls = ["https://radarr.${local.domain}/signin-oidc"]
+      logo_url      = "${local.selfhst_icons}/radarr.svg"
+      dark_logo_url = "${local.selfhst_icons}/radarr-light.svg"
     }
     sonarr = {
       name          = "Sonarr"
-      callback_urls = ["https://sonarr.nasenov.dev/signin-oidc"]
-      launch_url    = "https://sonarr.nasenov.dev"
-      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/sonarr.svg"
-      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/sonarr-light.svg"
+      launch_url    = "https://sonarr.${local.domain}"
+      callback_urls = ["https://sonarr.${local.domain}/signin-oidc"]
+      logo_url      = "${local.selfhst_icons}/sonarr.svg"
+      dark_logo_url = "${local.selfhst_icons}/sonarr-light.svg"
     }
     sure = {
       name          = "Sure"
-      callback_urls = ["https://sure.nasenov.dev/auth/pocketid/callback"]
-      launch_url    = "https://sure.nasenov.dev"
-      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/sure-finance.svg"
-      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/sure-finance-light.svg"
+      launch_url    = "https://sure.${local.domain}"
+      callback_urls = ["https://sure.${local.domain}/auth/pocketid/callback"]
+      logo_url      = "${local.selfhst_icons}/sure-finance.svg"
+      dark_logo_url = "${local.selfhst_icons}/sure-finance-light.svg"
     }
     victoria_logs = {
       name          = "VictoriaLogs"
-      callback_urls = ["https://victoria-logs.nasenov.dev/oauth2/callback"]
-      launch_url    = "https://victoria-logs.nasenov.dev"
-      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/victorialogs.svg"
-      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/victorialogs-light.svg"
+      launch_url    = "https://victoria-logs.${local.domain}"
+      callback_urls = ["https://victoria-logs.${local.domain}/oauth2/callback"]
+      logo_url      = "${local.selfhst_icons}/victorialogs.svg"
+      dark_logo_url = "${local.selfhst_icons}/victorialogs-light.svg"
     }
     victoria_metrics = {
       name          = "VictoriaMetrics"
-      callback_urls = ["https://victoria-metrics.nasenov.dev/oauth2/callback"]
-      launch_url    = "https://victoria-metrics.nasenov.dev"
-      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/victoriametrics.svg"
-      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/victoriametrics-light.svg"
+      launch_url    = "https://victoria-metrics.${local.domain}"
+      callback_urls = ["https://victoria-metrics.${local.domain}/oauth2/callback"]
+      logo_url      = "${local.selfhst_icons}/victoriametrics.svg"
+      dark_logo_url = "${local.selfhst_icons}/victoriametrics-light.svg"
     }
     vikunja = {
       name          = "Vikunja"
-      callback_urls = ["https://vikunja.nasenov.dev/auth/openid/pocketid"]
-      launch_url    = "https://vikunja.nasenov.dev"
-      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/vikunja.svg"
-      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/vikunja-light.svg"
+      launch_url    = "https://vikunja.${local.domain}"
+      callback_urls = ["https://vikunja.${local.domain}/auth/openid/pocketid"]
+      logo_url      = "${local.selfhst_icons}/vikunja.svg"
+      dark_logo_url = "${local.selfhst_icons}/vikunja-light.svg"
       pkce          = false
     }
   }
