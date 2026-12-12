@@ -1,5 +1,5 @@
 terraform {
-  required_version = "~> 1.0"
+  required_version = ">= 1.7.0"
 
   backend "s3" {
     region                      = "auto"
@@ -11,6 +11,26 @@ terraform {
     skip_requesting_account_id  = true
     skip_s3_checksum            = true
     use_path_style              = true
+  }
+
+  encryption {
+    key_provider "pbkdf2" "state" {
+      passphrase = var.encryption_passphrase
+    }
+
+    method "aes_gcm" "state" {
+      keys = key_provider.pbkdf2.state
+    }
+
+    state {
+      enforced = true
+      method   = method.aes_gcm.state
+    }
+
+    plan {
+      enforced = true
+      method   = method.aes_gcm.state
+    }
   }
 
   required_providers {
