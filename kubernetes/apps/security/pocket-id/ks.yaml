@@ -9,15 +9,11 @@ spec:
   targetNamespace: security
   components:
     - ../../../../components/cnpg
-    - ../../../../components/cnpg/initdb
-    - ../../../../components/volsync
   dependsOn:
     - name: barman-cloud
       namespace: database
     - name: cloudnative-pg-catalog
       namespace: database
-    - name: rook-ceph-cluster
-      namespace: rook-ceph
   path: ./kubernetes/apps/security/pocket-id/app
   prune: true
   sourceRef:
