@@ -32,7 +32,7 @@ configs:
         qwen4-35b-a3b:
           model: /models/qwen4-35b-a3b-iq4r-l-v4-df2.rad
           tp: 1
-          max-model-len: 131072
+          max-model-len: 262144
           max-num-seqs: 4
           max-num-batched-tokens: 2048
           kv-cache-dtype: i8
