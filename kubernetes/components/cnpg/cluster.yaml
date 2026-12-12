@@ -24,10 +24,9 @@ spec:
 
   resources:
     requests:
-      cpu: ${CNPG_CPU_REQUEST:=10m}
-      memory: ${CNPG_MEMORY_REQUEST:=256Mi}
+      cpu: 10m
     limits:
-      memory: ${CNPG_MEMORY_LIMIT:=256Mi}
+      memory: ${CNPG_MEMORY:=256Mi}
 
   primaryUpdateMethod: switchover
 
