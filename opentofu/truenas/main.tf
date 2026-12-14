@@ -107,6 +107,11 @@ resource "truenas_scrub_task" "tank_weekly" {
   }
 }
 
+resource "truenas_nfs_config" "this" {
+  protocols     = ["NFSV4"]
+  allow_nonroot = true
+}
+
 resource "truenas_service" "nfs" {
   name    = "nfs"
   enabled = true
