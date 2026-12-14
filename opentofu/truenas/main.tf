@@ -69,6 +69,22 @@ resource "truenas_pool" "tank" {
   }
 }
 
+resource "truenas_dataset" "media" {
+  name = "tank/media"
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "truenas_dataset" "s3" {
+  name = "tank/s3"
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
 resource "truenas_scrub_task" "tank_weekly" {
   pool      = truenas_pool.tank.id
   threshold = 35
