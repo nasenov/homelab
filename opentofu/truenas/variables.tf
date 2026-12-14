@@ -12,3 +12,8 @@ variable "traefik_cloudflare_dns_api_token" {
   type      = string
   sensitive = true
 }
+
+variable "discord_alert_webhook_url" {
+  type      = string
+  sensitive = true
+}
