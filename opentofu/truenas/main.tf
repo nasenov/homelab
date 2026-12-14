@@ -112,6 +112,11 @@ resource "truenas_nfs_config" "this" {
   allow_nonroot = true
 }
 
+resource "truenas_nfs_share" "media" {
+  path    = truenas_dataset.media.mountpoint
+  enabled = true
+}
+
 resource "truenas_service" "nfs" {
   name    = "nfs"
   enabled = true
