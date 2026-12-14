@@ -129,6 +129,12 @@ resource "truenas_service" "s3" {
   running = true
 }
 
+resource "truenas_s3_config" "this" {
+  listeners = [{ address = "0.0.0.0", port = 9000, tls = true }]
+  servers   = 1
+  log_level = "NOTICE"
+}
+
 resource "truenas_docker_config" "this" {
   pool                 = "tank"
   enable_image_updates = false
