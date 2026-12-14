@@ -85,6 +85,14 @@ resource "truenas_dataset" "s3" {
   }
 }
 
+resource "truenas_dataset" "vms" {
+  name = "tank/vms"
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
 resource "truenas_scrub_task" "tank_weekly" {
   pool      = truenas_pool.tank.id
   threshold = 35
