@@ -6,9 +6,28 @@ services:
     restart: unless-stopped
     networks:
       apps_bridge:
+    configs:
+      - source: meshcentral_config
+        target: /opt/meshcentral/meshcentral-data/config.json
     volumes:
       - /mnt/tank/apps/meshcentral/data:/opt/meshcentral/meshcentral-data
       - /mnt/tank/apps/meshcentral/files:/opt/meshcentral/meshcentral-files
+
+configs:
+  meshcentral_config:
+    content: |
+      {
+        "settings": {
+          "port": 80,
+          "redirPort": 0,
+          "TLSOffload": true
+        },
+        "domains": {
+          "": {
+            "allowedOrigin": true
+          }
+        }
+      }
 
 networks:
   apps_bridge:
