@@ -38,7 +38,6 @@ resource "truenas_alert_service" "discord" {
   level   = "INFO"
   enabled = true
 
-  # Discord's Slack-compatible webhook endpoint; TrueNAS has no native Discord type.
   attributes = jsonencode({
     type = "Slack"
   })
