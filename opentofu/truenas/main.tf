@@ -83,16 +83,56 @@ resource "truenas_scrub_task" "tank_weekly" {
   }
 }
 
+resource "truenas_dataset" "media" {
+  name = "${truenas_pool.tank.name}/media"
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "truenas_dataset" "s3" {
+  name = "${truenas_pool.tank.name}/s3"
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "truenas_dataset" "vms" {
+  name = "${truenas_pool.tank.name}/vms"
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
 resource "truenas_service" "nfs" {
   name    = "nfs"
   enabled = true
   running = true
 }
 
+resource "truenas_nfs_config" "this" {
+  protocols     = ["NFSV4"]
+  allow_nonroot = true
+}
+
+resource "truenas_nfs_share" "media" {
+  path    = truenas_dataset.media.mountpoint
+  enabled = true
+}
+
 resource "truenas_service" "s3" {
   name    = "s3"
   enabled = true
   running = true
+}
+
+resource "truenas_s3_config" "this" {
+  listeners = [{ address = "0.0.0.0", port = 9000, tls = true }]
+  servers   = 1
+  log_level = "NOTICE"
 }
 
 resource "truenas_docker_config" "this" {
