@@ -50,7 +50,49 @@ resource "truenas_certificate" "this" {
 }
 
 resource "truenas_system_general" "this" {
+  timezone       = "Europe/Sofia"
   ui_certificate = truenas_certificate.this.id
+}
+
+resource "truenas_pool" "tank" {
+  name          = "tank"
+  autotrim      = true
+  checksum      = "ON"
+  deduplication = "OFF"
+
+  topology = {
+    data = [{ type = "MIRROR", disks = ["S754NX0X911196W", "S754NX0X604886R"] }]
+  }
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "truenas_scrub_task" "tank_weekly" {
+  pool      = truenas_pool.tank.id
+  threshold = 35
+  enabled   = true
+
+  schedule = {
+    minute = "00"
+    hour   = "00"
+    dom    = "*"
+    month  = "*"
+    dow    = "7" # Sunday
+  }
+}
+
+resource "truenas_service" "nfs" {
+  name    = "nfs"
+  enabled = true
+  running = true
+}
+
+resource "truenas_service" "s3" {
+  name    = "s3"
+  enabled = true
+  running = true
 }
 
 resource "truenas_docker_config" "this" {
