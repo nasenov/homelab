@@ -2,7 +2,7 @@
 services:
   traefik:
     container_name: traefik
-    image: traefik:v3.8.2
+    image: traefik:v3.8.2@sha256:2726607832a1f9475c4b011547ccc27bba3d29bca70841696e46fd3f3cdaf267
     labels:
       - traefik.enable=true
     restart: unless-stopped

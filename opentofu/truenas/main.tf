@@ -1,3 +1,12 @@
+resource "truenas_docker_config" "this" {
+  pool                 = "tank"
+  enable_image_updates = false
+}
+
+resource "truenas_catalog_config" "this" {
+  preferred_trains = ["stable", "community"]
+}
+
 resource "truenas_app" "this" {
   for_each = local.apps
 
