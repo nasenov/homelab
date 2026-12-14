@@ -8,6 +8,11 @@ variable "truenas_api_key" {
   sensitive = true
 }
 
+variable "truenas_cloudflare_dns_api_token" {
+  type      = string
+  sensitive = true
+}
+
 variable "traefik_cloudflare_dns_api_token" {
   type      = string
   sensitive = true

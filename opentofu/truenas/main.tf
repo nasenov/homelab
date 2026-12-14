@@ -1,3 +1,38 @@
+resource "truenas_acme_dns_authenticator" "cloudflare" {
+  name                          = "cloudflare"
+  attributes                    = jsonencode({ authenticator = "cloudflare" })
+  attributes_secrets_wo         = jsonencode({ api_token = var.truenas_cloudflare_dns_api_token })
+  attributes_secrets_wo_version = 1
+}
+
+resource "truenas_certificate" "csr" {
+  name             = "truenas-csr"
+  create_type      = "CERTIFICATE_CREATE_CSR"
+  key_type         = "EC"
+  ec_curve         = "SECP384R1"
+  common           = "truenas.nasenov.dev"
+  san              = ["truenas.nasenov.dev"]
+  digest_algorithm = "SHA384"
+  store_privatekey = false
+}
+
+resource "truenas_certificate" "this" {
+  name               = "truenas"
+  create_type        = "CERTIFICATE_CREATE_ACME"
+  csr_id             = truenas_certificate.csr.id
+  acme_directory_uri = "https://acme-v02.api.letsencrypt.org/directory"
+  tos                = true
+  renew_days         = 10
+
+  dns_mapping = {
+    "DNS:truenas.nasenov.dev" = truenas_acme_dns_authenticator.cloudflare.id
+  }
+}
+
+resource "truenas_system_general" "this" {
+  ui_certificate = truenas_certificate.this.id
+}
+
 resource "truenas_docker_config" "this" {
   pool                 = "tank"
   enable_image_updates = false
@@ -38,9 +73,7 @@ resource "truenas_alert_service" "discord" {
   level   = "INFO"
   enabled = true
 
-  attributes = jsonencode({
-    type = "Slack"
-  })
+  attributes                    = jsonencode({ type = "Slack" })
   attributes_secrets_wo         = jsonencode({ url = var.discord_alert_webhook_url })
   attributes_secrets_wo_version = 1
 }
