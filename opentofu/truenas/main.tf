@@ -70,7 +70,7 @@ resource "truenas_pool" "tank" {
 }
 
 resource "truenas_dataset" "media" {
-  name = "tank/media"
+  name = "${truenas_pool.tank.name}/media"
 
   lifecycle {
     prevent_destroy = true
@@ -78,7 +78,7 @@ resource "truenas_dataset" "media" {
 }
 
 resource "truenas_dataset" "s3" {
-  name = "tank/s3"
+  name = "${truenas_pool.tank.name}/s3"
 
   lifecycle {
     prevent_destroy = true
@@ -86,7 +86,7 @@ resource "truenas_dataset" "s3" {
 }
 
 resource "truenas_dataset" "vms" {
-  name = "tank/vms"
+  name = "${truenas_pool.tank.name}/vms"
 
   lifecycle {
     prevent_destroy = true
