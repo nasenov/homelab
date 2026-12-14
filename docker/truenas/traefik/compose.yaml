@@ -23,9 +23,8 @@ services:
       - --certificatesResolvers.letsencrypt.acme.storage=/acme/acme.json
       - --certificatesResolvers.letsencrypt.acme.keyType=EC384
     environment:
-      CLOUDFLARE_DNS_API_TOKEN_FILE: /run/secrets/traefik_cloudflare_api_token
-    secrets:
-      - traefik_cloudflare_api_token
+      CLOUDFLARE_POLLING_INTERVAL: "10"
+      CLOUDFLARE_PROPAGATION_TIMEOUT: "600"
     networks:
       apps_macvlan:
         ipv4_address: 192.168.20.16
@@ -34,15 +33,14 @@ services:
     extra_hosts:
       - host.docker.internal:host-gateway
     volumes:
-      - /mnt/tank/apps/traefik/acme:/acme
+      - acme:/acme
       - /var/run/docker.sock:/var/run/docker.sock:ro
-
-secrets:
-  traefik_cloudflare_api_token:
-    file: /mnt/tank/apps/traefik/traefik_cloudflare_api_token
 
 networks:
   apps_macvlan:
     external: true
   apps_bridge:
     external: true
+
+volumes:
+  acme:
