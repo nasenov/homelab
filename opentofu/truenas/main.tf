@@ -69,6 +69,20 @@ resource "truenas_pool" "tank" {
   }
 }
 
+resource "truenas_scrub_task" "tank_weekly" {
+  pool      = truenas_pool.tank.id
+  threshold = 35
+  enabled   = true
+
+  schedule = {
+    minute = "00"
+    hour   = "00"
+    dom    = "*"
+    month  = "*"
+    dow    = "7" # Sunday
+  }
+}
+
 resource "truenas_dataset" "media" {
   name = "${truenas_pool.tank.name}/media"
 
@@ -93,18 +107,10 @@ resource "truenas_dataset" "vms" {
   }
 }
 
-resource "truenas_scrub_task" "tank_weekly" {
-  pool      = truenas_pool.tank.id
-  threshold = 35
-  enabled   = true
-
-  schedule = {
-    minute = "00"
-    hour   = "00"
-    dom    = "*"
-    month  = "*"
-    dow    = "7" # Sunday
-  }
+resource "truenas_service" "nfs" {
+  name    = "nfs"
+  enabled = true
+  running = true
 }
 
 resource "truenas_nfs_config" "this" {
@@ -115,12 +121,6 @@ resource "truenas_nfs_config" "this" {
 resource "truenas_nfs_share" "media" {
   path    = truenas_dataset.media.mountpoint
   enabled = true
-}
-
-resource "truenas_service" "nfs" {
-  name    = "nfs"
-  enabled = true
-  running = true
 }
 
 resource "truenas_service" "s3" {
