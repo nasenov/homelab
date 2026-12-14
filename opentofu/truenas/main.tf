@@ -1,3 +1,23 @@
+resource "truenas_network_interface" "eno1" {
+  name = "eno1"
+  type = "PHYSICAL"
+}
+
+resource "truenas_network_interface" "enp2s0" {
+  name = "enp2s0"
+  type = "PHYSICAL"
+}
+
+resource "truenas_network_interface" "bond0" {
+  name             = "bond0"
+  ipv4_dhcp        = true
+  type             = "LINK_AGGREGATION"
+  lag_protocol     = "LACP"
+  xmit_hash_policy = "LAYER2+3"
+  lacpdu_rate      = "FAST"
+  lag_ports        = ["eno1", "enp2s0"]
+}
+
 resource "truenas_acme_dns_authenticator" "cloudflare" {
   name                          = "cloudflare"
   attributes                    = jsonencode({ authenticator = "cloudflare" })
