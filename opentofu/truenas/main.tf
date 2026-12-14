@@ -32,3 +32,16 @@ resource "truenas_user" "k8s" {
   shell             = "/usr/sbin/nologin"
   password_disabled = true
 }
+
+resource "truenas_alert_service" "discord" {
+  name    = "Discord"
+  level   = "INFO"
+  enabled = true
+
+  # Discord's Slack-compatible webhook endpoint; TrueNAS has no native Discord type.
+  attributes = jsonencode({
+    type = "Slack"
+  })
+  attributes_secrets_wo         = jsonencode({ url = var.discord_alert_webhook_url })
+  attributes_secrets_wo_version = 1
+}
