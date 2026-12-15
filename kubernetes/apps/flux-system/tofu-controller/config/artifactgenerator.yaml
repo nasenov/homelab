@@ -16,6 +16,3 @@ spec:
       copy:
         - from: "@repo/opentofu/{module}/**"
           to: "@artifact/opentofu/{module}/"
-        - from: "@repo/docker/{module}/**"
-          to: "@artifact/docker/{module}/"
-          optional: true
