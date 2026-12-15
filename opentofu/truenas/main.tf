@@ -54,6 +54,16 @@ resource "truenas_system_general" "this" {
   ui_certificate = truenas_certificate.this.id
 }
 
+resource "truenas_alert_service" "discord" {
+  name    = "Discord"
+  level   = "INFO"
+  enabled = true
+
+  attributes                    = jsonencode({ type = "Slack" })
+  attributes_secrets_wo         = jsonencode({ url = var.discord_alert_webhook_url })
+  attributes_secrets_wo_version = 1
+}
+
 resource "truenas_pool" "tank" {
   name          = "tank"
   autotrim      = true
@@ -123,6 +133,21 @@ resource "truenas_nfs_share" "media" {
   enabled = true
 }
 
+resource "truenas_group" "k8s" {
+  name = "k8s"
+  gid  = 1000
+}
+
+resource "truenas_user" "k8s" {
+  username          = "k8s"
+  full_name         = "kubernetes"
+  uid               = 1000
+  group             = truenas_group.k8s.id
+  home              = "/var/empty"
+  shell             = "/usr/sbin/nologin"
+  password_disabled = true
+}
+
 resource "truenas_service" "s3" {
   name    = "s3"
   enabled = true
@@ -133,6 +158,24 @@ resource "truenas_s3_config" "this" {
   listeners = [{ address = "0.0.0.0", port = 9000, tls = true }]
   servers   = 1
   log_level = "NOTICE"
+}
+
+resource "truenas_cloudsync_credentials" "r2" {
+  name = "r2"
+
+  provider_config = jsonencode({
+    type        = "S3"
+    region      = "auto"
+    skip_region = true
+  })
+
+  provider_secrets_wo = jsonencode({
+    endpoint          = var.truenas_r2_endpoint
+    access_key_id     = var.truenas_r2_access_key_id
+    secret_access_key = var.truenas_r2_secret_access_key
+  })
+
+  provider_secrets_wo_version = 2
 }
 
 resource "truenas_docker_config" "this" {
@@ -153,29 +196,4 @@ resource "truenas_app" "this" {
   custom_compose_config_string_wo         = contains(keys(local.app_secret_overlays), each.key) ? jsonencode(local.app_secret_overlays[each.key].overlay) : null
   custom_compose_config_string_wo_version = contains(keys(local.app_secret_overlays), each.key) ? local.app_secret_overlays[each.key].version : null
   running                                 = true
-}
-
-resource "truenas_group" "k8s" {
-  name = "k8s"
-  gid  = 1000
-}
-
-resource "truenas_user" "k8s" {
-  username          = "k8s"
-  full_name         = "kubernetes"
-  uid               = 1000
-  group             = truenas_group.k8s.id
-  home              = "/var/empty"
-  shell             = "/usr/sbin/nologin"
-  password_disabled = true
-}
-
-resource "truenas_alert_service" "discord" {
-  name    = "Discord"
-  level   = "INFO"
-  enabled = true
-
-  attributes                    = jsonencode({ type = "Slack" })
-  attributes_secrets_wo         = jsonencode({ url = var.discord_alert_webhook_url })
-  attributes_secrets_wo_version = 1
 }
