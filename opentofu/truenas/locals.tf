@@ -1,11 +1,9 @@
 locals {
   s3_buckets = toset(["postgres", "sure", "volsync"])
+  s3_owner   = "nasenov"
 
   # One access key per bucket, plus a dedicated key for rclone.
-  s3_access_keys = merge(
-    { for bucket in local.s3_buckets : bucket => truenas_s3_bucket.this[bucket].owner },
-    { rclone = "nasenov" }
-  )
+  s3_access_keys = setunion(local.s3_buckets, toset(["rclone"]))
 }
 
 locals {

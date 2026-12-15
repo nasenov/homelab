@@ -183,14 +183,14 @@ resource "truenas_s3_bucket" "this" {
 
   name    = each.key
   dataset = "${truenas_dataset.s3.name}/${each.key}"
-  owner   = "nasenov"
+  owner   = local.s3_owner
 }
 
 resource "truenas_s3_access_key" "this" {
   for_each = local.s3_access_keys
 
   name     = each.key
-  username = each.value
+  username = local.s3_owner
 }
 
 resource "bitwarden-secrets_secret" "access_key" {
