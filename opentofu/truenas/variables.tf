@@ -3,6 +3,11 @@ variable "encryption_passphrase" {
   sensitive = true
 }
 
+variable "bws_access_token" {
+  type      = string
+  sensitive = true
+}
+
 variable "truenas_api_key" {
   type      = string
   sensitive = true
@@ -13,18 +18,14 @@ variable "truenas_cloudflare_dns_api_token" {
   sensitive = true
 }
 
-variable "truenas_r2_endpoint" {
-  type      = string
-  sensitive = true
-}
-
-variable "truenas_r2_access_key_id" {
-  type      = string
-  sensitive = true
-}
-
-variable "truenas_r2_secret_access_key" {
-  type      = string
+variable "truenas_r2" {
+  type = object({
+    endpoint            = string
+    access_key_id       = string
+    secret_access_key   = string
+    encryption_password = string
+    encryption_salt     = string
+  })
   sensitive = true
 }
 

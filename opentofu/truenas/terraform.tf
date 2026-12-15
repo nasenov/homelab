@@ -40,5 +40,9 @@ terraform {
       source  = "truenas/truenas"
       version = "1.10.0"
     }
+    bitwarden-secrets = {
+      source  = "bitwarden/bitwarden-secrets"
+      version = "1.0.1"
+    }
   }
 }

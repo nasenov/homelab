@@ -170,12 +170,84 @@ resource "truenas_cloudsync_credentials" "r2" {
   })
 
   provider_secrets_wo = jsonencode({
-    endpoint          = var.truenas_r2_endpoint
-    access_key_id     = var.truenas_r2_access_key_id
-    secret_access_key = var.truenas_r2_secret_access_key
+    endpoint          = var.truenas_r2.endpoint
+    access_key_id     = var.truenas_r2.access_key_id
+    secret_access_key = var.truenas_r2.secret_access_key
   })
 
   provider_secrets_wo_version = 2
+}
+
+resource "truenas_s3_bucket" "this" {
+  for_each = local.s3_buckets
+
+  name    = each.key
+  dataset = "${truenas_dataset.s3.name}/${each.key}"
+  owner   = "nasenov"
+}
+
+resource "truenas_s3_access_key" "this" {
+  for_each = local.s3_buckets
+
+  name     = each.key
+  username = truenas_s3_bucket.this[each.key].owner
+}
+
+resource "bitwarden-secrets_secret" "access_key" {
+  for_each = truenas_s3_access_key.this
+
+  key        = "${upper(each.key)}_S3_ACCESS_KEY"
+  value      = each.value.access_key
+  project_id = "8750bf6a-3102-4b1c-9caf-679556a08aa0"
+  note       = "Managed by OpenTofu (opentofu/truenas)"
+}
+
+resource "bitwarden-secrets_secret" "access_key_secret" {
+  for_each = truenas_s3_access_key.this
+
+  key        = "${upper(each.key)}_S3_ACCESS_KEY_SECRET"
+  value      = each.value.secret
+  project_id = "8750bf6a-3102-4b1c-9caf-679556a08aa0"
+  note       = "Managed by OpenTofu (opentofu/truenas)"
+}
+
+data "truenas_dataset" "bucket" {
+  for_each = local.s3_buckets
+
+  name = "${truenas_dataset.s3.name}/${each.key}"
+}
+
+resource "truenas_cloudsync_task" "bucket_backup" {
+  for_each = local.s3_buckets
+
+  description   = "S3 ${each.key} - Cloudflare R2"
+  path          = data.truenas_dataset.bucket[each.key].mountpoint
+  credentials   = truenas_cloudsync_credentials.r2.id
+  direction     = "PUSH"
+  transfer_mode = "SYNC"
+
+  attributes = jsonencode({
+    bucket    = "truenas"
+    folder    = "/s3/${each.key}"
+    fast_list = true
+  })
+
+  schedule = {
+    minute = "0"
+    hour   = "0"
+    dom    = "*"
+    month  = "*"
+    dow    = "*"
+  }
+
+  snapshot  = true
+  exclude   = [".truenas_s3/"]
+  transfers = 16
+
+  encryption            = true
+  encryption_password   = var.truenas_r2.encryption_password
+  encryption_salt       = var.truenas_r2.encryption_salt
+  encryption_wo_version = 1
 }
 
 resource "truenas_docker_config" "this" {
