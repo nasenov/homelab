@@ -1,5 +1,7 @@
 locals {
-  s3_buckets = toset(["postgres", "sure", "volsync"])
+  s3_owner       = "nasenov"
+  s3_buckets     = toset(["postgres", "sure", "volsync"])
+  s3_access_keys = setunion(local.s3_buckets, toset(["rclone"]))
 }
 
 locals {
