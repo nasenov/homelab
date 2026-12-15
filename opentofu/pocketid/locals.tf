@@ -27,6 +27,13 @@ locals {
       logo_url      = "${local.selfhst_icons}/autobrr.svg"
       dark_logo_url = "${local.selfhst_icons}/autobrr-light.svg"
     }
+    bazarr = {
+      name          = "Bazarr"
+      launch_url    = "https://bazarr.${local.domain}"
+      callback_urls = ["https://bazarr.${local.domain}/auth/oidc/callback"]
+      logo_url      = "${local.selfhst_icons}/bazarr.svg"
+      dark_logo_url = "${local.selfhst_icons}/bazarr-light.svg"
+    }
     flux_operator = {
       name          = "Flux Operator"
       launch_url    = "https://flux-operator.${local.domain}"
