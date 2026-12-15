@@ -187,10 +187,10 @@ resource "truenas_s3_bucket" "this" {
 }
 
 resource "truenas_s3_access_key" "this" {
-  for_each = local.s3_buckets
+  for_each = local.s3_access_keys
 
   name     = each.key
-  username = truenas_s3_bucket.this[each.key].owner
+  username = each.value
 }
 
 resource "bitwarden-secrets_secret" "access_key" {
