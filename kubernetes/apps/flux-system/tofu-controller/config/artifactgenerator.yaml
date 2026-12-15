@@ -15,4 +15,4 @@ spec:
       originRevision: "@repo"
       copy:
         - from: "@repo/opentofu/{module}/**"
-          to: "@artifact/opentofu/{module}/"
+          to: "@artifact/"

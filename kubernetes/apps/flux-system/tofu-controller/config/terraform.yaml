@@ -1,0 +1,100 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/infra.contrib.fluxcd.io/terraform_v1alpha2.json
+apiVersion: infra.contrib.fluxcd.io/v1alpha2
+kind: Terraform
+metadata:
+  name: cloudflare
+spec:
+  interval: 1h
+  approvePlan: auto
+  backendConfig:
+    disable: true
+  runnerPodTemplate:
+    spec:
+      envFrom:
+        - secretRef:
+            name: opentofu-backend
+  fileMappings:
+    - secretRef:
+        name: opentofu-tfvars
+        key: cloudflare.tfvars
+      location: workspace
+      path: terraform.tfvars
+  sourceRef:
+    kind: ExternalArtifact
+    name: opentofu-cloudflare
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/infra.contrib.fluxcd.io/terraform_v1alpha2.json
+apiVersion: infra.contrib.fluxcd.io/v1alpha2
+kind: Terraform
+metadata:
+  name: pocketid
+spec:
+  interval: 1h
+  approvePlan: auto
+  backendConfig:
+    disable: true
+  runnerPodTemplate:
+    spec:
+      envFrom:
+        - secretRef:
+            name: opentofu-backend
+  fileMappings:
+    - secretRef:
+        name: opentofu-tfvars
+        key: pocketid.tfvars
+      location: workspace
+      path: terraform.tfvars
+  sourceRef:
+    kind: ExternalArtifact
+    name: opentofu-pocketid
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/infra.contrib.fluxcd.io/terraform_v1alpha2.json
+apiVersion: infra.contrib.fluxcd.io/v1alpha2
+kind: Terraform
+metadata:
+  name: talos
+spec:
+  interval: 1h
+  approvePlan: auto
+  backendConfig:
+    disable: true
+  runnerPodTemplate:
+    spec:
+      envFrom:
+        - secretRef:
+            name: opentofu-backend
+  fileMappings:
+    - secretRef:
+        name: opentofu-tfvars
+        key: talos.tfvars
+      location: workspace
+      path: terraform.tfvars
+  sourceRef:
+    kind: ExternalArtifact
+    name: opentofu-talos
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/infra.contrib.fluxcd.io/terraform_v1alpha2.json
+apiVersion: infra.contrib.fluxcd.io/v1alpha2
+kind: Terraform
+metadata:
+  name: truenas
+spec:
+  interval: 1h
+  approvePlan: auto
+  backendConfig:
+    disable: true
+  runnerPodTemplate:
+    spec:
+      envFrom:
+        - secretRef:
+            name: opentofu-backend
+  fileMappings:
+    - secretRef:
+        name: opentofu-tfvars
+        key: truenas.tfvars
+      location: workspace
+      path: terraform.tfvars
+  sourceRef:
+    kind: ExternalArtifact
+    name: opentofu-truenas
