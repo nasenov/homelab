@@ -5,8 +5,6 @@ locals {
 }
 
 locals {
-  apps = toset(["meshcentral", "node-exporter", "smartctl-exporter", "traefik"])
-
   app_secret_overlays = {
     traefik = {
       version = 1
