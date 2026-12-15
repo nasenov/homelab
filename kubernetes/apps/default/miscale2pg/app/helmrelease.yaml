@@ -34,7 +34,7 @@ spec:
           app:
             image:
               repository: ghcr.io/nasenov/miscale2pg
-              tag: 0.5.0@sha256:1b06beb4786c7824931775d887218d427506f087cb4b626af5b001ef5e70b414
+              tag: 0.5.1@sha256:cc91fc585dd1f55349a3b135dd0eb61ec2ed42884b3058b14d3de98877c66c30
             env:
               SERVER_PORT: &port 80
               SPRING_DATASOURCE_URL:
