@@ -5,6 +5,7 @@ kind: Terraform
 metadata:
   name: truenas
 spec:
+  approvePlan: auto
   backendConfig:
     disable: true
   fileMappings:
@@ -13,7 +14,7 @@ spec:
         key: truenas.tfvars
       location: workspace
       path: terraform.tfvars
-  interval: 12h
+  interval: 1h
   path: ./opentofu/truenas
   runnerPodTemplate:
     spec:
