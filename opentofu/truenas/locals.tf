@@ -1,4 +1,8 @@
 locals {
+  s3_buckets = toset(["postgres", "sure", "volsync"])
+}
+
+locals {
   apps = toset(["meshcentral", "node-exporter", "smartctl-exporter", "traefik"])
 
   app_secret_overlays = {
