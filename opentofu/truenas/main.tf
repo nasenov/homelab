@@ -307,6 +307,16 @@ resource "truenas_vm_device" "win11_disk" {
   })
 }
 
+resource "truenas_vm_device" "win11_nic" {
+  vm    = truenas_vm.win11.id
+  order = 1002
+  attributes = jsonencode({
+    dtype      = "NIC"
+    type       = "VIRTIO"
+    nic_attach = "bond0"
+  })
+}
+
 resource "truenas_vm_device" "win11_display" {
   vm    = truenas_vm.win11.id
   order = 1003
@@ -319,15 +329,5 @@ resource "truenas_vm_device" "win11_display" {
     bind       = "0.0.0.0"
     wait       = false
     web        = false
-  })
-}
-
-resource "truenas_vm_device" "win11_nic" {
-  vm    = truenas_vm.win11.id
-  order = 1002
-  attributes = jsonencode({
-    dtype      = "NIC"
-    type       = "VIRTIO"
-    nic_attach = "bond0"
   })
 }
