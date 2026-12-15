@@ -1,0 +1,25 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/infra.contrib.fluxcd.io/terraform_v1alpha2.json
+apiVersion: infra.contrib.fluxcd.io/v1alpha2
+kind: Terraform
+metadata:
+  name: truenas
+spec:
+  backendConfig:
+    disable: true
+  fileMappings:
+    - secretRef:
+        name: truenas-tfvars
+        key: truenas.tfvars
+      location: workspace
+      path: terraform.tfvars
+  interval: 12h
+  path: ./opentofu/truenas
+  runnerPodTemplate:
+    spec:
+      envFrom:
+        - secretRef:
+            name: opentofu
+  sourceRef:
+    kind: ExternalArtifact
+    name: opentofu-truenas
