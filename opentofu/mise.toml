@@ -20,7 +20,6 @@ run = '''
 umask 077
 set -e
 bws secret get 3218d99d-71fa-4c83-9e61-74978941d19f | jq --raw-output ".value" > ./cloudflare/terraform.tfvars
-bws secret get 6bf172f4-c3f8-49df-8e12-b51d00d17399 | jq --raw-output ".value" > ./pocketid/terraform.tfvars
 bws secret get d2f730ad-1c4a-4294-bf01-b52000bb159c | jq --raw-output ".value" > ./truenas/terraform.tfvars
 mise run :init
 '''
