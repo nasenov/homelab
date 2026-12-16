@@ -56,14 +56,6 @@ locals {
       logo_url      = "${local.selfhst_icons}/grafana.svg"
       dark_logo_url = "${local.selfhst_icons}/grafana-light.svg"
     }
-    hermes_agent = {
-      name          = "Hermes Agent"
-      launch_url    = "https://hermes-agent.${local.domain}"
-      callback_urls = ["https://hermes-agent.${local.domain}/auth/callback"]
-      logo_url      = "${local.selfhst_icons}/hermes-agent.svg"
-      dark_logo_url = "${local.selfhst_icons}/hermes-agent-light.svg"
-      is_public     = true
-    }
     home_assistant = {
       name          = "Home Assistant"
       launch_url    = "https://home-assistant.${local.domain}"
