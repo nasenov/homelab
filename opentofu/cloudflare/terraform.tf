@@ -36,6 +36,10 @@ terraform {
   }
 
   required_providers {
+    bitwarden-secrets = {
+      source  = "bitwarden/bitwarden-secrets"
+      version = "1.0.1"
+    }
     cloudflare = {
       source  = "cloudflare/cloudflare"
       version = "5.30.0"

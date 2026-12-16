@@ -1,6 +1,10 @@
+data "bitwarden-secrets_secret" "cloudflare_account_id" {
+  id = "55825328-d497-4da2-8014-b52200f4df6a"
+}
+
 resource "cloudflare_zone" "nasenov_dev" {
   account = {
-    id = var.cloudflare_account_id
+    id = data.bitwarden-secrets_secret.cloudflare_account_id.value
   }
   name = "nasenov.dev"
   type = "full"
@@ -24,13 +28,13 @@ resource "cloudflare_zone_setting" "always_use_https" {
 }
 
 data "cloudflare_account_api_token_permission_groups_list" "permission_groups" {
-  account_id = var.cloudflare_account_id
+  account_id = data.bitwarden-secrets_secret.cloudflare_account_id.value
 }
 
 resource "cloudflare_account_token" "dns_write" {
   for_each = local.dns_write_account_tokens
 
-  account_id = var.cloudflare_account_id
+  account_id = data.bitwarden-secrets_secret.cloudflare_account_id.value
   name       = each.key
   policies = [
     {
@@ -48,7 +52,7 @@ resource "cloudflare_account_token" "dns_write" {
 resource "cloudflare_r2_bucket" "this" {
   for_each = local.r2_buckets
 
-  account_id    = var.cloudflare_account_id
+  account_id    = data.bitwarden-secrets_secret.cloudflare_account_id.value
   name          = each.key
   location      = "EEUR"
   storage_class = "Standard"
@@ -61,7 +65,7 @@ resource "cloudflare_r2_bucket" "this" {
 resource "cloudflare_account_token" "r2_bucket_write" {
   for_each = local.r2_buckets
 
-  account_id = var.cloudflare_account_id
+  account_id = data.bitwarden-secrets_secret.cloudflare_account_id.value
   name       = cloudflare_r2_bucket.this[each.key].name
   policies = [
     {
@@ -70,14 +74,14 @@ resource "cloudflare_account_token" "r2_bucket_write" {
         { id = local.r2_bucket_write_permission_group.id }
       ]
       resources = jsonencode({
-        "com.cloudflare.edge.r2.bucket.${var.cloudflare_account_id}_${cloudflare_r2_bucket.this[each.key].jurisdiction}_${cloudflare_r2_bucket.this[each.key].name}" = "*"
+        "com.cloudflare.edge.r2.bucket.${data.bitwarden-secrets_secret.cloudflare_account_id.value}_${cloudflare_r2_bucket.this[each.key].jurisdiction}_${cloudflare_r2_bucket.this[each.key].name}" = "*"
       })
     }
   ]
 }
 
 resource "cloudflare_account_token" "rclone" {
-  account_id = var.cloudflare_account_id
+  account_id = data.bitwarden-secrets_secret.cloudflare_account_id.value
   name       = "rclone"
   policies = [
     {
@@ -86,14 +90,14 @@ resource "cloudflare_account_token" "rclone" {
         { id = local.r2_bucket_write_permission_group.id }
       ]
       resources = jsonencode({
-        "com.cloudflare.api.account.${var.cloudflare_account_id}" : "*"
+        "com.cloudflare.api.account.${data.bitwarden-secrets_secret.cloudflare_account_id.value}" : "*"
       })
     }
   ]
 }
 
 resource "cloudflare_account_token" "truenas_admin" {
-  account_id = var.cloudflare_account_id
+  account_id = data.bitwarden-secrets_secret.cloudflare_account_id.value
   name       = "truenas-admin"
   policies = [
     {
@@ -104,25 +108,25 @@ resource "cloudflare_account_token" "truenas_admin" {
         { id = local.r2_sql_read_permission_group.id }
       ]
       resources = jsonencode({
-        "com.cloudflare.api.account.${var.cloudflare_account_id}" : "*"
+        "com.cloudflare.api.account.${data.bitwarden-secrets_secret.cloudflare_account_id.value}" : "*"
       })
     }
   ]
 }
 
 resource "cloudflare_zero_trust_tunnel_cloudflared" "homelab" {
-  account_id = var.cloudflare_account_id
+  account_id = data.bitwarden-secrets_secret.cloudflare_account_id.value
   name       = "homelab"
   config_src = "cloudflare"
 }
 
 data "cloudflare_zero_trust_tunnel_cloudflared_token" "homelab" {
-  account_id = var.cloudflare_account_id
+  account_id = data.bitwarden-secrets_secret.cloudflare_account_id.value
   tunnel_id  = cloudflare_zero_trust_tunnel_cloudflared.homelab.id
 }
 
 resource "cloudflare_zero_trust_tunnel_cloudflared_config" "homelab" {
-  account_id = var.cloudflare_account_id
+  account_id = data.bitwarden-secrets_secret.cloudflare_account_id.value
   tunnel_id  = cloudflare_zero_trust_tunnel_cloudflared.homelab.id
   source     = "cloudflare"
   config = {
@@ -151,17 +155,21 @@ resource "cloudflare_dns_record" "external_nasenov_dev" {
   ttl     = 1
 }
 
+data "bitwarden-secrets_secret" "email" {
+  id = "78a7dea7-d7f9-46d6-a2aa-b52200f5e2f0"
+}
+
 resource "cloudflare_notification_policy" "this" {
   for_each = local.cloudflare_notifications
 
-  account_id = var.cloudflare_account_id
+  account_id = data.bitwarden-secrets_secret.cloudflare_account_id.value
   name       = each.value.name
   alert_type = each.value.alert_type
   filters    = each.value.filters
 
   mechanisms = {
     email = [{
-      "id" : var.email
+      "id" : data.bitwarden-secrets_secret.email.value
     }]
   }
 }

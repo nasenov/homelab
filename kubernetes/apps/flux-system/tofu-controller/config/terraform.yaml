@@ -13,13 +13,7 @@ spec:
     spec:
       envFrom:
         - secretRef:
-            name: opentofu-backend
-  fileMappings:
-    - secretRef:
-        name: opentofu-tfvars
-        key: cloudflare.tfvars
-      location: workspace
-      path: terraform.tfvars
+            name: opentofu
   sourceRef:
     kind: ExternalArtifact
     name: opentofu-cloudflare
@@ -38,7 +32,7 @@ spec:
     spec:
       envFrom:
         - secretRef:
-            name: opentofu-backend
+            name: opentofu
   fileMappings:
     - secretRef:
         name: opentofu-tfvars
@@ -63,7 +57,7 @@ spec:
     spec:
       envFrom:
         - secretRef:
-            name: opentofu-backend
+            name: opentofu
   fileMappings:
     - secretRef:
         name: opentofu-tfvars
@@ -88,7 +82,7 @@ spec:
     spec:
       envFrom:
         - secretRef:
-            name: opentofu-backend
+            name: opentofu
   fileMappings:
     - secretRef:
         name: opentofu-tfvars

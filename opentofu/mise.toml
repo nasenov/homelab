@@ -1,11 +1,26 @@
+[env.AWS_ACCESS_KEY_ID]
+value = "{{ exec(command='bws secret get 45aa916d-ec94-4c30-92b4-b521013412d9 | jq -er .value') }}"
+redact = true
+
+[env.AWS_SECRET_ACCESS_KEY]
+value = "{{ exec(command='bws secret get 4d7bf9ce-6e54-4c54-8ede-b52101342988 | jq -er .value') }}"
+redact = true
+
+[env.TF_VAR_encryption_passphrase]
+value = "{{ exec(command='bws secret get a1556652-b4c3-443b-9e37-b52201017ff5 | jq -er .value') }}"
+redact = true
+
+[env.BW_ACCESS_TOKEN]
+value = "{{ exec(command='bws secret get 081494f3-6171-4f89-bb2b-b5220101d245 | jq -er .value') }}"
+redact = true
+
 [tasks.bootstrap]
 description = "Bootstrap OpenTofu"
 run = '''
 umask 077
-bws secret get 3850216e-2b93-45f8-a92e-b51f010f7d1d | jq --raw-output ".value" > ./mise.local.toml
+set -e
 bws secret get 3218d99d-71fa-4c83-9e61-74978941d19f | jq --raw-output ".value" > ./cloudflare/terraform.tfvars
 bws secret get 6bf172f4-c3f8-49df-8e12-b51d00d17399 | jq --raw-output ".value" > ./pocketid/terraform.tfvars
-bws secret get f49ece7a-eb6f-492c-a27d-b51e00ee3244 | jq --raw-output ".value" > ./talos/terraform.tfvars
 bws secret get d2f730ad-1c4a-4294-bf01-b52000bb159c | jq --raw-output ".value" > ./truenas/terraform.tfvars
 mise run :init
 '''
