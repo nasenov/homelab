@@ -18,7 +18,7 @@ config_roots = ["kubernetes", "opentofu", "opentofu/talos"]
 [tasks.bootstrap-workstation]
 description = "Bootstrap workstation"
 run = [
-  "mise run //opentofu:bootstrap",
+  "mise run //opentofu:init",
   "mise run //opentofu/talos:talosconfig",
   "mise run //opentofu/talos:kubeconfig",
 ]

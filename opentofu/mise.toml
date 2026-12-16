@@ -14,15 +14,6 @@ redact = true
 value = "{{ exec(command='bws secret get 081494f3-6171-4f89-bb2b-b5220101d245 | jq -er .value') }}"
 redact = true
 
-[tasks.bootstrap]
-description = "Bootstrap OpenTofu"
-run = '''
-umask 077
-set -e
-bws secret get 3218d99d-71fa-4c83-9e61-74978941d19f | jq --raw-output ".value" > ./cloudflare/terraform.tfvars
-mise run :init
-'''
-
 [tasks.init]
 description = "Init OpenTofu"
 run = '''
