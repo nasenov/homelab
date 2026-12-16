@@ -52,12 +52,6 @@ spec:
       envFrom:
         - secretRef:
             name: opentofu
-  fileMappings:
-    - secretRef:
-        name: opentofu-tfvars
-        key: talos.tfvars
-      location: workspace
-      path: terraform.tfvars
   sourceRef:
     kind: ExternalArtifact
     name: opentofu-talos

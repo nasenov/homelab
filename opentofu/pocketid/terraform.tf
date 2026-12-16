@@ -36,13 +36,13 @@ terraform {
   }
 
   required_providers {
-    pocketid = {
-      source  = "pocket-id/pocketid"
-      version = "3.0.0"
-    }
     bitwarden-secrets = {
       source  = "bitwarden/bitwarden-secrets"
       version = "1.0.1"
+    }
+    pocketid = {
+      source  = "pocket-id/pocketid"
+      version = "3.0.0"
     }
   }
 }
