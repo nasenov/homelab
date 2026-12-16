@@ -18,10 +18,14 @@ resource "truenas_network_interface" "bond0" {
   lag_ports        = ["eno1", "enp2s0"]
 }
 
+data "bitwarden-secrets_secret" "truenas_cloudflare_dns_api_token" {
+  id = "784e423e-8c05-40e0-9edb-2f1197e9faa1"
+}
+
 resource "truenas_acme_dns_authenticator" "cloudflare" {
   name                          = "cloudflare"
   attributes                    = jsonencode({ authenticator = "cloudflare" })
-  attributes_secrets_wo         = jsonencode({ api_token = var.truenas_cloudflare_dns_api_token })
+  attributes_secrets_wo         = jsonencode({ api_token = data.bitwarden-secrets_secret.truenas_cloudflare_dns_api_token.value })
   attributes_secrets_wo_version = 1
 }
 
@@ -54,13 +58,17 @@ resource "truenas_system_general" "this" {
   ui_certificate = truenas_certificate.this.id
 }
 
+data "bitwarden-secrets_secret" "discord_alert_webhook_url" {
+  id = "ad73bbd1-4413-454f-9e61-b522010a878c"
+}
+
 resource "truenas_alert_service" "discord" {
   name    = "Discord"
   level   = "INFO"
   enabled = true
 
   attributes                    = jsonencode({ type = "Slack" })
-  attributes_secrets_wo         = jsonencode({ url = var.discord_alert_webhook_url })
+  attributes_secrets_wo         = jsonencode({ url = data.bitwarden-secrets_secret.discord_alert_webhook_url.value })
   attributes_secrets_wo_version = 1
 }
 
@@ -160,6 +168,18 @@ resource "truenas_s3_config" "this" {
   log_level = "NOTICE"
 }
 
+data "bitwarden-secrets_secret" "r2_endpoint" {
+  id = "b08262d2-596b-4259-84d4-b491009d62cc"
+}
+
+data "bitwarden-secrets_secret" "r2_access_key_id" {
+  id = "b1e33929-368e-4880-b854-b49100937b5b"
+}
+
+data "bitwarden-secrets_secret" "r2_secret_access_key" {
+  id = "7e54ebca-4cc1-4155-8388-b49100939f0d"
+}
+
 resource "truenas_cloudsync_credentials" "r2" {
   name = "r2"
 
@@ -170,9 +190,9 @@ resource "truenas_cloudsync_credentials" "r2" {
   })
 
   provider_secrets_wo = jsonencode({
-    endpoint          = var.truenas_r2.endpoint
-    access_key_id     = var.truenas_r2.access_key_id
-    secret_access_key = var.truenas_r2.secret_access_key
+    endpoint          = data.bitwarden-secrets_secret.r2_endpoint.value
+    access_key_id     = data.bitwarden-secrets_secret.r2_access_key_id.value
+    secret_access_key = data.bitwarden-secrets_secret.r2_secret_access_key.value
   })
 
   provider_secrets_wo_version = 2
@@ -217,6 +237,14 @@ data "truenas_dataset" "bucket" {
   name = "${truenas_dataset.s3.name}/${each.key}"
 }
 
+data "bitwarden-secrets_secret" "r2_encryption_password" {
+  id = "875e134d-3a5c-4d7d-8dd0-b49100a394b8"
+}
+
+data "bitwarden-secrets_secret" "r2_encryption_salt" {
+  id = "06c6fd14-6e68-41d8-809e-b49100a3b1a2"
+}
+
 resource "truenas_cloudsync_task" "bucket_backup" {
   for_each = local.s3_buckets
 
@@ -245,8 +273,8 @@ resource "truenas_cloudsync_task" "bucket_backup" {
   transfers = 16
 
   encryption            = true
-  encryption_password   = var.truenas_r2.encryption_password
-  encryption_salt       = var.truenas_r2.encryption_salt
+  encryption_password   = data.bitwarden-secrets_secret.r2_encryption_password.value
+  encryption_salt       = data.bitwarden-secrets_secret.r2_encryption_salt.value
   encryption_wo_version = 1
 }
 
