@@ -2,6 +2,51 @@ resource "unifi_site" "default" {
   description = "Default"
 }
 
+resource "unifi_setting" "this" {
+  site = unifi_site.default.name
+
+  ips = {
+    advanced_filtering_preference = "manual"
+    ips_mode                      = "ids"
+
+    enabled_categories = [
+      "botcc",
+      "ciarmy",
+      "compromised",
+      "dark-web-blocker-list",
+      "dshield",
+      "emerging-activex",
+      "emerging-attackresponse",
+      "emerging-dns",
+      "emerging-dos",
+      "emerging-exploit",
+      "emerging-ftp",
+      "emerging-imap",
+      "emerging-malware",
+      "emerging-misc",
+      "emerging-mobile",
+      "emerging-netbios",
+      "emerging-pop3",
+      "emerging-rpc",
+      "emerging-scan",
+      "emerging-shellcode",
+      "emerging-smtp",
+      "emerging-snmp",
+      "emerging-sql",
+      "emerging-telnet",
+      "emerging-tftp",
+      "emerging-useragent",
+      "emerging-voip",
+      "emerging-webapps",
+      "emerging-webclient",
+      "emerging-webserver",
+      "emerging-worm",
+      "malicious-hosts",
+      "tor"
+    ]
+  }
+}
+
 resource "unifi_content_filter" "adblock" {
   site       = unifi_site.default.name
   name       = "AdBlock"
