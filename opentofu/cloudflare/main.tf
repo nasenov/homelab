@@ -155,6 +155,24 @@ resource "cloudflare_dns_record" "external_nasenov_dev" {
   ttl     = 1
 }
 
+data "bitwarden-secrets_secret" "wan_public_ipv4" {
+  id = "e95d0b39-7340-4bd7-9d5f-b5230105f843"
+}
+
+resource "cloudflare_dns_record" "cs_nasenov_dev" {
+  zone_id = cloudflare_zone.nasenov_dev.id
+  type    = "A"
+  name    = "cs.nasenov.dev"
+  content = sensitive(data.bitwarden-secrets_secret.wan_public_ipv4.value)
+  proxied = false
+  ttl     = 1
+}
+
+import {
+  to = cloudflare_dns_record.cs_nasenov_dev
+  id = "${cloudflare_zone.nasenov_dev.id}/338f34655796ac39cb75f604f2b50baf"
+}
+
 data "bitwarden-secrets_secret" "email" {
   id = "78a7dea7-d7f9-46d6-a2aa-b52200f5e2f0"
 }
