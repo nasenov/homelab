@@ -28,12 +28,12 @@ spec:
               repository: ghcr.io/miniflux/miniflux
               tag: 2.3.6@sha256:80e9be0525e4aa9f73af94eeead7aa95bbbde719539ca0622ff9c344c6c7e4bf
             env:
-              OAUTH2_CLIENT_ID: "8f8a32a9-68a6-4ec1-a98b-5255d42eeb33"
               PORT: &port 80
               METRICS_COLLECTOR: 1
               METRICS_ALLOWED_NETWORKS: 10.244.0.0/16
               OAUTH2_PROVIDER: oidc
               OAUTH2_OIDC_PROVIDER_NAME: PocketID
+              OAUTH2_CLIENT_ID: "8f8a32a9-68a6-4ec1-a98b-5255d42eeb33"
               DISABLE_LOCAL_AUTH: 1
               OAUTH2_OIDC_DISCOVERY_ENDPOINT: https://id.nasenov.dev
               OAUTH2_REDIRECT_URL: https://{{ .Release.Name }}.nasenov.dev/oauth2/oidc/callback
