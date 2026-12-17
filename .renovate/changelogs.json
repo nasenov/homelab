@@ -7,6 +7,11 @@
       "changelogUrl": "https://github.com/cloudflare/cloudflared/blob/master/RELEASE_NOTES"
     },
     {
+      "description": "Changelog URL for Radiance",
+      "matchPackageNames": ["docker.io/stilldeadcode/radiance"],
+      "changelogUrl": "https://radiance.stilldeadco.de/changelog/#v{{{newVersion}}}"
+    },
+    {
       "description": "Match Reloader helm chart release tags for release notes",
       "matchPackageNames": ["ghcr.io/stakater/charts/reloader"],
       "extractVersion": "^(?:chart-v)?(?<version>\\d.*)$"
