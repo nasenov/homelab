@@ -112,9 +112,9 @@ resource "unifi_bgp" "this" {
       neighbor k8s peer-group
       neighbor k8s remote-as 64514
 
-      neighbor 192.168.20.121 peer-group k8s
-      neighbor 192.168.20.122 peer-group k8s
-      neighbor 192.168.20.123 peer-group k8s
+      neighbor ${unifi_client.k8s_1.fixed_ip} peer-group k8s
+      neighbor ${unifi_client.k8s_2.fixed_ip} peer-group k8s
+      neighbor ${unifi_client.k8s_3.fixed_ip} peer-group k8s
 
       address-family ipv4 unicast
         maximum-paths 3

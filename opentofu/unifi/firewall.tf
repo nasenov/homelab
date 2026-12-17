@@ -41,40 +41,35 @@ resource "unifi_firewall_zone" "iot" {
 }
 
 resource "unifi_firewall_policy" "allow_dmz_to_dmz" {
-  site                  = unifi_site.default.name
-  name                  = "Allow DMZ -> DMZ"
-  action                = "ALLOW"
-  connection_state_type = "ALL"
-  enabled               = true
-  ip_version            = "BOTH"
-  protocol              = "all"
+  site       = unifi_site.default.name
+  name       = "Allow DMZ -> DMZ"
+  action     = "ALLOW"
+  enabled    = true
+  ip_version = "BOTH"
+  protocol   = "all"
 
   source = {
-    matching_target    = "ANY"
-    port_matching_type = "ANY"
-    zone_id            = unifi_firewall_zone.dmz.id
+    matching_target = "ANY"
+    zone_id         = unifi_firewall_zone.dmz.id
   }
 
   destination = {
-    matching_target    = "ANY"
-    port_matching_type = "ANY"
-    zone_id            = unifi_firewall_zone.dmz.id
+    matching_target = "ANY"
+    zone_id         = unifi_firewall_zone.dmz.id
   }
 }
 
 resource "unifi_firewall_policy" "allow_bgp" {
-  site                  = unifi_site.default.name
-  name                  = "Allow BGP"
-  action                = "ALLOW"
-  connection_state_type = "ALL"
-  enabled               = true
-  ip_version            = "BOTH"
-  protocol              = "tcp"
+  site       = unifi_site.default.name
+  name       = "Allow BGP"
+  action     = "ALLOW"
+  enabled    = true
+  ip_version = "BOTH"
+  protocol   = "tcp"
 
   source = {
-    matching_target    = "ANY"
-    port_matching_type = "ANY"
-    zone_id            = unifi_firewall_zone.dmz.id
+    matching_target = "ANY"
+    zone_id         = unifi_firewall_zone.dmz.id
   }
 
   destination = {
@@ -86,18 +81,16 @@ resource "unifi_firewall_policy" "allow_bgp" {
 }
 
 resource "unifi_firewall_policy" "allow_ntp" {
-  site                  = unifi_site.default.name
-  name                  = "Allow NTP"
-  action                = "ALLOW"
-  connection_state_type = "ALL"
-  enabled               = true
-  ip_version            = "BOTH"
-  protocol              = "udp"
+  site       = unifi_site.default.name
+  name       = "Allow NTP"
+  action     = "ALLOW"
+  enabled    = true
+  ip_version = "BOTH"
+  protocol   = "udp"
 
   source = {
-    matching_target    = "ANY"
-    port_matching_type = "ANY"
-    zone_id            = unifi_firewall_zone.dmz.id
+    matching_target = "ANY"
+    zone_id         = unifi_firewall_zone.dmz.id
   }
 
   destination = {
@@ -109,41 +102,36 @@ resource "unifi_firewall_policy" "allow_ntp" {
 }
 
 resource "unifi_firewall_policy" "allow_vpn_to_iot" {
-  site                  = unifi_site.default.name
-  name                  = "Allow VPN -> IoT"
-  action                = "ALLOW"
-  connection_state_type = "ALL"
-  create_allow_respond  = true
-  enabled               = true
-  ip_version            = "BOTH"
-  protocol              = "all"
+  site                 = unifi_site.default.name
+  name                 = "Allow VPN -> IoT"
+  action               = "ALLOW"
+  create_allow_respond = true
+  enabled              = true
+  ip_version           = "BOTH"
+  protocol             = "all"
 
   source = {
-    matching_target    = "ANY"
-    port_matching_type = "ANY"
-    zone_id            = unifi_firewall_zone.vpn.id
+    matching_target = "ANY"
+    zone_id         = unifi_firewall_zone.vpn.id
   }
 
   destination = {
-    matching_target    = "ANY"
-    port_matching_type = "ANY"
-    zone_id            = unifi_firewall_zone.iot.id
+    matching_target = "ANY"
+    zone_id         = unifi_firewall_zone.iot.id
   }
 }
 
 resource "unifi_firewall_policy" "allow_https" {
-  site                  = unifi_site.default.name
-  name                  = "Allow HTTPS"
-  action                = "ALLOW"
-  connection_state_type = "ALL"
-  enabled               = true
-  ip_version            = "BOTH"
-  protocol              = "tcp"
+  site       = unifi_site.default.name
+  name       = "Allow HTTPS"
+  action     = "ALLOW"
+  enabled    = true
+  ip_version = "BOTH"
+  protocol   = "tcp"
 
   source = {
-    matching_target    = "ANY"
-    port_matching_type = "ANY"
-    zone_id            = unifi_firewall_zone.dmz.id
+    matching_target = "ANY"
+    zone_id         = unifi_firewall_zone.dmz.id
   }
 
   destination = {
@@ -155,24 +143,21 @@ resource "unifi_firewall_policy" "allow_https" {
 }
 
 resource "unifi_firewall_policy" "allow_internal_to_iot" {
-  site                  = unifi_site.default.name
-  name                  = "Allow Internal -> IoT"
-  action                = "ALLOW"
-  connection_state_type = "ALL"
-  create_allow_respond  = true
-  enabled               = true
-  ip_version            = "BOTH"
-  protocol              = "all"
+  site                 = unifi_site.default.name
+  name                 = "Allow Internal -> IoT"
+  action               = "ALLOW"
+  create_allow_respond = true
+  enabled              = true
+  ip_version           = "BOTH"
+  protocol             = "all"
 
   source = {
-    matching_target    = "ANY"
-    port_matching_type = "ANY"
-    zone_id            = unifi_firewall_zone.internal.id
+    matching_target = "ANY"
+    zone_id         = unifi_firewall_zone.internal.id
   }
 
   destination = {
-    matching_target    = "ANY"
-    port_matching_type = "ANY"
-    zone_id            = unifi_firewall_zone.iot.id
+    matching_target = "ANY"
+    zone_id         = unifi_firewall_zone.iot.id
   }
 }
