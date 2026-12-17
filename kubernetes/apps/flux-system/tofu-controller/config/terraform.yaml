@@ -94,3 +94,27 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: opentofu-truenas
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/infra.contrib.fluxcd.io/terraform_v1alpha2.json
+apiVersion: infra.contrib.fluxcd.io/v1alpha2
+kind: Terraform
+metadata:
+  name: unifi
+spec:
+  interval: 1h
+  approvePlan: auto
+  backendConfig:
+    disable: true
+  runnerPodTemplate:
+    spec:
+      envFrom:
+        - secretRef:
+            name: opentofu
+  varsFrom:
+    - kind: Secret
+      name: opentofu
+      varsKeys:
+        - encryption_passphrase
+  sourceRef:
+    kind: ExternalArtifact
+    name: opentofu-unifi
