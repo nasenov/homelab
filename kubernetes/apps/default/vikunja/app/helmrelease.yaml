@@ -45,6 +45,7 @@ spec:
               repository: ghcr.io/go-vikunja/vikunja
               tag: 2.8.0@sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3
             env:
+              VIKUNJA_AUTH_OPENID_PROVIDERS_POCKETID_CLIENTID: "20af0e87-851d-4bc2-b6c9-8fc19c6a0dc5"
               VIKUNJA_DATABASE_PATH: /data/vikunja.db
               VIKUNJA_FILES_BASEPATH: /data/files
               VIKUNJA_METRICS_ENABLED: "true"

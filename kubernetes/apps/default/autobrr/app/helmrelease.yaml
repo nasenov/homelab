@@ -40,6 +40,7 @@ spec:
               repository: ghcr.io/autobrr/autobrr
               tag: v1.93.0@sha256:c6ef24a1a9d04161e2f27889a7fb2628e4188340bc5d59c0ce122c7081930285
             env:
+              AUTOBRR__OIDC_CLIENT_ID: "88839a98-7908-4f42-b170-5dd4266beb92"
               AUTOBRR__HOST: 0.0.0.0
               AUTOBRR__PORT: &port 80
               AUTOBRR__METRICS_ENABLED: "true"
