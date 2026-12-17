@@ -13,8 +13,6 @@ spec:
       ref:
         tag: 1.50.10
   values:
-    image:
-      repository: mirror.gcr.io/coredns/coredns
     replicaCount: 2
     resources:
       requests:
