@@ -168,11 +168,6 @@ resource "cloudflare_dns_record" "cs_nasenov_dev" {
   ttl     = 1
 }
 
-import {
-  to = cloudflare_dns_record.cs_nasenov_dev
-  id = "${cloudflare_zone.nasenov_dev.id}/338f34655796ac39cb75f604f2b50baf"
-}
-
 data "bitwarden-secrets_secret" "email" {
   id = "78a7dea7-d7f9-46d6-a2aa-b52200f5e2f0"
 }
