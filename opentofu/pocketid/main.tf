@@ -15,15 +15,6 @@ resource "pocketid_client" "this" {
   allowed_user_groups = [data.pocketid_group.admins.id]
 }
 
-resource "bitwarden-secrets_secret" "client_id" {
-  for_each = local.clients
-
-  key        = "${upper(each.key)}_OIDC_CLIENT_ID"
-  value      = pocketid_client.this[each.key].id
-  project_id = "8750bf6a-3102-4b1c-9caf-679556a08aa0"
-  note       = "Managed by OpenTofu (opentofu/pocketid)"
-}
-
 resource "bitwarden-secrets_secret" "client_secret" {
   for_each = { for key, client in pocketid_client.this : key => client if !client.is_public }
 
