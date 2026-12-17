@@ -1,3 +1,7 @@
+resource "unifi_site" "default" {
+  description = "Default"
+}
+
 resource "unifi_dns_record" "console" {
   name        = "unifi.nasenov.dev"
   record_type = "A"
