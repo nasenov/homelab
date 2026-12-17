@@ -2,7 +2,7 @@
 services:
   radiance:
     container_name: radiance
-    image: docker.io/stilldeadcode/radiance:2.10.0@sha256:b2faff5c248335e575bbbec60327ccfa6848bce42ab2f016a3abe58795acfa44
+    image: docker.io/stilldeadcode/radiance:2.10.1@sha256:50b818f14d8e54b01948386863575f2a17ca12cd9d0cc19d6ed13c1cdc3f5a85
     restart: unless-stopped
     init: true
     stop_grace_period: 60s
