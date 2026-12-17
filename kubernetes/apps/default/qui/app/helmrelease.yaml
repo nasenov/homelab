@@ -51,7 +51,7 @@ spec:
               QUI__OIDC_ENABLED: "true"
               QUI__OIDC_DISABLE_BUILT_IN_LOGIN: "true"
               QUI__OIDC_ISSUER: https://id.nasenov.dev
-              QUI__OIDC_CLIENT_ID: "5dbe531b-7596-4eee-b1d9-f3d92ef0d658"
+              QUI__OIDC_CLIENT_ID: 5dbe531b-7596-4eee-b1d9-f3d92ef0d658
               QUI__OIDC_REDIRECT_URL: https://{{ .Release.Name }}.nasenov.dev/api/auth/oidc/callback
             envFrom:
               - secretRef:

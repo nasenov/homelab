@@ -13,7 +13,7 @@ spec:
   oidc:
     provider:
       issuer: https://id.nasenov.dev
-    clientID: "dd8fd863-fec0-41ac-9c42-6de0986e2c82"
+    clientID: dd8fd863-fec0-41ac-9c42-6de0986e2c82
     clientSecret:
       name: hubble
     redirectURL: https://hubble.nasenov.dev/oauth2/callback

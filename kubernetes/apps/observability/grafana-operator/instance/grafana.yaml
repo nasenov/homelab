@@ -27,7 +27,7 @@ spec:
                     name: grafana
               env:
                 - name: GF_AUTH_GENERIC_OAUTH_CLIENT_ID
-                  value: "7718efd1-9a46-4ec4-9d6c-c52e003b1d25"
+                  value: 7718efd1-9a46-4ec4-9d6c-c52e003b1d25
                 - name: GF_DATABASE_NAME
                   valueFrom:
                     secretKeyRef:

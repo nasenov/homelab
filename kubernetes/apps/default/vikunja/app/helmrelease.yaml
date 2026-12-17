@@ -55,7 +55,7 @@ spec:
               VIKUNJA_AUTH_OPENID_ENABLED: "true"
               VIKUNJA_AUTH_OPENID_PROVIDERS_POCKETID_NAME: PocketID
               VIKUNJA_AUTH_OPENID_PROVIDERS_POCKETID_AUTHURL: https://id.nasenov.dev
-              VIKUNJA_AUTH_OPENID_PROVIDERS_POCKETID_CLIENTID: "20af0e87-851d-4bc2-b6c9-8fc19c6a0dc5"
+              VIKUNJA_AUTH_OPENID_PROVIDERS_POCKETID_CLIENTID: 20af0e87-851d-4bc2-b6c9-8fc19c6a0dc5
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}"
