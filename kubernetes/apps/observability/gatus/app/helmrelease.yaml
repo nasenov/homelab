@@ -30,10 +30,10 @@ spec:
               repository: ghcr.io/twin/gatus
               tag: v5.38.0@sha256:085ed63da963728965d00a3c78aa6167e3bf135218485b893201758e079e8415
             env:
-              GATUS_OIDC_CLIENT_ID: fdfd3f7d-a74d-46a5-a24e-e5cd1113c919
               TZ: Europe/Sofia
               GATUS_CONFIG_PATH: /config
               GATUS_WEB_PORT: &port 80
+              GATUS_OIDC_CLIENT_ID: fdfd3f7d-a74d-46a5-a24e-e5cd1113c919
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}"
