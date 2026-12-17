@@ -38,7 +38,7 @@ terraform {
   required_providers {
     truenas = {
       source  = "truenas/truenas"
-      version = "1.10.0"
+      version = "1.11.0"
     }
     bitwarden-secrets = {
       source  = "bitwarden/bitwarden-secrets"
