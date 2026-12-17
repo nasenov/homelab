@@ -13,8 +13,7 @@ spec:
   oidc:
     provider:
       issuer: https://id.nasenov.dev
-    clientIDRef:
-      name: alertmanager
+    clientID: e51a86b9-5403-4387-a3f3-92f526ce958b
     clientSecret:
       name: alertmanager
     redirectURL: https://alertmanager.nasenov.dev/oauth2/callback
@@ -36,8 +35,7 @@ spec:
   oidc:
     provider:
       issuer: https://id.nasenov.dev
-    clientIDRef:
-      name: victoria-logs
+    clientID: 9d4242e2-374d-4a26-90ec-3e44ff69b5b4
     clientSecret:
       name: victoria-logs
     redirectURL: https://victoria-logs.nasenov.dev/oauth2/callback
@@ -59,8 +57,7 @@ spec:
   oidc:
     provider:
       issuer: https://id.nasenov.dev
-    clientIDRef:
-      name: victoria-metrics
+    clientID: 22428b4a-d091-4c15-a004-ba236dd7d73d
     clientSecret:
       name: victoria-metrics
     redirectURL: https://victoria-metrics.nasenov.dev/oauth2/callback

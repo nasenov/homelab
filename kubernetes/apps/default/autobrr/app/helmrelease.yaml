@@ -50,6 +50,7 @@ spec:
               AUTOBRR__OIDC_ENABLED: "true"
               AUTOBRR__OIDC_DISABLE_BUILT_IN_LOGIN: "true"
               AUTOBRR__OIDC_ISSUER: https://id.nasenov.dev
+              AUTOBRR__OIDC_CLIENT_ID: 88839a98-7908-4f42-b170-5dd4266beb92
               AUTOBRR__OIDC_REDIRECT_URL: https://{{ .Release.Name }}.nasenov.dev/api/auth/oidc/callback
             envFrom:
               - secretRef:
