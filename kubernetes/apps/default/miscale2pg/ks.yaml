@@ -42,11 +42,6 @@ spec:
   dependsOn:
     - name: miscale2pg-database
       namespace: default
-  healthChecks:
-    - apiVersion: helm.toolkit.fluxcd.io/v2
-      kind: HelmRelease
-      name: miscale2pg
-      namespace: default
   path: ./kubernetes/apps/default/miscale2pg/app
   # Restore pruning after Flux transfers the database inventory.
   prune: false
