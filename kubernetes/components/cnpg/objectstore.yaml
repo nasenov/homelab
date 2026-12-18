@@ -5,7 +5,7 @@ kind: ObjectStore
 metadata:
   name: ${APP}-postgres
 spec:
-  retentionPolicy: 7d
+  retentionPolicy: ${CNPG_BACKUP_RETENTION:=7d}
   configuration:
     destinationPath: s3://postgres/barman-cloud/database/${APP}
     endpointURL: https://truenas.nasenov.dev:9000
