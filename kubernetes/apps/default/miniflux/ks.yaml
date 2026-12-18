@@ -43,8 +43,7 @@ spec:
     - name: miniflux-database
       namespace: default
   path: ./kubernetes/apps/default/miniflux/app
-  # Restore pruning after Flux transfers the database inventory.
-  prune: false
+  prune: true
   sourceRef:
     kind: ExternalArtifact
     name: miniflux
