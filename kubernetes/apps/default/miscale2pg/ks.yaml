@@ -3,19 +3,26 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: miscale2pg
+  name: miscale2pg-database
 spec:
   interval: 1h
   targetNamespace: default
-  components:
-    - ../../../../components/cnpg
   dependsOn:
     - name: barman-cloud
       namespace: database
     - name: cloudnative-pg-catalog
       namespace: database
-  path: ./kubernetes/apps/default/miscale2pg/app
-  prune: false
+  healthChecks:
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      name: miscale2pg-postgres
+      namespace: default
+  healthCheckExprs:
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      current: status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')
+  path: ./kubernetes/apps/default/miscale2pg/database
+  prune: true
   sourceRef:
     kind: ExternalArtifact
     name: miscale2pg
@@ -23,3 +30,21 @@ spec:
     substitute:
       APP: miscale2pg
       CNPG_MAJOR: "19"
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: miscale2pg
+spec:
+  interval: 1h
+  targetNamespace: default
+  dependsOn:
+    - name: miscale2pg-database
+      namespace: default
+  path: ./kubernetes/apps/default/miscale2pg/app
+  # Restore pruning after Flux transfers the database inventory.
+  prune: false
+  sourceRef:
+    kind: ExternalArtifact
+    name: miscale2pg
