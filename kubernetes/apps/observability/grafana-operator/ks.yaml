@@ -32,7 +32,7 @@ spec:
     - name: grafana-operator
       namespace: observability
   path: ./kubernetes/apps/observability/grafana-operator/instance
-  prune: true
+  prune: false
   sourceRef:
     kind: ExternalArtifact
     name: grafana-operator

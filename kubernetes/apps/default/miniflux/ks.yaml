@@ -15,7 +15,7 @@ spec:
     - name: cloudnative-pg-catalog
       namespace: database
   path: ./kubernetes/apps/default/miniflux/app
-  prune: true
+  prune: false
   sourceRef:
     kind: ExternalArtifact
     name: miniflux
