@@ -60,8 +60,7 @@ spec:
     - name: grafana-database
       namespace: observability
   path: ./kubernetes/apps/observability/grafana-operator/instance
-  # Restore pruning after Flux transfers the database inventory.
-  prune: false
+  prune: true
   sourceRef:
     kind: ExternalArtifact
     name: grafana-operator
