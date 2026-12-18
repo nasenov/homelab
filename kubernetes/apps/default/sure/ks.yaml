@@ -42,12 +42,12 @@ spec:
   components:
     - ../../../../components/dragonfly
   dependsOn:
-    - name: sure-database
-      namespace: default
     - name: dragonfly-operator
       namespace: database
     - name: rook-ceph-cluster
       namespace: rook-ceph
+    - name: sure-database
+      namespace: default
   path: ./kubernetes/apps/default/sure/app
   # Restore pruning after Flux transfers the database inventory.
   prune: false

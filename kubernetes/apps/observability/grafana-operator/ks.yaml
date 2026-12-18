@@ -55,9 +55,9 @@ spec:
   interval: 1h
   targetNamespace: observability
   dependsOn:
-    - name: grafana-database
-      namespace: observability
     - name: grafana-operator
+      namespace: observability
+    - name: grafana-database
       namespace: observability
   path: ./kubernetes/apps/observability/grafana-operator/instance
   # Restore pruning after Flux transfers the database inventory.
