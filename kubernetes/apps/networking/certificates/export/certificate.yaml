@@ -16,5 +16,3 @@ spec:
     algorithm: ECDSA
     rotationPolicy: Always
   secretName: nasenov-dev-tls
-  usages:
-    - digital signature
