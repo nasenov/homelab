@@ -22,6 +22,8 @@ spec:
     size: ${CNPG_CAPACITY:=2Gi}
     storageClass: ${CNPG_STORAGECLASS:=openebs-hostpath}
 
+  resourcesUpdateStrategy: inPlace
+
   resources:
     requests:
       cpu: 10m
