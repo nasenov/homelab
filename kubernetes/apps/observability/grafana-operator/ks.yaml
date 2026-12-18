@@ -18,21 +18,26 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: grafana-instance
+  name: grafana-database
 spec:
   interval: 1h
   targetNamespace: observability
-  components:
-    - ../../../../components/cnpg
   dependsOn:
     - name: barman-cloud
       namespace: database
     - name: cloudnative-pg-catalog
       namespace: database
-    - name: grafana-operator
+  healthChecks:
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      name: grafana-postgres
       namespace: observability
-  path: ./kubernetes/apps/observability/grafana-operator/instance
-  prune: false
+  healthCheckExprs:
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      current: status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')
+  path: ./kubernetes/apps/observability/grafana-operator/database
+  prune: true
   sourceRef:
     kind: ExternalArtifact
     name: grafana-operator
@@ -40,3 +45,22 @@ spec:
     substitute:
       APP: grafana
       CNPG_MAJOR: "19"
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: grafana-instance
+spec:
+  interval: 1h
+  targetNamespace: observability
+  dependsOn:
+    - name: grafana-database
+    - name: grafana-operator
+      namespace: observability
+  path: ./kubernetes/apps/observability/grafana-operator/instance
+  # Restore pruning after Flux transfers the database inventory.
+  prune: false
+  sourceRef:
+    kind: ExternalArtifact
+    name: grafana-operator

@@ -3,24 +3,26 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: sure
+  name: sure-database
 spec:
   interval: 1h
   targetNamespace: default
-  components:
-    - ../../../../components/cnpg
-    - ../../../../components/dragonfly
   dependsOn:
     - name: barman-cloud
       namespace: database
     - name: cloudnative-pg-catalog
       namespace: database
-    - name: dragonfly-operator
-      namespace: database
-    - name: rook-ceph-cluster
-      namespace: rook-ceph
-  path: ./kubernetes/apps/default/sure/app
-  prune: false
+  healthChecks:
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      name: sure-postgres
+      namespace: default
+  healthCheckExprs:
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      current: status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')
+  path: ./kubernetes/apps/default/sure/database
+  prune: true
   sourceRef:
     kind: ExternalArtifact
     name: sure
@@ -28,3 +30,34 @@ spec:
     substitute:
       APP: sure
       CNPG_MAJOR: "19"
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: sure
+spec:
+  interval: 1h
+  targetNamespace: default
+  components:
+    - ../../../../components/dragonfly
+  dependsOn:
+    - name: sure-database
+    - name: dragonfly-operator
+      namespace: database
+    - name: rook-ceph-cluster
+      namespace: rook-ceph
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: sure
+      namespace: default
+  path: ./kubernetes/apps/default/sure/app
+  # Restore pruning after Flux transfers the database inventory.
+  prune: false
+  sourceRef:
+    kind: ExternalArtifact
+    name: sure
+  postBuild:
+    substitute:
+      APP: sure
