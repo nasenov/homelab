@@ -44,8 +44,6 @@ spec:
   dependsOn:
     - name: dragonfly-operator
       namespace: database
-    - name: rook-ceph-cluster
-      namespace: rook-ceph
     - name: sure-database
       namespace: default
   path: ./kubernetes/apps/default/sure/app
