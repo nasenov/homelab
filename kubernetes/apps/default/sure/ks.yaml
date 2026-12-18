@@ -43,6 +43,7 @@ spec:
     - ../../../../components/dragonfly
   dependsOn:
     - name: sure-database
+      namespace: default
     - name: dragonfly-operator
       namespace: database
     - name: rook-ceph-cluster
