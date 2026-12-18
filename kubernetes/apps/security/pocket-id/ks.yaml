@@ -24,3 +24,4 @@ spec:
       APP: pocket-id
       CNPG_MAJOR: "19"
       CNPG_MEMORY: "512Mi"
+      CNPG_BACKUP_RETENTION: "1d"
