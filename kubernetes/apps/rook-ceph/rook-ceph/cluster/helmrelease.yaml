@@ -12,7 +12,7 @@ spec:
     spec:
       url: oci://ghcr.io/rook/rook-ceph-cluster
       ref:
-        tag: 1.21.4
+        tag: 1.21.5
   values:
     toolbox:
       enabled: true
