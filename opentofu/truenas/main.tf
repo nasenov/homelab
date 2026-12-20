@@ -214,7 +214,7 @@ resource "truenas_s3_access_key" "this" {
 }
 
 resource "bitwarden-secrets_secret" "access_key" {
-  for_each = truenas_s3_access_key.this
+  for_each = { rclone = truenas_s3_access_key.this["rclone"] }
 
   key        = "${upper(each.key)}_S3_ACCESS_KEY"
   value      = each.value.access_key
