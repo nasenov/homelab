@@ -11,6 +11,9 @@ spec:
     disable: true
   runnerPodTemplate:
     spec:
+      env:
+        - name: AWS_ACCESS_KEY_ID
+          value: TV4V2W8OKADQD37NFJAJ
       envFrom:
         - secretRef:
             name: opentofu
@@ -35,6 +38,9 @@ spec:
     disable: true
   runnerPodTemplate:
     spec:
+      env:
+        - name: AWS_ACCESS_KEY_ID
+          value: TV4V2W8OKADQD37NFJAJ
       envFrom:
         - secretRef:
             name: opentofu
@@ -59,6 +65,9 @@ spec:
     disable: true
   runnerPodTemplate:
     spec:
+      env:
+        - name: AWS_ACCESS_KEY_ID
+          value: TV4V2W8OKADQD37NFJAJ
       envFrom:
         - secretRef:
             name: opentofu
@@ -83,6 +92,9 @@ spec:
     disable: true
   runnerPodTemplate:
     spec:
+      env:
+        - name: AWS_ACCESS_KEY_ID
+          value: TV4V2W8OKADQD37NFJAJ
       envFrom:
         - secretRef:
             name: opentofu
@@ -107,6 +119,9 @@ spec:
     disable: true
   runnerPodTemplate:
     spec:
+      env:
+        - name: AWS_ACCESS_KEY_ID
+          value: TV4V2W8OKADQD37NFJAJ
       envFrom:
         - secretRef:
             name: opentofu

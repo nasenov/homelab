@@ -1,6 +1,5 @@
-[env.AWS_ACCESS_KEY_ID]
-value = "{{ exec(command='bws secret get 45aa916d-ec94-4c30-92b4-b521013412d9 | jq -er .value') }}"
-redact = true
+[env]
+AWS_ACCESS_KEY_ID = "TV4V2W8OKADQD37NFJAJ"
 
 [env.AWS_SECRET_ACCESS_KEY]
 value = "{{ exec(command='bws secret get 4d7bf9ce-6e54-4c54-8ede-b52101342988 | jq -er .value') }}"

@@ -52,6 +52,7 @@ spec:
               GENERIC_S3_BUCKET: sure
               GENERIC_S3_REGION: us-east-1
               GENERIC_S3_FORCE_PATH_STYLE: "true"
+              GENERIC_S3_ACCESS_KEY_ID: YNHK2IENFO21F4V382UB
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}"
