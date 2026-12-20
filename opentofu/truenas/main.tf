@@ -213,15 +213,6 @@ resource "truenas_s3_access_key" "this" {
   username = local.s3_owner
 }
 
-resource "bitwarden-secrets_secret" "access_key" {
-  for_each = truenas_s3_access_key.this
-
-  key        = "${upper(each.key)}_S3_ACCESS_KEY"
-  value      = each.value.access_key
-  project_id = "8750bf6a-3102-4b1c-9caf-679556a08aa0"
-  note       = "Managed by OpenTofu (opentofu/truenas)"
-}
-
 resource "bitwarden-secrets_secret" "access_key_secret" {
   for_each = truenas_s3_access_key.this
 
