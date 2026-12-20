@@ -172,30 +172,26 @@ data "bitwarden-secrets_secret" "r2_endpoint" {
   id = "b08262d2-596b-4259-84d4-b491009d62cc"
 }
 
-data "bitwarden-secrets_secret" "r2_access_key_id" {
-  id = "b1e33929-368e-4880-b854-b49100937b5b"
-}
-
 data "bitwarden-secrets_secret" "r2_secret_access_key" {
-  id = "7e54ebca-4cc1-4155-8388-b49100939f0d"
+  id = "ff680c5d-77d9-49a4-8e7d-b4b000ea95f9"
 }
 
 resource "truenas_cloudsync_credentials" "r2" {
   name = "r2"
 
   provider_config = jsonencode({
-    type        = "S3"
-    region      = "auto"
-    skip_region = true
+    type          = "S3"
+    region        = "auto"
+    skip_region   = true
+    access_key_id = "f708719c4558047b75512d24f46a1e7f"
   })
 
   provider_secrets_wo = jsonencode({
     endpoint          = data.bitwarden-secrets_secret.r2_endpoint.value
-    access_key_id     = data.bitwarden-secrets_secret.r2_access_key_id.value
     secret_access_key = data.bitwarden-secrets_secret.r2_secret_access_key.value
   })
 
-  provider_secrets_wo_version = 2
+  provider_secrets_wo_version = 4
 }
 
 resource "truenas_s3_bucket" "this" {
