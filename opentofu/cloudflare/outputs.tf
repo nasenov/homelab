@@ -1,8 +1,3 @@
-output "dns_write_account_tokens" {
-  value     = { for key, token in cloudflare_account_token.dns_write : key => token.value }
-  sensitive = true
-}
-
 output "r2_bucket_write_account_tokens" {
   value = { for key, token in cloudflare_account_token.r2_bucket_write :
     key => {
