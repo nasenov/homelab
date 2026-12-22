@@ -9,8 +9,6 @@ spec:
   targetNamespace: cert-manager
   dependsOn:
     - name: cert-manager
-    - name: trust-manager-source
-      namespace: trust-manager
   path: ./kubernetes/apps/cert-manager/trust-manager/app
   prune: true
   sourceRef:

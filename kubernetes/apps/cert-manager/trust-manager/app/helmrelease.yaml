@@ -15,6 +15,6 @@ spec:
   values:
     app:
       trust:
-        namespace: trust-manager
+        namespace: external-secrets
       targetNamespaces:
         - external-secrets

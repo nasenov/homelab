@@ -5,8 +5,8 @@ metadata:
   name: bitwarden-ca-bundle
 spec:
   sources:
-    - configMap:
-        name: bitwarden-ca-source
+    - secret:
+        name: bitwarden-tls-certs
         key: ca.crt
   target:
     configMap:
