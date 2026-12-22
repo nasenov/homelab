@@ -16,9 +16,10 @@ resource "unifi_network" "servers" {
   subnet = "192.168.20.1/24"
   vlan   = 2
 
+  # TrueNAS and its app ingress use static addresses .15 and .16.
   dhcp_server = {
     enabled = true
-    start   = "192.168.20.6"
+    start   = "192.168.20.17"
     stop    = "192.168.20.254"
   }
 
