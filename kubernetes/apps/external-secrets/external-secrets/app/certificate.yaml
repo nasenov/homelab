@@ -14,6 +14,8 @@ spec:
   # this is discouraged but required by ios
   commonName: cert-manager-bitwarden-tls
   isCA: true
+  duration: 8760h
+  renewBefore: 2880h
   secretName: bitwarden-ca-tls-certs
   subject:
     organizations:
@@ -48,6 +50,8 @@ metadata:
   name: bitwarden-tls-certs
 spec:
   secretName: bitwarden-tls-certs
+  duration: 2160h
+  renewBefore: 720h
   dnsNames:
     - bitwarden-sdk-server.external-secrets.svc.cluster.local
     - external-secrets-bitwarden-sdk-server.external-secrets.svc.cluster.local
