@@ -1,9 +1,3 @@
-resource "unifi_client" "truenas" {
-  site     = unifi_site.default.name
-  mac      = "c8:ff:bf:08:46:f8"
-  fixed_ip = "192.168.20.15"
-}
-
 resource "unifi_client" "k8s_1" {
   site     = unifi_site.default.name
   mac      = "90:2e:16:d8:4d:b5"

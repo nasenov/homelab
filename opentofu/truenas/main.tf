@@ -8,14 +8,27 @@ resource "truenas_network_interface" "enp2s0" {
   type = "PHYSICAL"
 }
 
+resource "truenas_network_config" "this" {
+  ipv4gateway = "192.168.20.1"
+  nameserver1 = "192.168.20.1"
+}
+
 resource "truenas_network_interface" "bond0" {
   name             = "bond0"
-  ipv4_dhcp        = true
+  ipv4_dhcp        = false
   type             = "LINK_AGGREGATION"
   lag_protocol     = "LACP"
   xmit_hash_policy = "LAYER2+3"
   lacpdu_rate      = "FAST"
   lag_ports        = ["eno1", "enp2s0"]
+
+  aliases = [{
+    type    = "INET"
+    address = "192.168.20.15"
+    netmask = 24
+  }]
+
+  depends_on = [truenas_network_config.this]
 }
 
 data "bitwarden-secrets_secret" "truenas_cloudflare_dns_api_token" {

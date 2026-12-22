@@ -9,7 +9,7 @@ resource "unifi_dns_record" "truenas" {
   site        = unifi_site.default.name
   name        = "truenas.nasenov.dev"
   record_type = "A"
-  value       = unifi_client.truenas.fixed_ip
+  value       = "192.168.20.15"
   enabled     = true
 }
 
