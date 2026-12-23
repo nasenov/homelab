@@ -93,7 +93,8 @@ spec:
           - path: /data
       tmp:
         type: emptyDir
-      cache:
-        type: emptyDir
         globalMounts:
+          - path: /tmp
+            subPath: tmp
           - path: /app/client-react/.next/cache
+            subPath: cache
