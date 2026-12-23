@@ -65,6 +65,7 @@ spec:
                 memory: 512Mi
             securityContext:
               allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
               capabilities:
                 drop:
                   - ALL
@@ -92,3 +93,8 @@ spec:
           - path: /data
       tmp:
         type: emptyDir
+        globalMounts:
+          - path: /tmp
+            subPath: tmp
+          - path: /app/client-react/.next/cache
+            subPath: cache
