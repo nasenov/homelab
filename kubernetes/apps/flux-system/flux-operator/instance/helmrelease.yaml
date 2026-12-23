@@ -52,14 +52,7 @@ spec:
                                   crds: CreateReplace
                                   timeout: 10m
                                 upgrade:
-                                  cleanupOnFail: true
                                   crds: CreateReplace
-                                  strategy:
-                                    name: RemediateOnFailure
-                                  remediation:
-                                    retries: 2
-                                rollback:
-                                  cleanupOnFail: true
                             target:
                               group: helm.toolkit.fluxcd.io
                               kind: HelmRelease
