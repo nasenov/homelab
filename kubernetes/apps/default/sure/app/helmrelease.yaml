@@ -49,7 +49,6 @@ spec:
               AUTH_PROVIDERS_SOURCE: db
               AUTH_LOCAL_LOGIN_ENABLED: "false"
               ONBOARDING_STATE: closed
-              ACTIVE_STORAGE_SERVICE: local
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}"
