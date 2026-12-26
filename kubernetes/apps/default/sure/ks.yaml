@@ -43,12 +43,12 @@ spec:
     - ../../../../components/dragonfly
     - ../../../../components/volsync
   dependsOn:
-    - name: rook-ceph-cluster
-      namespace: rook-ceph
     - name: dragonfly-operator
       namespace: database
     - name: sure-database
       namespace: default
+    - name: rook-ceph-cluster
+      namespace: rook-ceph
   path: ./kubernetes/apps/default/sure/app
   prune: true
   sourceRef:
