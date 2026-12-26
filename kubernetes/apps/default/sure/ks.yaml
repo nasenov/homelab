@@ -54,16 +54,10 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: sure
-  patches:
-    - target:
-        kind: ReplicationSource
-      patch: |
-        - op: replace
-          path: /spec/sourcePVC
-          value: sure
   postBuild:
     substitute:
       APP: sure
+      VOLSYNC_CLAIM: sure
       VOLSYNC_STORAGECLASS: ceph-filesystem
       VOLSYNC_SNAPSHOTCLASS: csi-ceph-filesystem
       VOLSYNC_ACCESSMODES: ReadWriteMany

@@ -20,5 +20,5 @@ spec:
   postBuild:
     substitute:
       APP: recyclarr
-      VOLSYNC_CLAIM: state
+      VOLSYNC_CLAIM: state-recyclarr-0
       VOLSYNC_SCHEDULE: 36 * * * *
