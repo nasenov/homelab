@@ -18,6 +18,8 @@ spec:
         runAsNonRoot: true
         runAsUser: 1000
         runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
 
     controllers:
       web:
@@ -47,12 +49,7 @@ spec:
               AUTH_PROVIDERS_SOURCE: db
               AUTH_LOCAL_LOGIN_ENABLED: "false"
               ONBOARDING_STATE: closed
-              ACTIVE_STORAGE_SERVICE: generic_s3
-              GENERIC_S3_ENDPOINT: https://truenas.nasenov.dev:9000
-              GENERIC_S3_BUCKET: sure
-              GENERIC_S3_REGION: us-east-1
-              GENERIC_S3_FORCE_PATH_STYLE: "true"
-              GENERIC_S3_ACCESS_KEY_ID: YNHK2IENFO21F4V382UB
+              ACTIVE_STORAGE_SERVICE: local
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}"
@@ -122,3 +119,9 @@ spec:
         parentRefs:
           - name: envoy-internal
             namespace: networking
+
+    persistence:
+      storage:
+        existingClaim: sure-storage
+        globalMounts:
+          - path: /rails/storage

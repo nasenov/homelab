@@ -41,7 +41,10 @@ spec:
   targetNamespace: default
   components:
     - ../../../../components/dragonfly
+    - ../../../../components/volsync
   dependsOn:
+    - name: rook-ceph-cluster
+      namespace: rook-ceph
     - name: dragonfly-operator
       namespace: database
     - name: sure-database
@@ -51,6 +54,17 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: sure
+  patches:
+    - target:
+        kind: ReplicationSource
+      patch: |
+        - op: replace
+          path: /spec/sourcePVC
+          value: sure-storage
   postBuild:
     substitute:
       APP: sure
+      VOLSYNC_STORAGECLASS: ceph-filesystem
+      VOLSYNC_SNAPSHOTCLASS: csi-ceph-filesystem
+      VOLSYNC_ACCESSMODES: ReadWriteMany
+      VOLSYNC_SNAP_ACCESSMODES: ReadWriteMany
