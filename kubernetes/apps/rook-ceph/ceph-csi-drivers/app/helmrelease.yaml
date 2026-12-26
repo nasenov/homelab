@@ -34,6 +34,12 @@ spec:
                 memory: 16Mi
               limits:
                 memory: 16Mi
+            logRotator:
+              requests:
+                cpu: 10m
+                memory: 16Mi
+              limits:
+                memory: 16Mi
         controllerPlugin:
           priorityClassName: system-cluster-critical
           hostNetwork: true
@@ -82,10 +88,13 @@ spec:
         controllerPlugin:
           replicas: 2
 
-      nvmeof:
-        enabled: false
-
       cephfs:
+        name: rook-ceph.cephfs.csi.ceph.com
+        snapshotPolicy: volumeGroupSnapshot
+        controllerPlugin:
+          replicas: 2
+
+      nvmeof:
         enabled: false
 
       nfs:
