@@ -121,6 +121,13 @@ spec:
 
     persistence:
       storage:
-        existingClaim: sure-storage
+        type: persistentVolumeClaim
+        storageClass: ceph-filesystem
+        accessMode: ReadWriteMany
+        size: 1Gi
+        dataSourceRef:
+          apiGroup: volsync.backube
+          kind: ReplicationDestination
+          name: "{{ .Release.Name }}-dst"
         globalMounts:
           - path: /rails/storage

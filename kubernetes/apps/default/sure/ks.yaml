@@ -60,7 +60,7 @@ spec:
       patch: |
         - op: replace
           path: /spec/sourcePVC
-          value: sure-storage
+          value: sure
   postBuild:
     substitute:
       APP: sure
