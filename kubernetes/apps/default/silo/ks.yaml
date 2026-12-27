@@ -44,7 +44,7 @@ spec:
   postBuild:
     substitute:
       APP: silo
-      CNPG_MAJOR: "18"
+      CNPG_MAJOR: "19"
   patches:
     - target:
         group: postgresql.cnpg.io
