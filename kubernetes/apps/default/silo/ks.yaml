@@ -25,6 +25,10 @@ spec:
       kind: Cluster
       name: silo-postgres
       namespace: default
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Database
+      name: silo
+      namespace: default
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly
       name: silo-dragonfly
@@ -33,6 +37,9 @@ spec:
     - apiVersion: postgresql.cnpg.io/v1
       kind: Cluster
       current: status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Database
+      current: has(status.applied) && status.applied && status.observedGeneration == metadata.generation
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly
       current: status.phase == 'Ready'
@@ -45,18 +52,6 @@ spec:
     substitute:
       APP: silo
       CNPG_MAJOR: "19"
-  patches:
-    - target:
-        group: postgresql.cnpg.io
-        kind: Cluster
-      patch: |-
-        - op: add
-          path: /spec/bootstrap/initdb/postInitApplicationSQL
-          value:
-            - CREATE EXTENSION IF NOT EXISTS vector
-            - CREATE EXTENSION IF NOT EXISTS pg_trgm
-            - CREATE EXTENSION IF NOT EXISTS citext
-            - CREATE EXTENSION IF NOT EXISTS pg_stat_statements
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
 apiVersion: kustomize.toolkit.fluxcd.io/v1
