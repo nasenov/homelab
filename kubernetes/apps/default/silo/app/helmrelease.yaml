@@ -46,7 +46,7 @@ spec:
                     name: "{{ .Release.Name }}-dragonfly"
                     key: uri
               SILO_PUBLIC_URL: "https://{{ .Release.Name }}.nasenov.dev"
-              SILO_TRUSTED_PROXIES: "10.244.0.0/16,127.0.0.0/8,::1/128"
+              SILO_TRUSTED_PROXIES: "10.244.0.0/16,127.0.0.0/8"
               SILO_DOWNLOAD_ARTIFACT_DIR: /config/silo/download-artifacts
             envFrom:
               - secretRef:
