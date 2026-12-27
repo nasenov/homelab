@@ -113,6 +113,11 @@ endpoints:
     url: https://radarr.nasenov.dev
     conditions:
       - "[STATUS] == 200"
+  - name: recyclarr
+    group: internal
+    url: https://recyclarr.nasenov.dev
+    conditions:
+      - "[STATUS] == 200"
   - name: rook
     group: internal
     url: https://rook.nasenov.dev
