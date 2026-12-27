@@ -60,6 +60,7 @@ spec:
                     fieldPath: status.podIP
               SILO_PEER_URL: http://$(POD_IP):80
               SILO_PUBLIC_URL: "https://{{ .Release.Name }}.nasenov.dev"
+              SILO_METRICS_LISTEN: 0.0.0.0:9090
               SILO_TRUSTED_PROXIES: "10.244.0.0/16,127.0.0.0/8"
               SILO_DOWNLOAD_ARTIFACT_DIR: /config/silo/download-artifacts
             envFrom:
@@ -113,6 +114,13 @@ spec:
         ports:
           http:
             port: *port
+          metrics:
+            port: 9090
+
+    serviceMonitor:
+      app:
+        endpoints:
+          - port: metrics
 
     route:
       app:
