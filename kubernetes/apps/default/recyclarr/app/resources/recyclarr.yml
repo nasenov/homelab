@@ -46,11 +46,11 @@ radarr:
       - trash_ids:
           - b6832f586342ef70d9c128d40c07b872 # Bad Dual Groups
           - cc444569854e9de0b084ab2b8b1532b2 # Black and White Editions
-          - 90cedc1fea7ea5d11298bebd3d1d3223 # EVO (no WEBDL)
+          - e204b80c87be9497a8a6eaff48f72905 # LQ (Release Title)
           - ae9b7c9ebde1f3bd336a8cbd1ec4c5e5 # No-RlsGroup
           - 7357cf5161efbf8c4d5d0c30b4815ee2 # Obfuscated
           - 5c44f52a8714fdd79bb4d98e2673be1f # Retags
           - f537cf427b64c38c8e36298f657e4828 # Scene
-          - 44ccbcbc74506f208973e1463b11705f # WiTH AD
+          - 127bdbadcf3e4463a8c707759fbaad75 # WiTH AD
         assign_scores_to:
           - trash_id: 9ca12ea80aa55ef916e3751f4b874151 # Remux + WEB 1080p
