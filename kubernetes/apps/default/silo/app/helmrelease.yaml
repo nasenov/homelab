@@ -55,6 +55,7 @@ spec:
                     name: "{{ .Release.Name }}-dragonfly"
                     key: uri
               SILO_PUBLIC_URL: "https://{{ .Release.Name }}.nasenov.dev"
+              SILO_SERVER_NAME: Silo
               SILO_LAN_DISCOVERY: "false"
               SILO_METRICS_LISTEN: 0.0.0.0:9090
               SILO_TRUSTED_PROXIES: "10.244.0.0/16,127.0.0.0/8"
