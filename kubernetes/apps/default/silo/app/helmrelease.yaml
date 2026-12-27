@@ -39,7 +39,6 @@ spec:
                   secretKeyRef:
                     name: "{{ .Release.Name }}-dragonfly"
                     key: uri
-              POSTGRES_TUNE: "off"
               SILO_PUBLIC_URL: "https://{{ .Release.Name }}.nasenov.dev"
               SILO_DOWNLOAD_ARTIFACT_DIR: /config/silo/download-artifacts
             envFrom:
