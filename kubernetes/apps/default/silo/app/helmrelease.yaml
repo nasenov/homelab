@@ -19,15 +19,21 @@ spec:
           reloader.stakater.com/auto: "true"
         pod:
           terminationGracePeriodSeconds: 120
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
+            fsGroupChangePolicy: OnRootMismatch
         containers:
           app:
             image:
               repository: ghcr.io/silo-server/silo-server
               tag: build-3900@sha256:49ea2363706c061a0c88795022ea23d9ec14832b4b7581d549ccb4abeba9512a
+            command:
+              - silo
             env:
               TZ: Europe/Sofia
-              PUID: 1000
-              PGID: 1000
               PORT: &port 8080
               DATABASE_URL:
                 valueFrom:
@@ -80,6 +86,12 @@ spec:
                 cpu: 10m
               limits:
                 memory: 2Gi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                  - ALL
 
     service:
       app:
