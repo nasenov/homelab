@@ -99,8 +99,3 @@ spec:
             readOnly: true
       tmp:
         type: emptyDir
-        advancedMounts:
-          silo:
-            app:
-              - path: /tmp/silo-transcode
-                subPath: transcode
