@@ -90,8 +90,6 @@ spec:
         storageClass: ceph-filesystem
         accessMode: ReadWriteMany
         size: 4Gi
-        globalMounts:
-          - path: /config
       media:
         type: nfs
         server: truenas.nasenov.dev
