@@ -17,6 +17,8 @@ spec:
       silo:
         annotations:
           reloader.stakater.com/auto: "true"
+        replicas: 2
+        strategy: RollingUpdate
         pod:
           terminationGracePeriodSeconds: 120
           securityContext:
@@ -25,6 +27,13 @@ spec:
             runAsGroup: 1000
             fsGroup: 1000
             fsGroupChangePolicy: OnRootMismatch
+          affinity:
+            podAntiAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - topologyKey: kubernetes.io/hostname
+                  labelSelector:
+                    matchLabels:
+                      app.kubernetes.io/name: silo
         containers:
           app:
             image:
@@ -46,6 +55,8 @@ spec:
                     name: "{{ .Release.Name }}-dragonfly"
                     key: uri
               SILO_PUBLIC_URL: "https://{{ .Release.Name }}.nasenov.dev"
+              SILO_METRICS_LISTEN: 0.0.0.0:9090
+              SILO_TRUSTED_PROXIES: "10.244.0.0/16,127.0.0.0/8"
               SILO_DOWNLOAD_ARTIFACT_DIR: /config/silo/download-artifacts
             envFrom:
               - secretRef:
@@ -98,6 +109,13 @@ spec:
         ports:
           http:
             port: *port
+          metrics:
+            port: 9090
+
+    serviceMonitor:
+      app:
+        endpoints:
+          - port: metrics
 
     route:
       app:
