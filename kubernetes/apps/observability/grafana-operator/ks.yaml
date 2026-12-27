@@ -22,6 +22,8 @@ metadata:
 spec:
   interval: 1h
   targetNamespace: observability
+  components:
+    - ../../../../components/cnpg
   dependsOn:
     - name: barman-cloud
       namespace: database

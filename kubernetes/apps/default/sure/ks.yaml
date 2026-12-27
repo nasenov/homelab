@@ -7,6 +7,9 @@ metadata:
 spec:
   interval: 1h
   targetNamespace: default
+  components:
+    - ../../../../components/cnpg
+    - ../../../../components/dragonfly
   dependsOn:
     - name: barman-cloud
       namespace: database
