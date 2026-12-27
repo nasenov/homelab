@@ -15,9 +15,6 @@ spec:
   values:
     controllers:
       silo:
-        type: deployment
-        replicas: 1
-        strategy: Recreate
         pod:
           terminationGracePeriodSeconds: 120
         containers:
