@@ -28,7 +28,6 @@ spec:
           existingSecret: recyclarr
           existingSecretKey: RECYCLARR_OIDC_CLIENT_SECRET
         redirectUrl: https://recyclarr.nasenov.dev/auth/oidc/callback
-        autoRedirect: true
 
     configs:
       existingConfigMap: recyclarr
