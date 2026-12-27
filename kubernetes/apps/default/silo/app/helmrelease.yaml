@@ -133,6 +133,10 @@ spec:
         storageClass: ceph-filesystem
         accessMode: ReadWriteMany
         size: 4Gi
+        dataSourceRef:
+          apiGroup: volsync.backube
+          kind: ReplicationDestination
+          name: "{{ .Release.Name }}-dst"
       media:
         type: nfs
         server: truenas.nasenov.dev
