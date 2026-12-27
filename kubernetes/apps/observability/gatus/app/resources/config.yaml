@@ -128,6 +128,11 @@ endpoints:
     url: https://seerr.nasenov.dev
     conditions:
       - "[STATUS] == 200"
+  - name: silo
+    group: internal
+    url: https://silo.nasenov.dev/api/v1/ready
+    conditions:
+      - "[STATUS] == 200"
   - name: sonarr
     group: internal
     url: https://sonarr.nasenov.dev
