@@ -44,6 +44,12 @@ spec:
             env:
               TZ: Europe/Sofia
               PORT: &port 80
+              SILO_SERVER_NAME: Silo
+              SILO_PUBLIC_URL: "https://{{ .Release.Name }}.nasenov.dev"
+              SILO_LAN_DISCOVERY: "false"
+              SILO_TRUSTED_PROXIES: "10.244.0.0/16,127.0.0.0/8"
+              SILO_METRICS_LISTEN: 0.0.0.0:9090
+              SILO_DOWNLOAD_ARTIFACT_DIR: /config/silo/download-artifacts
               DATABASE_URL:
                 valueFrom:
                   secretKeyRef:
@@ -54,10 +60,6 @@ spec:
                   secretKeyRef:
                     name: "{{ .Release.Name }}-dragonfly"
                     key: uri
-              SILO_PUBLIC_URL: "https://{{ .Release.Name }}.nasenov.dev"
-              SILO_METRICS_LISTEN: 0.0.0.0:9090
-              SILO_TRUSTED_PROXIES: "10.244.0.0/16,127.0.0.0/8"
-              SILO_DOWNLOAD_ARTIFACT_DIR: /config/silo/download-artifacts
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}"
