@@ -1,0 +1,108 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: silo
+spec:
+  interval: 1h
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.4.0
+  values:
+    controllers:
+      silo:
+        type: statefulset
+        replicas: 1
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              storageClass: ceph-block
+              accessMode: ReadWriteOnce
+              size: 10Gi
+        pod:
+          terminationGracePeriodSeconds: 120
+        containers:
+          app:
+            image:
+              repository: ghcr.io/silo-server/silo-server
+              tag: build-3900@sha256:49ea2363706c061a0c88795022ea23d9ec14832b4b7581d549ccb4abeba9512a
+            env:
+              TZ: Europe/Sofia
+              PUID: 1000
+              PGID: 1000
+              PORT: &port 8080
+              ENABLE_REDIS: "true"
+              SILO_PUBLIC_URL: "https://{{ .Release.Name }}.nasenov.dev"
+              SILO_DOWNLOAD_ARTIFACT_DIR: /config/silo/download-artifacts
+            envFrom:
+              - secretRef:
+                  name: "{{ .Release.Name }}"
+            probes:
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/v1/health
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 120
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/v1/ready
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/v1/health
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+            resources:
+              requests:
+                cpu: 100m
+                memory: 512Mi
+              limits:
+                memory: 4Gi
+
+    service:
+      app:
+        ports:
+          http:
+            port: *port
+
+    route:
+      app:
+        hostnames:
+          - "{{ .Release.Name }}.nasenov.dev"
+        parentRefs:
+          - name: envoy-internal
+            namespace: networking
+
+    persistence:
+      media:
+        type: nfs
+        server: truenas.nasenov.dev
+        path: /mnt/tank/media
+        globalMounts:
+          - path: /data
+            readOnly: true
+      transcode:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp/silo-transcode

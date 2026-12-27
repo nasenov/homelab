@@ -21,6 +21,7 @@ resources:
   - ./radarr/ks.yaml
   - ./recyclarr/ks.yaml
   - ./seerr/ks.yaml
+  - ./silo/ks.yaml
   - ./sonarr/ks.yaml
   - ./sure/ks.yaml
   - ./thelounge/ks.yaml
