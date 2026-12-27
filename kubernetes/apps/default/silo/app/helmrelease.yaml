@@ -17,6 +17,8 @@ spec:
       silo:
         annotations:
           reloader.stakater.com/auto: "true"
+        replicas: 2
+        strategy: RollingUpdate
         pod:
           terminationGracePeriodSeconds: 120
           securityContext:
@@ -45,6 +47,11 @@ spec:
                   secretKeyRef:
                     name: "{{ .Release.Name }}-dragonfly"
                     key: uri
+              POD_IP:
+                valueFrom:
+                  fieldRef:
+                    fieldPath: status.podIP
+              SILO_PEER_URL: http://$(POD_IP):80
               SILO_PUBLIC_URL: "https://{{ .Release.Name }}.nasenov.dev"
               SILO_TRUSTED_PROXIES: "10.244.0.0/16,127.0.0.0/8"
               SILO_DOWNLOAD_ARTIFACT_DIR: /config/silo/download-artifacts
