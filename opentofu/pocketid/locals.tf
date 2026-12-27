@@ -91,6 +91,13 @@ locals {
       logo_url      = "${local.selfhst_icons}/radarr.svg"
       dark_logo_url = "${local.selfhst_icons}/radarr-light.svg"
     }
+    recyclarr = {
+      name          = "Recyclarr"
+      launch_url    = "https://recyclarr.${local.domain}"
+      callback_urls = ["https://recyclarr.${local.domain}/auth/oidc/callback"]
+      logo_url      = "${local.selfhst_icons}/recyclarr.svg"
+      dark_logo_url = "${local.selfhst_icons}/recyclarr-light.svg"
+    }
     sonarr = {
       name          = "Sonarr"
       launch_url    = "https://sonarr.${local.domain}"

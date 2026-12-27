@@ -20,6 +20,16 @@ spec:
       existingSecret: recyclarr
       existingSecretKey: RECYCLARR_API_KEY
 
+    auth:
+      oidc:
+        issuer: https://id.nasenov.dev
+        clientId: f7df6ac3-cdfd-4b9a-a78f-8e8eb3957c0e
+        clientSecret:
+          existingSecret: recyclarr
+          existingSecretKey: RECYCLARR_OIDC_CLIENT_SECRET
+        redirectUrl: https://recyclarr.nasenov.dev/auth/oidc/callback
+        autoRedirect: true
+
     configs:
       existingConfigMap: recyclarr
 
@@ -39,7 +49,18 @@ spec:
       limits:
         memory: 256Mi
 
+    httpRoute:
+      enabled: true
+      hostnames:
+        - recyclarr.nasenov.dev
+      parentRefs:
+        - name: envoy-internal
+          namespace: networking
+
     serviceMonitor:
+      enabled: true
+
+    prometheusRule:
       enabled: true
 
     grafanaDashboard:
