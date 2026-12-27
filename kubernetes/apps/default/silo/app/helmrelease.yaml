@@ -15,15 +15,6 @@ spec:
   values:
     controllers:
       silo:
-        type: statefulset
-        replicas: 1
-        statefulset:
-          podManagementPolicy: Parallel
-          volumeClaimTemplates:
-            - name: config
-              storageClass: ceph-block
-              accessMode: ReadWriteOnce
-              size: 10Gi
         pod:
           terminationGracePeriodSeconds: 120
         containers:
@@ -75,10 +66,9 @@ spec:
                   failureThreshold: 3
             resources:
               requests:
-                cpu: 100m
-                memory: 512Mi
+                cpu: 10m
               limits:
-                memory: 4Gi
+                memory: 2Gi
 
     service:
       app:
@@ -95,6 +85,11 @@ spec:
             namespace: networking
 
     persistence:
+      config:
+        type: persistentVolumeClaim
+        storageClass: ceph-filesystem
+        accessMode: ReadWriteMany
+        size: 4Gi
       media:
         type: nfs
         server: truenas.nasenov.dev
