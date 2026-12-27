@@ -34,7 +34,7 @@ spec:
               - silo
             env:
               TZ: Europe/Sofia
-              PORT: &port 8080
+              PORT: &port 80
               DATABASE_URL:
                 valueFrom:
                   secretKeyRef:
