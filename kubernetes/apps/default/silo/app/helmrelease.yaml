@@ -97,7 +97,10 @@ spec:
         globalMounts:
           - path: /data
             readOnly: true
-      transcode:
+      tmp:
         type: emptyDir
-        globalMounts:
-          - path: /tmp/silo-transcode
+        advancedMounts:
+          silo:
+            app:
+              - path: /tmp/silo-transcode
+                subPath: transcode
