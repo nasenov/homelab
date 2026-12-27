@@ -130,7 +130,7 @@ endpoints:
       - "[STATUS] == 200"
   - name: silo
     group: internal
-    url: https://silo.nasenov.dev/api/v1/ready
+    url: https://silo.nasenov.dev
     conditions:
       - "[STATUS] == 200"
   - name: sonarr
