@@ -29,7 +29,17 @@ spec:
               PUID: 1000
               PGID: 1000
               PORT: &port 8080
-              ENABLE_REDIS: "true"
+              DATABASE_URL:
+                valueFrom:
+                  secretKeyRef:
+                    name: "{{ .Release.Name }}-postgres-app"
+                    key: uri
+              REDIS_URL:
+                valueFrom:
+                  secretKeyRef:
+                    name: "{{ .Release.Name }}-dragonfly"
+                    key: uri
+              POSTGRES_TUNE: "off"
               SILO_PUBLIC_URL: "https://{{ .Release.Name }}.nasenov.dev"
               SILO_DOWNLOAD_ARTIFACT_DIR: /config/silo/download-artifacts
             envFrom:
