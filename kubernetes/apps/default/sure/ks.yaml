@@ -12,6 +12,10 @@ spec:
       namespace: database
     - name: cloudnative-pg-catalog
       namespace: database
+    - name: dragonfly-operator
+      namespace: database
+    - name: rook-ceph-cluster
+      namespace: rook-ceph
   healthChecks:
     - apiVersion: postgresql.cnpg.io/v1
       kind: Cluster
@@ -40,11 +44,8 @@ spec:
   interval: 1h
   targetNamespace: default
   components:
-    - ../../../../components/dragonfly
     - ../../../../components/volsync
   dependsOn:
-    - name: dragonfly-operator
-      namespace: database
     - name: sure-database
       namespace: default
     - name: rook-ceph-cluster
