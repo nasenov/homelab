@@ -9,7 +9,6 @@ spec:
   targetNamespace: default
   components:
     - ../../../../components/cnpg
-    - ../../../../components/cnpg/initdb
     - ../../../../components/dragonfly
   dependsOn:
     - name: barman-cloud
@@ -62,6 +61,8 @@ spec:
   interval: 1h
   targetNamespace: default
   dependsOn:
+    - name: silo-database
+      namespace: default
     - name: rook-ceph-cluster
       namespace: rook-ceph
   path: ./kubernetes/apps/default/silo/app
