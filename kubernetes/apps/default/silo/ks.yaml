@@ -60,6 +60,8 @@ metadata:
 spec:
   interval: 1h
   targetNamespace: default
+  components:
+    - ../../../../components/volsync
   dependsOn:
     - name: silo-database
       namespace: default
@@ -70,3 +72,12 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: silo
+  postBuild:
+    substitute:
+      APP: silo
+      VOLSYNC_CLAIM: silo
+      VOLSYNC_CAPACITY: 4Gi
+      VOLSYNC_STORAGECLASS: ceph-filesystem
+      VOLSYNC_ACCESSMODES: ReadWriteMany
+      VOLSYNC_SNAPSHOTCLASS: csi-ceph-filesystem
+      VOLSYNC_SNAP_ACCESSMODES: ReadWriteMany
