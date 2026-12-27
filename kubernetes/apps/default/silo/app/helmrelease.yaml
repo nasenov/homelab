@@ -35,7 +35,7 @@ spec:
               SILO_DOWNLOAD_ARTIFACT_DIR: /config/silo/download-artifacts
             envFrom:
               - secretRef:
-                  name: "{{ .Release.Name }}-secret-key"
+                  name: "{{ .Release.Name }}"
             probes:
               startup:
                 enabled: true
