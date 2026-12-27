@@ -21,10 +21,17 @@ spec:
       kind: Cluster
       name: sure-postgres
       namespace: default
+    - apiVersion: dragonflydb.io/v1alpha1
+      kind: Dragonfly
+      name: sure-dragonfly
+      namespace: default
   healthCheckExprs:
     - apiVersion: postgresql.cnpg.io/v1
       kind: Cluster
       current: status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')
+    - apiVersion: dragonflydb.io/v1alpha1
+      kind: Dragonfly
+      current: status.phase == 'Ready'
   path: ./kubernetes/apps/default/sure/database
   prune: true
   sourceRef:
