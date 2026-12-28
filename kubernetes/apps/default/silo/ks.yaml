@@ -57,6 +57,24 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
+  name: silo-search
+spec:
+  interval: 1h
+  targetNamespace: default
+  dependsOn:
+    - name: rook-ceph-cluster
+      namespace: rook-ceph
+  path: ./kubernetes/apps/default/silo/search
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: silo
+  wait: true
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
   name: silo
 spec:
   interval: 1h
@@ -66,6 +84,8 @@ spec:
     - ../../../../components/gpu
   dependsOn:
     - name: silo-database
+      namespace: default
+    - name: silo-search
       namespace: default
     - name: intel-gpu-resource-driver
       namespace: kube-system

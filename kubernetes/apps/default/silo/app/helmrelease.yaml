@@ -52,6 +52,13 @@ spec:
               SILO_PUBLIC_URL: "https://{{ .Release.Name }}.nasenov.dev"
               SILO_LAN_DISCOVERY: "false"
               SILO_TRUSTED_PROXIES: "10.244.0.0/16,127.0.0.0/8"
+              SILO_SEARCH_PROVIDER: meilisearch
+              SILO_MEILISEARCH_URL: http://silo-search.default.svc.cluster.local:7700
+              SILO_MEILISEARCH_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: silo-search
+                    key: MEILI_MASTER_KEY
               SILO_METRICS_LISTEN: 0.0.0.0:9090
               SILO_TRANSCODE_NODES_FILE: /config/transcode-nodes.yaml
               SILO_DOWNLOAD_ARTIFACT_DIR: /config/silo/download-artifacts
