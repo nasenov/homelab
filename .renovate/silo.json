@@ -6,7 +6,7 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/silo-server/silo-server"],
       "versioning": "regex:^build-(?<patch>\\d+)$",
-      "schedule": ["* * * * *"]
+      "schedule": ["* 0-5 * * *"]
     }
   ]
 }
