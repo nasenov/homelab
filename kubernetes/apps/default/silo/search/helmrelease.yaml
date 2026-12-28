@@ -42,7 +42,7 @@ spec:
               TZ: Europe/Sofia
               MEILI_ENV: production
               MEILI_HTTP_ADDR: 0.0.0.0:7700
-              MEILI_MAX_INDEXING_THREADS: 1
+              MEILI_MAX_INDEXING_THREADS: 4
               MEILI_NO_ANALYTICS: true
               MEILI_UPGRADE_DB: true
             envFrom:
