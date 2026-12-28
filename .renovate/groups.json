@@ -37,11 +37,12 @@
       "minimumGroupSize": 2
     },
     {
-      "description": "Silo Group",
+      "description": "Silo tags each main build as build-N and ships several a day, so offer them daily",
       "groupName": "silo",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/silo-server/silo-server"],
       "versioning": "regex:^build-(?<patch>\\d+)$",
+      "schedule": ["* 0-5 * * *"],
       "minimumGroupSize": 2
     }
   ]
