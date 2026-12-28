@@ -19,8 +19,10 @@ spec:
           reloader.stakater.com/auto: "true"
         replicas: 2
         strategy: RollingUpdate
+        podDisruptionBudget:
+          minAvailable: 1
         pod:
-          terminationGracePeriodSeconds: 120
+          terminationGracePeriodSeconds: 130
           resourceClaims:
             - name: gpu
               resourceClaimTemplateName: "{{ .Release.Name }}-gpu"
