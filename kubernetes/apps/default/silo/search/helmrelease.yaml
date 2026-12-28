@@ -15,9 +15,9 @@ spec:
   values:
     controllers:
       silo-search:
-        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
+        type: statefulset
         statefulset:
           volumeClaimTemplates:
             - name: data
