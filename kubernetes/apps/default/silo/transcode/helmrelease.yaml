@@ -92,7 +92,7 @@ spec:
               requests:
                 cpu: 10m
               limits:
-                memory: 1Gi
+                memory: 512Mi
               claims:
                 - name: gpu
             securityContext:
