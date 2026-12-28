@@ -21,6 +21,9 @@ spec:
         strategy: RollingUpdate
         pod:
           terminationGracePeriodSeconds: 120
+          resourceClaims:
+            - name: gpu
+              resourceClaimTemplateName: "{{ .Release.Name }}-gpu"
           securityContext:
             runAsNonRoot: true
             runAsUser: 1000
@@ -43,12 +46,14 @@ spec:
               - silo
             env:
               TZ: Europe/Sofia
+              MODE: api
               PORT: &port 80
               SILO_SERVER_NAME: Silo
               SILO_PUBLIC_URL: "https://{{ .Release.Name }}.nasenov.dev"
               SILO_LAN_DISCOVERY: "false"
               SILO_TRUSTED_PROXIES: "10.244.0.0/16,127.0.0.0/8"
               SILO_METRICS_LISTEN: 0.0.0.0:9090
+              SILO_TRANSCODE_NODES_FILE: /config/transcode-nodes.yaml
               SILO_DOWNLOAD_ARTIFACT_DIR: /config/silo/download-artifacts
               DATABASE_URL:
                 valueFrom:
@@ -98,7 +103,9 @@ spec:
               requests:
                 cpu: 10m
               limits:
-                memory: 2Gi
+                memory: 512Mi
+              claims:
+                - name: gpu
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -137,6 +144,18 @@ spec:
           apiGroup: volsync.backube
           kind: ReplicationDestination
           name: "{{ .Release.Name }}-dst"
+      config-file:
+        type: configMap
+        name: "{{ .Release.Name }}-configmap"
+        globalMounts:
+          - path: /config/transcode-nodes.yaml
+            subPath: transcode-nodes.yaml
+            readOnly: true
+      keys:
+        type: secret
+        name: "{{ .Release.Name }}-transcode"
+        globalMounts:
+          - readOnly: true
       media:
         type: nfs
         server: truenas.nasenov.dev
