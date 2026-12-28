@@ -16,7 +16,6 @@ spec:
     controllers:
       silo-search:
         type: statefulset
-        replicas: 1
         annotations:
           reloader.stakater.com/auto: "true"
         statefulset:
