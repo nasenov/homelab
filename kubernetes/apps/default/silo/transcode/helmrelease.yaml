@@ -57,7 +57,6 @@ spec:
               SILO_CORE_URL: http://silo.default.svc.cluster.local
               SILO_NODE_KEY_FILE: /keys/node-key
               SILO_NODE_URL: http://$(POD_NAME).silo-transcode.default.svc.cluster.local
-              SILO_NODE_DOWNLOAD_ARTIFACT_DIR: /tmp/silo-download-artifacts
             probes:
               liveness:
                 enabled: true
