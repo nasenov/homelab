@@ -46,6 +46,7 @@ spec:
               - silo
             env:
               TZ: Europe/Sofia
+              MODE: api
               PORT: &port 80
               SILO_SERVER_NAME: Silo
               SILO_PUBLIC_URL: "https://{{ .Release.Name }}.nasenov.dev"
