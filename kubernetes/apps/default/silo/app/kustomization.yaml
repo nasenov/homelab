@@ -7,3 +7,9 @@ resources:
   - ./externalsecret.yaml
   - ./grafanadashboard.yaml
   - ./helmrelease.yaml
+configMapGenerator:
+  - name: silo-configmap
+    files:
+      - ./resources/transcode-nodes.yaml
+generatorOptions:
+  disableNameSuffixHash: true

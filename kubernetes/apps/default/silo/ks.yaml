@@ -63,9 +63,12 @@ spec:
   targetNamespace: default
   components:
     - ../../../../components/volsync
+    - ../../../../components/gpu
   dependsOn:
     - name: silo-database
       namespace: default
+    - name: intel-gpu-resource-driver
+      namespace: kube-system
     - name: rook-ceph-cluster
       namespace: rook-ceph
   path: ./kubernetes/apps/default/silo/app
@@ -82,3 +85,27 @@ spec:
       VOLSYNC_ACCESSMODES: ReadWriteMany
       VOLSYNC_SNAPSHOTCLASS: csi-ceph-filesystem
       VOLSYNC_SNAP_ACCESSMODES: ReadWriteMany
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: silo-transcode
+spec:
+  interval: 1h
+  targetNamespace: default
+  components:
+    - ../../../../components/gpu
+  dependsOn:
+    - name: silo
+      namespace: default
+    - name: intel-gpu-resource-driver
+      namespace: kube-system
+  path: ./kubernetes/apps/default/silo/transcode
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: silo
+  postBuild:
+    substitute:
+      APP: silo-transcode

@@ -1,0 +1,135 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: silo-transcode
+spec:
+  interval: 1h
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.5.1
+  values:
+    controllers:
+      silo-transcode:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        type: statefulset
+        replicas: 3
+        statefulset:
+          podManagementPolicy: Parallel
+        pod:
+          terminationGracePeriodSeconds: 660
+          resourceClaims:
+            - name: gpu
+              resourceClaimTemplateName: "{{ .Release.Name }}-gpu"
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
+            fsGroupChangePolicy: OnRootMismatch
+          affinity:
+            podAntiAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - topologyKey: kubernetes.io/hostname
+                  labelSelector:
+                    matchLabels:
+                      app.kubernetes.io/name: silo-transcode
+        containers:
+          app:
+            image:
+              repository: ghcr.io/silo-server/silo-server
+              tag: build-3900@sha256:49ea2363706c061a0c88795022ea23d9ec14832b4b7581d549ccb4abeba9512a
+            command:
+              - silo
+            env:
+              TZ: Europe/Sofia
+              MODE: transcode
+              POD_NAME:
+                valueFrom:
+                  fieldRef:
+                    fieldPath: metadata.name
+              PORT: &port 80
+              SILO_CORE_URL: http://silo.default.svc.cluster.local
+              SILO_NODE_KEY_FILE: /keys/node-key
+              SILO_NODE_URL: http://$(POD_NAME).silo-transcode.default.svc.cluster.local
+              SILO_NODE_DOWNLOAD_ARTIFACT_DIR: /tmp/silo-download-artifacts
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/v1/health
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/v1/health
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/v1/health
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 120
+            resources:
+              requests:
+                cpu: 10m
+              limits:
+                memory: 1Gi
+              claims:
+                - name: gpu
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                  - ALL
+
+    service:
+      app:
+        clusterIP: None
+        publishNotReadyAddresses: true
+        ports:
+          http:
+            port: *port
+
+    serviceMonitor:
+      app:
+        endpoints:
+          - port: http
+
+    persistence:
+      keys:
+        type: secret
+        name: "{{ .Release.Name }}"
+        globalMounts:
+          - path: /keys/node-key
+            subPathExpr: $(POD_NAME)
+            readOnly: true
+      media:
+        type: nfs
+        server: truenas.nasenov.dev
+        path: /mnt/tank/media
+        globalMounts:
+          - path: /data
+            readOnly: true
+      tmp:
+        type: emptyDir
