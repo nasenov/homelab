@@ -35,6 +35,14 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/rook/rook-ceph", "ghcr.io/rook/rook-ceph-cluster"],
       "minimumGroupSize": 2
+    },
+    {
+      "description": "Silo Group",
+      "groupName": "silo",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/silo-server/silo-server"],
+      "versioning": "regex:^build-(?<patch>\\d+)$",
+      "minimumGroupSize": 2
     }
   ]
 }
