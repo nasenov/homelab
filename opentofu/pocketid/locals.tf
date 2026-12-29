@@ -98,6 +98,13 @@ locals {
       logo_url      = "${local.selfhst_icons}/recyclarr.svg"
       dark_logo_url = "${local.selfhst_icons}/recyclarr-light.svg"
     }
+    silo = {
+      name          = "Silo"
+      launch_url    = "https://silo.${local.domain}"
+      callback_urls = ["https://silo.${local.domain}/api/v2/auth/oauth/callback"]
+      logo_url      = "${local.selfhst_icons}/silo-media-server.svg"
+      dark_logo_url = "${local.selfhst_icons}/silo-media-server-light.svg"
+    }
     sonarr = {
       name          = "Sonarr"
       launch_url    = "https://sonarr.${local.domain}"
