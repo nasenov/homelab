@@ -20,6 +20,8 @@ spec:
         type: statefulset
         strategy: Recreate
         replicas: 3
+        statefulset:
+          podManagementPolicy: Parallel
         pod:
           terminationGracePeriodSeconds: 660
           resourceClaims:
