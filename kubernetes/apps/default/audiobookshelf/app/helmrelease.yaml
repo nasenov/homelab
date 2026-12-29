@@ -16,8 +16,8 @@ spec:
     controllers:
       audiobookshelf:
         type: statefulset
+        strategy: Recreate
         statefulset:
-          podManagementPolicy: Parallel
           volumeClaimTemplates:
             - name: config
               storageClass: ceph-block
