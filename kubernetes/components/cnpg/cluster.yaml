@@ -27,8 +27,9 @@ spec:
   resources:
     requests:
       cpu: 10m
+      memory: 256Mi
     limits:
-      memory: ${CNPG_MEMORY:=256Mi}
+      memory: 1Gi
 
   primaryUpdateMethod: switchover
 
