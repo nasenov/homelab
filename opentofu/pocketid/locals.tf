@@ -99,9 +99,12 @@ locals {
       dark_logo_url = "${local.selfhst_icons}/recyclarr-light.svg"
     }
     silo = {
-      name          = "Silo"
-      launch_url    = "https://silo.${local.domain}"
-      callback_urls = ["https://silo.${local.domain}/api/v2/auth/oauth/callback"]
+      name       = "Silo"
+      launch_url = "https://silo.${local.domain}"
+      callback_urls = [
+        "https://silo.${local.domain}/api/v2/auth/oauth/callback",
+        "https://silo.${local.domain}/api/v2/auth/oauth/5/callback"
+      ]
       logo_url      = "${local.selfhst_icons}/silo-media-server.svg"
       dark_logo_url = "${local.selfhst_icons}/silo-media-server-light.svg"
     }
