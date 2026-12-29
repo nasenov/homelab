@@ -14,7 +14,6 @@ spec:
         tag: 0.8.3
   values:
     spegel:
-      # https://github.com/spegel-org/spegel/issues/1652
       containerdMirrorAdd: false
       containerdRegistryConfigPath: /etc/cri/conf.d/hosts
     service:
