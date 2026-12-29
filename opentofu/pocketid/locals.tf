@@ -102,8 +102,8 @@ locals {
       name          = "Silo"
       launch_url    = "https://silo.${local.domain}"
       callback_urls = ["https://silo.${local.domain}/api/v2/auth/oauth/callback"]
-      logo_url      = null
-      dark_logo_url = null
+      logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/silo-media-server.svg"
+      dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/silo-media-server.svg"
     }
     sonarr = {
       name          = "Sonarr"
