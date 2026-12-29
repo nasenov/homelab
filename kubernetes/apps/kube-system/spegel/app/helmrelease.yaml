@@ -14,11 +14,12 @@ spec:
         tag: 0.8.3
   values:
     spegel:
-      containerdSock: /run/containerd/containerd.sock
+      # https://github.com/spegel-org/spegel/issues/1652
+      containerdMirrorAdd: false
       containerdRegistryConfigPath: /etc/cri/conf.d/hosts
     service:
       registry:
-        hostPort: 29999
+        nodePort: 30020
     resources:
       requests:
         cpu: 10m
