@@ -123,11 +123,6 @@ endpoints:
     url: https://rook.nasenov.dev
     conditions:
       - "[STATUS] == 200"
-  - name: seerr
-    group: internal
-    url: https://seerr.nasenov.dev
-    conditions:
-      - "[STATUS] == 200"
   - name: silo
     group: internal
     url: https://silo.nasenov.dev
