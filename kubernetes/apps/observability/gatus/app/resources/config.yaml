@@ -38,11 +38,6 @@ endpoints:
     url: https://autobrr.nasenov.dev
     conditions:
       - "[STATUS] == 200"
-  - name: bazarr
-    group: internal
-    url: https://bazarr.nasenov.dev
-    conditions:
-      - "[STATUS] == 200"
   - name: flux-operator
     group: internal
     url: https://flux-operator.nasenov.dev
