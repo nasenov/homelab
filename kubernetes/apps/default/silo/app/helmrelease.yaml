@@ -53,7 +53,7 @@ spec:
               SILO_SERVER_NAME: Silo
               SILO_PUBLIC_URL: "https://{{ .Release.Name }}.nasenov.dev"
               SILO_LAN_DISCOVERY: "false"
-              SILO_TRUSTED_PROXIES: "10.244.0.0/16,127.0.0.0/8"
+              SILO_TRUSTED_PROXIES: 10.244.0.0/16
               SILO_SEARCH_PROVIDER: meilisearch
               SILO_MEILISEARCH_URL: http://silo-search.default.svc.cluster.local:7700
               SILO_MEILISEARCH_API_KEY:
@@ -139,7 +139,7 @@ spec:
         hostnames:
           - "{{ .Release.Name }}.nasenov.dev"
         parentRefs:
-          - name: envoy-internal
+          - name: envoy-external
             namespace: networking
 
     persistence:

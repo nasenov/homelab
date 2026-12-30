@@ -26,6 +26,11 @@ endpoints:
     url: https://id.nasenov.dev
     conditions:
       - "[STATUS] == 200"
+  - name: silo
+    group: external
+    url: https://silo.nasenov.dev
+    conditions:
+      - "[STATUS] == 200"
 
   # Internal Group
   - name: alertmanager
@@ -116,11 +121,6 @@ endpoints:
   - name: rook
     group: internal
     url: https://rook.nasenov.dev
-    conditions:
-      - "[STATUS] == 200"
-  - name: silo
-    group: internal
-    url: https://silo.nasenov.dev
     conditions:
       - "[STATUS] == 200"
   - name: sonarr
