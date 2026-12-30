@@ -50,7 +50,7 @@ spec:
             parameters: 30
             configBlock: |-
               prefetch 20
-              serve_stale
+              serve_stale 30s
               servfail 0
           - name: loop
           - name: reload
