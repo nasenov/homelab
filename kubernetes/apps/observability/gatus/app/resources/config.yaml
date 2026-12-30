@@ -58,11 +58,6 @@ endpoints:
     url: https://hubble.nasenov.dev/health
     conditions:
       - "[STATUS] == 200"
-  - name: jellyfin
-    group: internal
-    url: https://jellyfin.nasenov.dev
-    conditions:
-      - "[STATUS] == 200"
   - name: k8s
     group: internal
     url: https://k8s.nasenov.dev:6443/readyz
