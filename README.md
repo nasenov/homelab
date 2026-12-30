@@ -100,6 +100,7 @@ Most of my infrastructure and workloads are self-hosted, but I rely on the cloud
 | [GitHub](https://github.com/)                                               | GitHub Actions                                                | Free          |
 | [Let's Encrypt](https://letsencrypt.org/)                                   | TLS certificates                                              | Free          |
 | [Mend Renovate](https://github.com/apps/renovate)                           | Renovate runner                                               | Free          |
+| [SMTP2GO](https://www.smtp2go.com/)                                         | Outbound email                                                | Free          |
 |                                                                             |                                                               | Total: ~$1/mo |
 
 ---
