@@ -98,8 +98,9 @@ locals {
         "https://silo.${local.domain}/api/v2/auth/oauth/callback",
         "https://silo.${local.domain}/api/v2/auth/oauth/5/callback"
       ]
-      logo_url      = "${local.selfhst_icons}/silo-media-server.svg"
-      dark_logo_url = "${local.selfhst_icons}/silo-media-server-light.svg"
+      logo_url            = "${local.selfhst_icons}/silo-media-server.svg"
+      dark_logo_url       = "${local.selfhst_icons}/silo-media-server-light.svg"
+      allowed_user_groups = [data.pocketid_group.admins.id, data.pocketid_group.users.id]
     }
     sonarr = {
       name          = "Sonarr"
