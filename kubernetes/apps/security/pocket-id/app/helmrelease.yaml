@@ -21,6 +21,11 @@ spec:
       TZ: Europe/Sofia
       LOG_JSON: "true"
       ANALYTICS_DISABLED: "true"
+      EMAIL_VERIFICATION: required
+      SMTP_ENABLED: "true"
+      SMTP_HOST: smtp-relay.default.svc.cluster.local
+      SMTP_PORT: 25
+      SMTP_FROM: id@nasenov.dev
 
     extraEnv:
       - name: DB_CONNECTION_STRING
