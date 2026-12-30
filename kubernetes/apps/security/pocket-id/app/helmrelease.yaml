@@ -26,6 +26,7 @@ spec:
       SMTP_HOST: smtp-relay.default.svc.cluster.local
       SMTP_PORT: 25
       SMTP_FROM: id@nasenov.dev
+      TRUST_PROXY: 10.244.0.0/16
 
     extraEnv:
       - name: DB_CONNECTION_STRING
