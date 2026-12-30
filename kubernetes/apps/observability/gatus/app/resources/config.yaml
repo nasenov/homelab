@@ -21,6 +21,11 @@ endpoints:
     url: https://kromgo.nasenov.dev
     conditions:
       - "[STATUS] == 200"
+  - name: pocket-id
+    group: external
+    url: https://id.nasenov.dev
+    conditions:
+      - "[STATUS] == 200"
 
   # Internal Group
   - name: alertmanager
