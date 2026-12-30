@@ -3,10 +3,20 @@ resource "cloudflare_email_routing_dns" "nasenov_dev" {
 }
 
 resource "cloudflare_email_routing_settings" "nasenov_dev" {
-  depends_on = [cloudflare_email_routing_dns.nasenov_dev]
-
-  zone_id            = cloudflare_zone.nasenov_dev.id
+  zone_id            = cloudflare_email_routing_dns.nasenov_dev.zone_id
   support_subaddress = true
+}
+
+resource "cloudflare_email_routing_catch_all" "nasenov_dev" {
+  zone_id = cloudflare_email_routing_dns.nasenov_dev.zone_id
+
+  matchers = [{
+    type = "all"
+  }]
+
+  actions = [{
+    type = "drop"
+  }]
 }
 
 resource "cloudflare_email_routing_address" "personal" {
@@ -47,13 +57,4 @@ resource "cloudflare_dns_record" "smtp2go_dkim" {
   content = "dkim.smtp2go.net"
   proxied = false
   ttl     = 14400
-}
-
-resource "cloudflare_dns_record" "smtp2go_tracking" {
-  zone_id = cloudflare_zone.nasenov_dev.id
-  type    = "CNAME"
-  name    = "link.nasenov.dev"
-  content = "track.smtp2go.net"
-  proxied = false
-  ttl     = 3600
 }
