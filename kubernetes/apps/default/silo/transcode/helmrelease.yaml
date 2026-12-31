@@ -6,6 +6,7 @@ metadata:
   name: silo-transcode
 spec:
   interval: 1h
+  timeout: 45m
   chart:
     kind: OCIRepository
     spec:
@@ -18,8 +19,8 @@ spec:
         annotations:
           reloader.stakater.com/auto: "true"
         type: statefulset
-        strategy: Recreate
         replicas: 3
+        strategy: RollingUpdate
         pod:
           terminationGracePeriodSeconds: 660
           resourceClaims:
