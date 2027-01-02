@@ -1,0 +1,23 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: silverbullet
+spec:
+  interval: 1h
+  targetNamespace: default
+  components:
+    - ../../../../components/volsync
+  dependsOn:
+    - name: rook-ceph-cluster
+      namespace: rook-ceph
+  path: ./kubernetes/apps/default/silverbullet/app
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: silverbullet
+  postBuild:
+    substitute:
+      APP: silverbullet
+      VOLSYNC_SCHEDULE: 36 * * * *
