@@ -26,7 +26,7 @@ spec:
                 kind: ReplicationDestination
                 name: "{{ .Release.Name }}-dst"
               accessMode: ReadWriteOnce
-              size: 5Gi
+              size: 1Gi
               advancedMounts:
                 app:
                   - path: /data
