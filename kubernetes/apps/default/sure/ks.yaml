@@ -69,6 +69,7 @@ spec:
     substitute:
       APP: sure
       VOLSYNC_CLAIM: sure
+      VOLSYNC_SCHEDULE: 48 * * * *
       VOLSYNC_STORAGECLASS: ceph-filesystem
       VOLSYNC_ACCESSMODES: ReadWriteMany
       VOLSYNC_SNAPSHOTCLASS: csi-ceph-filesystem

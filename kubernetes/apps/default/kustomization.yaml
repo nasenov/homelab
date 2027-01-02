@@ -20,6 +20,7 @@ resources:
   - ./radarr/ks.yaml
   - ./recyclarr/ks.yaml
   - ./silo/ks.yaml
+  - ./silverbullet/ks.yaml
   - ./smtp-relay/ks.yaml
   - ./sonarr/ks.yaml
   - ./sure/ks.yaml

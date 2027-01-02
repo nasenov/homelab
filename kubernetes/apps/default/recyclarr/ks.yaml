@@ -21,4 +21,4 @@ spec:
     substitute:
       APP: recyclarr
       VOLSYNC_CLAIM: state-recyclarr-0
-      VOLSYNC_SCHEDULE: 36 * * * *
+      VOLSYNC_SCHEDULE: 24 * * * *
