@@ -123,6 +123,11 @@ endpoints:
     url: https://rook.nasenov.dev
     conditions:
       - "[STATUS] == 200"
+  - name: silverbullet
+    group: internal
+    url: https://silverbullet.nasenov.dev
+    conditions:
+      - "[STATUS] == 200"
   - name: sonarr
     group: internal
     url: https://sonarr.nasenov.dev
