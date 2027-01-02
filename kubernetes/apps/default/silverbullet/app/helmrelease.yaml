@@ -44,6 +44,8 @@ spec:
               tag: 3.0.1@sha256:c6604f0daef79a842bbee366abb843f88723c4b0504549078da56778a9d854b4
             env:
               TZ: Europe/Sofia
+              SB_PORT: &port 80
+              SB_METRICS_PORT: &metricsPort 8080
             probes:
               liveness: &probes
                 enabled: true
@@ -51,7 +53,7 @@ spec:
                 spec:
                   httpGet:
                     path: /.instance
-                    port: &port 3000
+                    port: *port
                   initialDelaySeconds: 0
                   periodSeconds: 10
                   timeoutSeconds: 1
@@ -74,6 +76,13 @@ spec:
         ports:
           http:
             port: *port
+          metrics:
+            port: *metricsPort
+
+    serviceMonitor:
+      app:
+        endpoints:
+          - port: metrics
 
     route:
       app:
